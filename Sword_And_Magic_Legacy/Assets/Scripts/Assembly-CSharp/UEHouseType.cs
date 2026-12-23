@@ -1,0 +1,8 @@
+public enum UEHouseType
+{
+	HOUSE_NORMAL_QUALITY = 0,
+	HOUSE_MEDIUM_QUALITY = 1,
+	HOUSE_HIGH_QUALITY = 2,
+	HOUSE_VERY_HIGH_QUALITY = 3,
+	Count = 4
+}

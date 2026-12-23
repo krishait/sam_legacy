@@ -1,0 +1,188 @@
+<ActionNames>
+  <ActionConf name="PlayerNames">
+    <action id="0" name="站立"/>
+    <action id="1" name="战斗站立"/>
+    <action id="2" name="奔跑"/>
+    <action id="3" name="战斗奔跑_前"/>
+    <action id="4" name="战斗奔跑_后"/>
+    <action id="5" name="战斗奔跑_左"/>
+    <action id="6" name="战斗奔跑_右"/>
+    <action id="7" name="受伤"/>
+    <action id="8" name="复活"/>
+    <action id="9" name="被击退"/>
+    <action id="10" name="被击飞"/>
+    <action id="11" name="被击飞_结束"/>
+    <action id="12" name="拾取"/>
+    <action id="13" name="使用道具"/>
+    <!--<action id="14" name=""/>-->
+    <!--<action id="15" name=""/>-->
+    <!-- <action id="16" name=""/>-->
+    <action id="17" name="死亡"/>
+    <!-- <action id="18" name=""/>-->
+    <action id="19" name="采集"/>
+    <!--<action id="20" name=""/>-->
+    <!-- <action id="21" name=""/>	 -->
+    <action id="22" name="重伤行走"/>	
+	  <action id="23" name="重伤行走"/>	
+	  <action id="24" name="重伤行走"/>	
+	  <action id="25" name="重伤行走"/>
+	  <action id="26" name="重伤行走"/>
+	  <action id="27" name="重伤待机"/>	
+	  <action id="28" name="救援"/>
+    <action id="29" name="特殊移动_前"/>
+    <action id="30" name="特殊移动_前"/>
+    <action id="31" name="特殊移动_后"/>
+    <action id="32" name="特殊移动_左"/>
+    <action id="33" name="特殊移动_右"/>
+    <action id="34" name="特殊移动_待机"/>
+	  <action id="35" name="拔武器"/>
+    <action id="36" name="收武器"/>
+    <action id="37" name="奔跑停止"/>
+    <action id="38" name="战斗奔跑停止"/>
+    <action id="39" name="强制移动_地面_开始"/>
+	  <action id="40" name="强制移动_地面_循环"/>
+    <action id="41" name="强制移动_地面_结束"/>
+    <action id="42" name="强制移动_飞行_开始"/>
+    <action id="43" name="强制移动_飞行_循环"/>
+    <action id="44" name="强制移动_飞行_加速"/>
+    <action id="45" name="强制移动_飞行_滑翔"/>
+    <action id="46" name="强制移动_飞行_结束"/>
+    <action id="47" name="强制移动_坐姿飞行_开始"/>
+    <action id="48" name="强制移动_坐姿飞行_循环"/>
+    <action id="49" name="强制移动_坐姿飞行_加速"/>
+    <action id="50" name="强制移动_坐姿飞行_滑翔"/>
+    <action id="51" name="强制移动_坐姿飞行_结束"/>
+    <action id="52" name="展示"/>
+    <action id="53" name="上坐骑"/>
+    <action id="54" name="通用奔跑"/>
+    <action id="55" name="特殊移动结束"/>  
+	<action id="56" name="婚车休闲"/>
+	<action id="57" name="婚车落地"/>
+	<action id="58" name="婚车休闲_同性_新郎"/>
+	<action id="59" name="婚车落地_同性_新郎"/>
+	<action id="60" name="婚车休闲_同性_新娘"/>
+	<action id="61" name="婚车落地_同性_新娘"/>
+    <action id="62" name="第二种上坐骑"/>
+    <action id="63" name="家园_第一种休闲"/>
+    <action id="64" name="家园_第二种休闲"/>
+    <action id="65" name="家园_第三种休闲"/>
+    <action id="66" name="家园_第四种休闲"/>
+    <action id="67" name="家园_第五种休闲"/>
+    <action id="68" name="家园_第一种欢迎"/>
+    <action id="69" name="家园_第二种欢迎"/>
+    <action id="70" name="家园_第三种欢迎"/>
+    <action id="71" name="家园_第四种欢迎"/>
+    <action id="72" name="家园_第五种欢迎"/>
+    <action id="73" name="家园_走路"/>
+    <action id="74" name="家园_走路_停止"/>
+    <action id="75" name="家园_上沙发"/>
+    <action id="76" name="家园_上椅子"/>
+    <action id="77" name="家园_上凳子"/>
+    <action id="78" name="家园_上床1"/>
+    <action id="79" name="家园_上床2"/>
+    <action id="80" name="家园_上钢琴"/>
+    <action id="81" name="家园_上梳妆台"/>
+    <action id="82" name="家园_沙发循环"/>
+    <action id="83" name="家园_椅子循环"/>
+    <action id="84" name="家园_凳子循环"/>
+    <action id="85" name="家园_床循环1"/>
+    <action id="86" name="家园_床循环2"/>
+    <action id="87" name="家园_钢琴循环"/>
+    <action id="88" name="家园_梳妆台循环"/>
+    <action id="89" name="家园_下沙发"/>
+    <action id="90" name="家园_下椅子"/>
+    <action id="91" name="家园_下凳子"/>
+    <action id="92" name="家园_下床1"/>
+    <action id="93" name="家园_下床2"/>
+    <action id="94" name="家园_下钢琴"/>
+    <action id="95" name="家园_下梳妆台"/>
+
+
+
+  </ActionConf>
+  <ActionConf name="NPCNames">
+    <action id="0" name="站立"/>
+    <action id="1" name="战斗站立"/>
+    <action id="2" name="奔跑"/>
+    <action id="3" name="跳跃起"/>
+    <action id="4" name="跳跃循环"/>
+    <action id="5" name="跳跃落地"/>
+    <action id="6" name="休闲"/>
+    <action id="7" name="休闲"/>
+    <action id="8" name="受伤"/>
+    <action id="9" name="出生"/>
+    <action id="10" name="死亡"/>
+    <action id="11" name="战斗奔跑"/>
+    <action id="12" name="战斗奔跑"/>
+    <action id="13" name="战斗奔跑"/>
+    <action id="14" name="战斗奔跑"/>    
+    <action id="15" name="击退"/>
+    <action id="16" name="普通攻击"/>
+    <action id="17" name="技能攻击"/>
+    <action id="18" name="被击飞"/>
+    <action id="19" name="被击飞_结束"/>
+    <action id="20" name="进入战斗"/>    
+    <action id="21" name="恢复站立"/>
+    <action id="22" name="强制移动_地面_开始"/>
+    <action id="23" name="强制移动_地面_循环"/>
+    <action id="24" name="强制移动_地面_结束"/>
+    <action id="25" name="强制移动_飞行_开始"/>
+    <action id="26" name="强制移动_飞行_循环"/>
+    <action id="27" name="强制移动_飞行_加速"/>
+    <action id="28" name="强制移动_飞行_滑翔"/>
+    <action id="29" name="强制移动_飞行_结束"/>
+    <action id="30" name="强制移动_坐姿飞行_开始"/>
+    <action id="31" name="强制移动_坐姿飞行_循环"/>
+    <action id="32" name="强制移动_坐姿飞行_加速"/>
+    <action id="33" name="强制移动_坐姿飞行_滑翔"/>
+    <action id="34" name="强制移动_坐姿飞行_结束"/>    
+    <action id="35" name="左转"/>
+    <action id="36" name="右转"/>
+    <action id="37" name="奔跑停止"/>
+    <action id="38" name="上坐骑"/>
+	<action id="39" name="婚车休闲"/>
+	<action id="40" name="婚车落地"/>
+    <action id="41" name="第二种上坐骑"/>
+    <action id="42" name="上沙发_1"/>
+    <action id="43" name="上沙发_2"/>
+    <action id="44" name="上沙发_3"/>
+    <action id="45" name="上椅子"/>
+    <action id="46" name="上凳子"/>
+    <action id="47" name="上床_1"/>
+    <action id="48" name="上床_2"/>    
+    <action id="49" name="上钢琴"/>
+    <action id="50" name="上梳妆台"/>
+    <action id="51" name="下沙发_1"/>
+    <action id="52" name="下沙发_2"/>
+    <action id="53" name="下沙发_3"/>
+    <action id="54" name="下椅子"/>
+    <action id="55" name="下凳子"/>
+    <action id="56" name="下床_1"/>
+    <action id="57" name="下床_2"/>    
+    <action id="58" name="下钢琴"/>
+    <action id="59" name="下梳妆台"/>
+    <action id="60" name="沙发循环_1"/>
+    <action id="61" name="沙发循环_2"/>
+    <action id="62" name="沙发循环_3"/>
+    <action id="63" name="椅子循环"/>
+    <action id="64" name="凳子循环"/>
+    <action id="65" name="床循环_1"/>
+    <action id="66" name="床循环_2"/>    
+    <action id="67" name="钢琴循环"/>
+    <action id="68" name="梳妆台循环"/>
+
+  </ActionConf>
+  <ActionConf name="MatterNames">
+    <action id="0" name="站立"/>
+  </ActionConf>  
+  <ActionConf name="ActionFormat">
+    <action id="0" name="抱人_{0}"/>
+    <action id="1" name="被抱_{0}"/>
+    <action id="2" name="骑乘_{0}"/>
+    <action id="3" name="骑乘_乘客_{0}"/>
+  </ActionConf>
+  <ActionConf name="WingNames">
+    <action id="0" name="展翅"/>
+    <action id="1" name="展示"/>
+  </ActionConf>
+</ActionNames>

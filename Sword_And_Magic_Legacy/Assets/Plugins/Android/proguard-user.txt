@@ -1,0 +1,4 @@
+# In-game webview plugin (Assets/Plugins/Android/SamWebView.java), called from C# by name.
+-keep class fun.snmo.samwebview.** { *; }
+-keepattributes JavascriptInterface
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }

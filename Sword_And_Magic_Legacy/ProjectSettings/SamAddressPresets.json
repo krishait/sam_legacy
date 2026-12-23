@@ -1,0 +1,112 @@
+{
+    "presets": [
+        {
+            "name": "snmo.fun (стандарт)",
+            "savedAt": "2026-11-23 17:17",
+            "apiDomains": [
+                "api.snmo.fun",
+                "api.swordandmagic.online",
+                "pr-api.samlegend.fun",
+                "api.samlegend.fun"
+            ],
+            "cdnDomains": [
+                "cdn.snmo.fun",
+                "cdn.swordandmagic.online",
+                "pr-cdn.samlegend.fun",
+                "cdn.samlegend.fun"
+            ],
+            "siteUrls": [
+                "https://snmo.fun",
+                "https://swordandmagic.online"
+            ],
+            "voiceUrls": [
+                "http://api.snmo.fun:8080",
+                "http://api.swordandmagic.online:8080",
+                "http://pr-api.samlegend.fun:8080"
+            ],
+            "registPath": "/samapi/regist",
+            "loginPath": "/samapi/Login",
+            "getCodePath": "/samapi/Getcode",
+            "buyBinPath": "/samapi/Buybin",
+            "serverInfo297Path": "/samapi/serverinfo",
+            "translateKeyPath": "/samapi/get_api_key.php",
+            "siteWebLoginPath": "/login",
+            "apiDomain": "api.snmo.fun",
+            "cdnDomain": "cdn.snmo.fun",
+            "cdn2Domain": "cdn.swordandmagic.online",
+            "registUrl": "http://api.snmo.fun/samapi/regist",
+            "loginUrl": "http://api.snmo.fun/samapi/Login",
+            "getCodeUrl": "http://api.snmo.fun/samapi/Getcode",
+            "buyBinUrl": "http://api.snmo.fun/samapi/Buybin",
+            "serverInfo297Url": "http://api.snmo.fun/samapi/serverinfo",
+            "voiceBaseUrl": "http://api.snmo.fun:8080",
+            "translateKeyUrl": "http://api.snmo.fun/samapi/get_api_key.php",
+            "webLoginUrl": "https://snmo.fun/login",
+            "siteUrl": "https://snmo.fun",
+            "siteSsoPath": "/game/sso",
+            "siteCabinetPath": "/cabinet",
+            "siteBonusesPath": "/game/bonuses",
+            "siteTopUpPath": "/topup",
+            "siteBonusCountPath": "/api/game/bonus-count",
+            "siteVersionPath": "/api/game/version",
+            "siteLoginStartPath": "/api/game/login/start",
+            "siteLoginPollPath": "/api/game/login/poll",
+            "versionServerPort": "80",
+            "updateServerPort": "80",
+            "secondUpdateServerPort": "80",
+            "serverListPort": "80"
+        },
+        {
+            "name": "SAM Legend",
+            "savedAt": "2026-11-29 09:51",
+            "apiDomains": [
+                "api.samlegend.fun",
+                "api-legend.swordandmagic.online"
+            ],
+            "cdnDomains": [
+                "cdn.samlegend.fun",
+                "cdn-legend.swordandmagic.online",
+                "pr-cdn.samlegend.fun"
+            ],
+            "siteUrls": [
+                "https://samlegend.fun",
+                "https://legend.swordandmagic.online"
+            ],
+            "voiceUrls": [
+                "http://pr-api.samlegend.fun:8080",
+                "http://api.snmo.fun:8080"
+            ],
+            "registPath": "/samapi/regist",
+            "loginPath": "/samapi/Login",
+            "getCodePath": "/samapi/Getcode",
+            "buyBinPath": "/samapi/Buybin",
+            "serverInfo297Path": "/samapi/serverinfo",
+            "translateKeyPath": "/samapi/get_api_key.php",
+            "siteWebLoginPath": "/login",
+            "apiDomain": "api.samlegend.fun",
+            "cdnDomain": "cdn.samlegend.fun",
+            "cdn2Domain": "cdn-legend.swordandmagic.online",
+            "registUrl": "http://api.samlegend.fun/samapi/regist",
+            "loginUrl": "http://api.samlegend.fun/samapi/Login",
+            "getCodeUrl": "http://api.samlegend.fun/samapi/Getcode",
+            "buyBinUrl": "http://api.samlegend.fun/samapi/Buybin",
+            "serverInfo297Url": "http://api.samlegend.fun/samapi/serverinfo",
+            "voiceBaseUrl": "http://pr-api.samlegend.fun:8080",
+            "translateKeyUrl": "http://api.samlegend.fun/samapi/get_api_key.php",
+            "webLoginUrl": "https://samlegend.fun/login",
+            "siteUrl": "https://samlegend.fun",
+            "siteSsoPath": "/game/sso",
+            "siteCabinetPath": "/cabinet",
+            "siteBonusesPath": "/game/bonuses",
+            "siteTopUpPath": "/topup",
+            "siteBonusCountPath": "/api/game/bonus-count",
+            "siteVersionPath": "/api/game/version",
+            "siteLoginStartPath": "/api/game/login/start",
+            "siteLoginPollPath": "/api/game/login/poll",
+            "versionServerPort": "80",
+            "updateServerPort": "80",
+            "secondUpdateServerPort": "80",
+            "serverListPort": "80"
+        }
+    ]
+}

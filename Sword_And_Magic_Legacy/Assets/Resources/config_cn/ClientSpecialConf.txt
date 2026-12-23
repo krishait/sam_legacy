@@ -1,0 +1,217 @@
+<Root>
+
+	<!--客户端用到的常量值-->
+	<ConstNumList
+		Example="5" ExampleDesc="注释写在这里，变量名后加Desc"
+		ServantLevelDiff="5" ServantLevelDiffDesc="魔灵的等级小于等于角色的等级-servantLevelDiff时，才显示升级魔灵红点"
+		SpecialLeagueWarMapid="9" SpecialLeagueWarMapidDesc="高级工会战地图id-目前是炼狱岛"
+		CamRotateDegree="30" CamRotateDegreeDesc="旋转相机时，手指的方向与x和y轴的夹角都大于这个度数时，两个方向上才都会转，否则，只有一个轴会转"
+		OpenArenaOffLinelevel="25" OpenArenaOffLinelevelDesc="3级才能打开离线竞技场"
+		CleanUpMemeryOnRleaseUIAsset="0" CleanUpMemeryOnRleaseUIAssetDesc="是否在释放UI资源的时候清理一下内存"
+			EquipRefinceLevel = "35" EquipRefinceLevelDesc="装备强化红点等级 是否推送到菜单界面"
+		LockDownloadMemMB = "400" LockDownloadMemMBDesc = "停止资源加载的内存量"
+		FreeDownloadMemMB = "380" FreeDownloadMemMBDesc = "恢复资源加载的内存量"
+		CloseSkinDlgOnPause = "0" CloseSkinDlgOnPauseDesc="切到后台的时候是否要关闭时装界面"
+		lowLevelPVEDungeonNpcNumFactor = "2" lowLevelPVEDungeonNpcNumFactorDesc="低显示效果pve副本npc显示个数上限系数，float，相乘"
+		middleLevelPVEDungeonNpcNumFactor = "1.5" middleLevelPVEDungeonNpcNumFactorDesc="中显示效果pve副本npc显示个数上限系数，float，相乘"
+		highLevelPVEDungeonNpcNumFactor = "1.5" highLevelPVEDungeonNpcNumFactorDesc="高显示效果pve副本npc显示个数上限系数，float，相乘"
+		RandomStoreID = "8155" RandomStoreIDDesc="随机商店ID"
+		QuickGotoForbidFromInstIDs = "7" QuickGotoForbidFromInstIDsDesc="禁止使用立即到达功能的当前位置地图ID，多个用','分隔"
+		QuickGotoForbidToInstIDs = "7,17" QuickGotoForbidToInstIDsDesc="禁止使用立即到达功能的目标位置地图ID，多个用','分隔"
+		QuickGotoForbidInInstIDs = "7" QuickGotoForbidInInstIDsDesc="在此地图内传送时，禁止使用立即到达功能，多个用','分隔"
+		QuickGotoForbidBuffIDs = "443" QuickGotoForbidBuffIDsDesc="玩家身上有这些buff的时候，禁止使用立即到达功能，多个用','分隔"
+		QuickGotoGeneralLimitID = "61" QuickGotoGeneralLimitIDDesc="立即到达功能通用限制ID，多个用','分隔"
+		LeagueMaxLevel = "12" LeagueMaxLevelDesc="公会等级上限"
+		LeagueActivityID = "100" LeagueActivityIDDesc="公会界面对应的公会活动在配制表中的ID"
+		LimitTimeActivityID = "8" LimitTimeActivityIDDesc="紧急事件在配制表中的ID"
+		LuaTableKeyMark = "$key" LuaTableKeyMarkDesc="标记lua_table_text中的key"
+		LuaTableParamMark = "$param" LuaTableParamMarkDesc="标记lua_table_text中value里的参数"
+		SoutheastLineMessageTemplateId = "Invite_Friend" SoutheastLineMessageTemplateIdDesc="东南亚版本邀请好友消息模板ID"
+		ThirdPartyFriendInvitePerDayLimitNum = "30" ThirdPartyFriendInvitePerDayLimitNumDesc="第三方好友每日邀请上限"
+	/>
+
+	<!--公会名颜色-->
+	<LeagueNameColor
+		LEAGUE_NAME_CLR_DEFAULT="[37E0FFFF]" LEAGUE_NAME_CLR_DEFAULTDesc="默认公会名颜色"
+		LEAGUE_NAME_CLR_PURGATORY_OWNER="[FF4200FF]" LEAGUE_NAME_CLR_PURGATORY_OWNERDesc="炼狱岛占领者公会名颜色"
+		LEAGUE_NAME_CLR_OTHER_MAP_OWNER="[FFC300FF]" LEAGUE_NAME_CLR_OTHER_MAP_OWNERDesc="普通地图占领者公会名颜色"
+	/>
+
+	<!--头顶名字颜色-->
+	<ObjNameColor
+		OBJ_NAME_CLR_DEFAULT="[FFFFFFFF]" OBJ_NAME_CLR_DEFAULTDesc="默认名字颜色"
+		OBJ_NAME_CLR_MONSTER_LV_LOW="[A6A6A6FF]" OBJ_NAME_CLR_MONSTER_LV_LOWDesc="怪物与角色等级差小于-19时的颜色"
+		OBJ_NAME_CLR_MONSTER_LV_EQUAL="[FFFFFFFF]" OBJ_NAME_CLR_MONSTER_LV_EQUALDesc="怪物与角色等级差在[-19,19]时的颜色"
+		OBJ_NAME_CLR_MONSTER_LV_HIGH="[FF7D7DFF]" OBJ_NAME_CLR_MONSTER_LV_HIGHDesc="怪物与角色等级大于19时的颜色"
+		OBJ_NAME_CLR_MONSTER_DEADTH="[A6A6A6FF]" OBJ_NAME_CLR_MONSTER_DEADTHDesc="怪物死亡状态时的颜色"
+		OBJ_NAME_CLR_HOST_PLAYER_NORMAL="[FFFFFFFF]" OBJ_NAME_CLR_HOST_PLAYER_NORMALDesc="主角普通状态颜色"
+		OBJ_NAME_CLR_ELSE_PLAYER_NORMAL="[C4D7D7FF]" OBJ_NAME_CLR_ELSE_PLAYER_NORMALDesc="其他玩家普通状态颜色"
+		OBJ_NAME_CLR_PLAYER_DEADTH="[A6A6A6FF]" OBJ_NAME_CLR_PLAYER_DEADTHDesc="玩家死亡状态时的颜色"
+		OBJ_NAME_CLR_ENEMY_CAMP="[FF0000FF]" OBJ_NAME_CLR_ENEMY_CAMPDesc="敌对阵营目标颜色"
+		OBJ_NAME_CLR_NEUTRAL_CAMP="[92CDDCFF]" OBJ_NAME_CLR_NEUTRAL_CAMPDesc="中立阵营目标颜色"
+		OBJ_NAME_CLR_PROVOKE="[FFA800FF]" OBJ_NAME_CLR_PROVOKEDesc="挑衅目标颜色"
+		OBJ_NAME_CLR_HOST_PLAYER_LEAGUE_WAR="[0000FFFF]" OBJ_NAME_CLR_HOST_PLAYER_LEAGUE_WARDesc="同公会【公会战PK状态】颜色"
+		OBJ_NAME_CLR_ELSE_PLAYER_LEAGUE_WAR="[FF0000FF]" OBJ_NAME_CLR_ELSE_PLAYER_LEAGUE_WARDesc="其他公会【公会战PK状态】颜色"
+	/>
+
+	<!--战力助手冷却-->
+	<FightPowerHelp
+		FightPowerHelpLvLimit="35" FightPowerHelpLvLimitDesc="战力助手冷却等级线"
+		FightPowerHelpLowLvTime="0" FightPowerHelpLowLvTimeDesc="低等级冷却时间"
+		FightPowerHelpHighLvTime="60" FightPowerHelpHighLvTimeDesc="高等级冷却时间"
+	/>
+
+	<!--战力变化-->
+	<FightPowerChange
+		FightPowerDecShowLvLimit="60" FightPowerDecShowLvLimitDesc="战力下降显示等级限制"
+	/>
+
+	<!--玩家等级上限-->
+	<PlayerMaxLevel
+		PlayerLevelMaxLimit="89" PlayerLevelMaxLimitDescription="玩家等级上限"
+	/>
+
+	<!--坐骑红点等级限制-->
+	<MountRedPoint
+		MountRedPointLvLimit="40" MountRedPointLvLimitDesc="坐骑红点等级线"
+	/>
+
+	<!--聊天频道非玩家聊天是否算新消息数量，1算，0不算-->
+	<ChatSystemNewMsgSetting
+		SysMsgNewWorld="1" SysMsgNewWorldDesc="世界频道"
+		SysMsgNewLeague="0" SysMsgNewLeagueDesc="公会频道"
+		SysMsgNewTeam="0" SysMsgNewTeamDesc="队伍频道"
+		SysMsgNewSystem="1" SysMsgNewSystemDesc="系统频道"
+		SysMsgNewCross="1" SysMsgNewCrossDesc="跨服频道"
+	/>
+
+	<!--聊天CD，cdTime = Mathf.Max(LevelMin, LevelMax - PlayerLevel)-->
+	<ChatCDTimeSetting
+		LoginWorldChatCdTime="60" LoginWorldChatCdTimeDesc="登陆后世界聊天CD"
+		LoginCrossChatCdTime="60" LoginCrossChatCdTimeDesc="登陆后跨服聊天CD"
+		ChatCDPlayerLevelMin ="5" ChatCDPlayerLevelMinDesc="聊天CD等级最小值"
+		ChatCDPlayerLevelMax ="45" ChatCDPlayerLevelMaxDesc="聊天CD等级最大值"
+		ChatMaxCharCountWorld ="100" ChatMaxCharCountWorldDesc="世界聊天字数限制"
+		ChatMaxCharCountCross ="100" ChatMaxCharCountCrossDesc="跨服聊天字数限制"
+		ChatMaxCharCountLeague ="120" ChatMaxCharCountLeagueDesc="公会聊天字数限制"
+		ChatMaxCharCountTeam ="120" ChatMaxCharCountTeamDesc="队伍聊天字数限制"
+		ChatMaxCharCountSystem ="120" ChatMaxCharCountSystemDesc="系统聊天字数限制"
+		ChatMaxCharCountFriend ="120" ChatMaxCharCountFriendDesc="好友聊天字数限制"
+	/>
+
+	<!--福利6元档标记-->
+	<Welfare6YuanConf
+		Welfare6YuanConfID="38" Welfare6YuanConfIDDesc="福利6元档活动ID"
+		Welfare6YuanConfChargeID="com.longtugame.jymf.f3" Welfare6YuanConfChargeIDDesc="福利6元档商品ID"
+	/>
+
+	<!--血色斗技场-->
+	<BloodArean3v3
+		BloodMapId = "177"
+		Title1 = "大师"
+		Title2 = "精英"
+		Title3 = "斗士"
+	/>
+
+	<!--3v3门票 离结束多长时间给提示 秒-->
+	<Arean3v3 HintTime="600"/>
+
+	<!--随机副本-->
+	<RandomDungeon TaskIDs = "1652,1653,1654,1655"/>
+
+	<!--邮件限制-->
+	<Mail NoneFriendMaxContent = "20" NoneFriendDesc="非双向好友邮件内容字数限制"
+		MaxContent = "200" MaxContentDesc="邮件字数最大限制"/>
+
+	<!--韩国邮寄附件 Vip限制-->
+	<HanGuoMailVip	HanGuoMailVipLimit= "5"/>
+
+	<Sacrifice SacrificeRemainTime = "600"/>
+	<!--阵营战-->
+	<CampBattle
+		CampAColor="[FF0000FF]" CampAColorDesc="阵营A颜色"
+		CampBColor="[1EA0FFFF]" CampBColorDesc="阵营B颜色"
+		NoCampColor="[99FFFFFF]" NoCampColorDesc="中立阵营颜色"
+		TowerCampAIcon = "battle_JianTa_Enermy_Ico" TowerCampAIconDesc = "阵营A箭塔图标"
+		TowerCampADestoryIcon = "CampBattle_Bartizan_gray" TowerCampADestoryIconDesc = "阵营A箭塔被摧毁图标"
+		TowerCampBIcon = "battle_JianTa_Me_Ico" TowerCampBIconDesc = "阵营B箭塔图标"
+		TowerCampBDestoryIcon = "CampBattle_Bartizan_gray" TowerCampBDestoryIconDesc = "阵营B箭塔被摧毁图标"
+		StrongPointCampAIcon = "CampBattle_Stronghold_red" StrongPointCampAIconDesc = "阵营A据点图标"
+		StrongPointCampBIcon = "CampBattle_Stronghold_blue" StrongPointCampBIconDesc = "阵营B据点图标"
+		StrongPointNeutralIcon = "CampBattle_Stronghold_gray" StrongPointNeutralIconDesc= "中立据点图标"
+		WorkShopCampAIcon = "CampBattle_Cannon_red" WorkShopCampAIconDesc = "阵营A工坊图标"
+		WorkShopCampBIcon = "CampBattle_Cannon_blue" WorkShopCampBIconDesc = "阵营B工坊图标"
+		WorkShopNeutralIcon = "CampBattle_Cannon_gray" WorkShopNeutralIconDesc = "中立工坊图标"
+		BossCampAIcon = "CampBattle_BOSS_red" BossCampAIconDesc="阵营ABoss图标"
+		BossCampBIcon = "CampBattle_BOSS_blue" BossCampBIconDesc="阵营BBoss图标"
+		CampSceneId = "186" CampSceneIdDesc ="阵营战场景id"
+	/>
+
+	<HomelandInstanceId
+		homeLandInstanceIds="55,56,57,58,59,60"
+		houseInstanceIds="173,178,179,180"
+		IndoorTypeTid = "10170,10171,10172,10173"
+		OnSelectUpHeight="0.1"
+		GiftHeight="1"
+	/>
+
+	<!-- 福利礼包默认是否勾选今日不再弹出 -->
+	<DefaultPopWelfarePackage
+		NeedMinimumLevel = "30" NeedMinimumLevelDesc = "大于等于配置等级，则弹出福利礼包界面，否则不弹出"
+		IsDefaultAlwaysPop = "0" IsDefaultAlwaysPopDesc = "0表示默认勾选,1表示默认不勾选"
+	/>
+
+	<!--相机锁定模式参数 -->
+	<LockCamForFight
+		LockCamSpeed ="30" LockCamSpeedDesc ="相机缓动速度"
+		LockCamDrgee ="15" LockCamDrgeeDesc ="相机偏移角度"
+		LockLimitCircular = "1.5" LockLimitCircularDesc ="距离目标距离小于该值是 不锁定"
+		LockTransMax = "1" LockTransMaxDesc ="相机右移的最大距离"
+	/>
+
+  <!-- 自动战斗-->
+  <Robot limitId ="1"/>
+
+
+  <!--百层塔 -->
+  <HundredTower
+		TowerDisPlayLimit ="5" TowerDisPlayLimitDesc ="玩家可以看到自己没有打的多少关"
+	/>
+
+  <!-- 转职 -->
+  <ProfessionChange
+		ProfessionChangeTaskId ="2437" ProfessionChangeTaskIdDesc = "转职需上身的任务"
+    ProfessionChangeMapId = "4" ProfessionChangeMapIdDesc = "转职地图Id"
+    ProfessionChangePosition= "-100.3999,14.61643,-49.45628" ProfessionChangePositionDesc = "转职坐标"
+	/>
+
+  <!--分享开关 -->
+  <CanSDKShare
+		canShareIOS ="1" canShareIOSDesc ="ios分享开关"
+    canShareAOS ="1" canShareAOSSpeedDesc ="安卓分享开关"
+	/>
+  
+  <!--FaceBook 37Game网址 -->
+  <FB37GameUrl
+		FaceBook37Game_Url ="http://www.facebook.com/EoA.37Games/" 
+	/>
+
+  <!--默认器灵强化道具id -->
+  <EquipSoulDefault itemId = "3024" />
+
+  <!--被动技能 (暂时) -->
+  <!--Id1是第一个被动技能,Id2是第二个被动技能 -->
+  <!--填写7个,第一个数据无效,填0.第二个到第七个分别对应: 战士/狩魔/法师/舞娘/游侠/讯刺 -->
+  <ProfessionTempPassiveSkill 
+    ProfPassiveTempSkillId1 = "0,1731,1731,1731,1731,1731,1731" 
+    ProfPassiveTempSkillId2 = "0,1732,1734,1733,1736,1735,1737"
+  />
+
+  <!--本地冷却时间(单位:毫秒)-->
+  <!--冷却时间含义依次为 -->
+  <!--切换职业分支-->
+  <Local_CoolTime_Period
+    Period = "30000"   
+  />
+  
+</Root>

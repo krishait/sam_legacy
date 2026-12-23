@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: xianrenzhangwang_Android
+  m_Shader: {fileID: 4800000, guid: 530d8f13cde04bb459827034947eb280, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 2800000, guid: b1666dde7a1247148974ae00fb9f6506, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ChannelMap:
+        m_Texture: {fileID: 2800000, guid: 6b808de3f9d7a6f4d8b206cae1189838, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: d35aa3bd9cc764f4cb7a5e93c63fcbab, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 5ca09d383fdf8e94ba3c38aefc9ac5d5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectMap:
+        m_Texture: {fileID: 2800000, guid: deaf033b5f4be4f4ea4b467a4c01d9a1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Outline: 0.005
+    - _RimPower: 3.3125
+    - _Shininess: 0.078125
+    - _ambientFactor: 0.6964286
+    - _cullOff: 0.7607143
+    - _flash: 0
+    - _glowColor: 0
+    - _shineness: 1
+    m_Colors:
+    - _Color: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
+    - _OutlineColor: {r: 1, g: 0, b: 0, a: 1}
+    - _ReflectColor: {r: 1, g: 1, b: 1, a: 0.5}
+    - _RimColor: {r: 0.08823532, g: 0.08000241, b: 0.013624574, a: 1}
+    - _SpecColor: {r: 0.051470578, g: 0.029452028, b: 0.0094615035, a: 1}
+    - _flashColor: {r: 0.4044118, g: 0.4044118, b: 0.4044118, a: 1}
+    - _lightParam: {r: 2.22, g: 5.27, b: 0.61, a: 0}
+    - _lightPos: {r: 1, g: 1, b: -1, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

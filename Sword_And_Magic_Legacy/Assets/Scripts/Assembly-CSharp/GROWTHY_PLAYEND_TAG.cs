@@ -1,0 +1,7 @@
+public enum GROWTHY_PLAYEND_TAG
+{
+	PLAYEND = 0,
+	KILL_BOSS_MON = 1,
+	MAP_ENTER = 2,
+	MAP_LEAVE = 3
+}

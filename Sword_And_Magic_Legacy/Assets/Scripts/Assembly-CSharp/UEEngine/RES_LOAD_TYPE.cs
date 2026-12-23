@@ -1,0 +1,10 @@
+namespace UEEngine
+{
+	public enum RES_LOAD_TYPE
+	{
+		RESLOAD_NONE = 0,
+		RESLOAD_FROM_BUNDLE = 1,
+		RESLOAD_FROM_RESOURCES = 2,
+		RESLOAD_FROM_RESOURCES_AND_BUNDLE = 3
+	}
+}

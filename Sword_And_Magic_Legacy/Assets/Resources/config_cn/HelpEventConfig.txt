@@ -1,0 +1,214 @@
+<HelpEventConf>
+  <!--helphintID="-10" 代表关闭10号指引
+      即负的指引号代表关闭该指引-->
+
+  <!--无参数类型指引-->
+  <NoParamList>
+	<!--初次进入大世界-->
+    <event eventID="0" helpHintID="10001"/>
+  </NoParamList>
+
+  <!--达到特定等级-->
+  <ReachLevelList>
+	<!--技能一键升级指引-->
+   <!-- <event level="12" helpHintID="24"/>-->
+    <!--符文激活指引-->
+	<!--<event level="15" helpHintID="56"/>-->
+	<!--挂机激活指引-->
+	<!--<event level="4" helpHintID="13"/> -->
+  </ReachLevelList>
+
+  <!--接受特定任务-->
+	<TaskAcceptList>
+    <event taskID="50" helpHintID="1"/>
+	<!--指引点击虚拟摇杆中间位置调整视角-->
+	<event taskID="903" helpHintID="19"/>
+	<!-- 接受任务后跟随指引任务追踪栏-->
+	<event taskID="218" helpHintID="179"/>
+	<!-- 接受任务后跟随指引挂机按钮-->
+	<event taskID="49" helpHintID="13"/>
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="202" helpHintID="224" needCheckComplete="true" tickSeconds="10" maxCount="3"/>
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="270" helpHintID="225" needCheckComplete="true" tickSeconds="60" maxCount="3"/>
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="210" helpHintID="225" needCheckComplete="true" tickSeconds="60" maxCount="3"/>
+	<!-- 接受任务后跟随指引虚拟摇杆-->
+	<event taskID="216" helpHintID="178"/>
+	<!-- 接受任务后跟随指引任务追踪栏位2-->
+	<!--<event taskID="326" helpHintID="183"/>-->
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="2426" helpHintID="225"/>
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="2427" helpHintID="225"/>
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="2428" helpHintID="225"/>
+	<!-- 接受任务后跟随指引任务追踪-->
+	<event taskID="2429" helpHintID="225"/>
+	<!-- 老玩家回归-接受任务后跟随指引魔灵缘分觉醒-->
+	<event taskID="2482" helpHintID="230"/>
+	<!-- 老玩家回归-接受任务后跟随指引挑战模式百层塔-->
+	<event taskID="2491" helpHintID="236"/>
+	<!-- 老玩家回归-接受任务后跟随指引器灵-->
+	<event taskID="2493" helpHintID="241"/>
+	<!-- 老玩家回归-接受任务后跟随指引魂器-->
+	<event taskID="2486" helpHintID="246"/>
+	<!-- 老玩家回归-接受任务后跟随指引普通百层塔-->
+	<event taskID="2490" helpHintID="217"/>
+	<!-- 老玩家回归-接受任务后跟随指引血脉灌注-->
+	<event taskID="2570" helpHintID="251"/>
+	<!-- 老玩家回归-接受任务后跟随指引血脉灌注-->
+	<event taskID="2573" helpHintID="257"/>
+
+	</TaskAcceptList>
+
+  <!--完成特定任务-->
+  <TaskFinishList>
+	<!--大招指引-->
+    <!--<event taskID="268" helpHintID="12"/>-->
+		<!-- 接受任务后跟随指引任务追踪栏-->
+	<!--<event taskID="209" helpHintID="221"/>-->
+		<!--悬赏任务1完成指引进入副本-->
+	<event taskID="161" helpHintID="90"/>
+		<!--任务2完成关闭悬赏界面-->
+	<!--<event taskID="162" helpHintID="125"/>-->
+		<!--任务3完成关闭悬赏界面-->
+	<!--<event taskID="163" helpHintID="125"/>-->
+		<!--任务4完成关闭悬赏界面-->
+	<!--<event taskID="164" helpHintID="125"/>-->
+		<!--任务5完成关闭悬赏界面-->
+	<!--<event taskID="165" helpHintID="125"/>-->
+		<!--指引魔灵-->
+	<!--<event taskID="263" helpHintID="11"/>-->
+		<!--指引第二只魔灵及解锁出战-->
+	<event taskID="850" helpHintID="138"/>
+		<!--指引装备分解-->
+	<event taskID="1145" helpHintID="203"/>
+		<!--指引坐骑-->
+	<event taskID="328" helpHintID="104"/>
+		<!--主线冒险者进阶指引刷新悬赏任务-->
+	<event taskID="315" helpHintID="145"/>
+		<!--任务578后指引支线任务-->
+	<!--<event taskID="578" helpHintID="156"/>-->
+		<!-- 2级新手本打凯文指引攻击教学大攻击按钮-->
+	<event taskID="1384" helpHintID="177"/>
+		<!-- 任务完成后跟随指引挂机按钮-->
+	<!-- <event taskID="49" helpHintID="13"/>-->
+		<!-- 任务完成后指引开启血脉技能-->
+	<event taskID="1648" helpHintID="184"/>
+		<!-- 任务完成后指引百层塔-->
+	<event taskID="2354" helpHintID="216"/>
+		<!-- 任务完成后指引翅膀淬炼-->
+	<event taskID="2278" helpHintID="209"/>
+  </TaskFinishList>
+
+  <!--获得特定物品-->
+  <GainSpecItemList>
+    <event itemID="1" helpHintID="5"/>
+    <event itemID="20" helpHintID="4"/>
+  </GainSpecItemList>
+
+  <!--使用特定物品-->
+  <UseSpecItemList>
+    <!--<event itemID="20" helpHintID=""/>-->
+  </UseSpecItemList>
+
+  <!--装备特定物品-->
+  <EquipSpecItemList>
+	<!--穿戴最后一件蓝装解锁外观 战士-->
+	<event itemID="77" helpHintID="51"/>
+	<!--穿戴最后一件蓝装解锁外观 法师-->
+	<event itemID="119" helpHintID="159"/>
+	<!--穿戴最后一件蓝装解锁外观 猎魔人-->
+	<event itemID="98" helpHintID="163"/>
+	<!--穿戴最后一件蓝装解锁外观 舞娘-->
+	<event itemID="140" helpHintID="167"/>
+	<!--穿戴最后一件蓝装解锁外观 游侠-->
+	<event itemID="161" helpHintID="198"/>
+	<!--穿戴最后一件蓝装解锁外观 迅刺-->
+	<event itemID="3432" helpHintID="262"/>
+
+    </EquipSpecItemList>
+
+  <!--结束指定对话-->
+  <FinishSpecTalkList>
+	<!--钻石抽奖指引-->
+    <event talkID="260" helpHintID="133"/>
+    <!--打断技指引-->
+    <event talkID="270" helpHintID="35"/>
+	<!--群攻技指引-->
+    <event talkID="277" helpHintID="37"/>
+    <!--废弃魔灵指引-->
+    <!--<event talkID="350" helpHintID="14"/>-->
+    <!--装备强化-->
+    <event talkID="406" helpHintID="6"/>
+    <!--装备分解合成-->
+    <!--<event talkID="268" helpHintID="41"/>-->
+	<!--冒险者进阶-->
+	<event talkID="142" helpHintID="91"/>
+    <!--悬赏任务领奖打开副本-->
+	<!--<event talkID="382" helpHintID="21"/>-->
+    <!--指引开启悬赏并追踪1号任务-->
+	<event talkID="252" helpHintID="63"/>
+    <!--选择视角指引-->
+	<event talkID="7" helpHintID="101"/>
+	<!--工会开启指引-->
+	<event talkID="642" helpHintID="102"/>
+	<!-- 任务162后的关闭悬赏-->
+	<!--<event talkID="389" helpHintID="113"/>-->
+    <!-- 对话后跟随指引大地图水晶传送-->
+	<event talkID="398" helpHintID="28"/>
+	<!-- 对话后跟随指引符文开启-->
+	<event talkID="439" helpHintID="56"/>
+    <!-- 对话后跟随指引竞技场-->
+	<event talkID="812" helpHintID="67"/>
+    <!-- 对话后跟随指引扫荡荒漠水塔-->
+	<event talkID="867" helpHintID="118"/>
+	<!-- 对话后跟随指引活动灵魂虚空-->
+	<event talkID="878" helpHintID="75"/>
+	<!-- 对话后跟随指引活动诸王遗宝-->
+	<!--<event talkID="890" helpHintID="71"/>-->
+	<!-- 对话后跟随指引活动藏宝图-->
+	<event talkID="890" helpHintID="114"/>
+	<!-- 对话后跟随指引大攻击按钮-->
+	<event talkID="269" helpHintID="177"/>
+	<!-- 对话后跟随指引任务追踪栏-->
+	<event talkID="285" helpHintID="176"/>
+	<!-- 对话后跟随指引任务追踪栏-->
+	<event talkID="315" helpHintID="176"/>
+	<!-- 对话后跟随指引支线任务追踪-->
+	<!--<event talkID="856" helpHintID="180"/>-->
+	<!--<魔灵指引>-->
+    <event talkID="344" helpHintID="11"/>
+	<!--<影煌战斗后指引任务追踪>-->
+    <event talkID="909" helpHintID="182"/>
+	<!--<支线任务后指引家园>-->
+    <event talkID="2952" helpHintID="189"/>
+	<!--<支线任务后指引英魂斗技场>-->
+    <event talkID="2967" helpHintID="193"/>
+	<!--<翅膀限时开启>-->
+    <event talkID="1202" helpHintID="171"/>
+	<!--<对话后指引单人挑战幻光森林>-->
+    <event talkID="169" helpHintID="222"/>
+	<!--<对话后指引激活限时坐骑>-->
+    <event talkID="904" helpHintID="226"/>
+  </FinishSpecTalkList>
+
+  <BuffToSpecLevel>
+	<!--代表24号buff在到达1层时触发3号指引-->
+    <!--<event buffID="24" level="1" helpHintID="200"/>-->
+	<!--代表24号buff在到达4层时关闭3号指引-->
+    <!--<event buffID="24" level="4" helpHintID="-200"/>-->
+  </BuffToSpecLevel>
+
+  <StartSpecTalk>
+    <event talkID="701" helpHintID="12"/>
+  </StartSpecTalk>
+  
+  <OpenSpecDlg>
+    <!--<event dlgName="DlgActivity" helpHintID="300"/> -->
+    <!--<event dlgName="DlgDungeon" helpHintID="118"/>-->
+  </OpenSpecDlg>
+  
+
+</HelpEventConf>

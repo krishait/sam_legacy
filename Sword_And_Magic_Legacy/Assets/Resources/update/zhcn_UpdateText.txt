@@ -1,0 +1,96 @@
+MOXTIDType = ConfigType
+LOCAL_VERSION = 本地版本：{0}
+SERVER_VERSION = 最新版本：{0}
+
+LINK_SERVER = 
+SKIP_UPDATE = 跳过资源更新
+START_UPDATE = 开始更新资源
+GET_UPDATE_SERVER = 获取更新服务器
+CHECK_VERSION = 获取版本信息
+UPDATE_FINISHED = 资源更新完成
+ALREAD_LATEST = 资源已最新
+UPDATE_POOR_NETWORK = 网络较差，请确认网络连通，并耐心等待更新完成
+
+ERR_SUCCESS = 成功
+ERR_GET_ADDR = 抱歉，服务器连接失败
+ERR_CANNOT_ACCESS = 抱歉，本地文件已被破坏，请您重新安装游戏
+ERR_PACKAGE = 非常抱歉，当前客户端过旧，请您重新下载最新客户端安装包
+ERR_MAINTAIN = 抱歉，服务器正在接受维护，请您稍后登录
+ERR_VERSION = 抱歉，更新版本不匹配
+ERR_URL_PARSE = URL解析错误
+ERR_OVERFLOW = 写文件越界
+ERR_CREATE_FILE = 无法创建文件
+ERR_REQ_DENIED = 抱歉，连接被拒绝
+ERR_CONNECTION = 抱歉，网络连接错误
+ERR_VERIFY_VERSION = 请勿使用外挂文件
+ERR_UNKNOWN = 抱歉，发生了未知的错误
+
+ERR_SERVER_INVALID = 更新服务器维护中
+ERR_CANNOT_AUTOUPDATE = 请您下载新的安装包
+ERR_DOWNLOAD_FAILED = 文件下载错误
+
+ERR_UPDATE_HINT = 无法登录
+ERR_HINT = 抱歉，初始化出错了
+ERR_INIT_RES = 抱歉，初始化资源出现错误，可能是资源版本不匹配，请您重新下载安装文件
+ERR_INIT_GAME = 抱歉，游戏未能完成初始化，文件数据加载失败，请您重新下载安装文件
+
+ERR_MEMERY_TITLE = 无法运行
+ERR_MEMERY = 非常抱歉，为了保证您良好的游戏体验，游戏暂设定需运行在最低1G内存的设备。
+ERR_EMOTION = cry_1;cry_2
+
+
+//界面内msgbox
+UPDATE_TITLE = 更新版本
+UPDATE_MESSAGE = 本次更新的资源大概为{0}，建议在wifi环境下更新，否则会产生流量，是否确定更新？
+UPDATE_MESSAGE2 = 下载资源才能进入游戏
+UPDATE_EMOTION = daze_1;daze_2;daze_3;daze_4;daze_5;daze_6;daze_7;daze_8
+
+INIT_TITLE = 倾力加载中，请您稍等...
+
+PING_HINT_TITLE = 网络延迟提醒
+PING_HINT_TEXT = 您的网络延迟较大，部分游戏体验可能会受到影响，请您知悉
+
+FPS_HINT_TITLE = 帧率过低提醒
+FPS_HINT_TEXT = 您的游戏帧率过低，为免影响游戏体验，建议您切换至低画质模式。是否确定切换？
+
+SHOW_TEXT1 = 正在为世界传送水晶充能...
+SHOW_TEXT2 = 正在打磨狩魔的新款飞刀...
+SHOW_TEXT3 = 正在装填藏宝图的秘密宝箱...
+SHOW_TEXT4 = 正在点燃奥术师的魔法火焰...
+SHOW_TEXT5 = 正在鼓励世界BOSS重新站起来...
+SHOW_TEXT6 = 正在统计地狱副本内的玩家伤亡...
+SHOW_TEXT7 = 正在为报名挑战副本的玩家进行组队...
+SHOW_TEXT8 = 正在准备公会集体宴会的大餐...
+SHOW_TEXT9 = 正在为情缘任务速配鲜男靓女...
+SHOW_TEXT10 = 正在清扫遗落在跨服战场中的炮灰...
+SHOW_TEXT11 = 正在为天梯排行第一的大神颁奖...
+SHOW_TEXT12 = 正在追踪公会领土战实时战况...
+SHOW_TEXT13 = 正在带领新人们飞往自由之都...
+SHOW_TEXT14 = 正在抢救副本激战中重伤的队友...
+SHOW_TEXT15 = 正在解除炼狱岛的PK惩罚...
+
+ButtonOK = 确定
+ButtonYes = 是
+ButtonNO = 否
+ButtonCancel = 取消
+ButtonOKCenter = 确定
+
+
+//打点相关
+CLASSFIELDNAME = 引导
+ActIdEnum_Game_Start = 启动游戏
+ActIdEnum_Game_Check_Update = 检查更新
+ActIdEnum_Game_Check_Update_Fail = 检查更新失败
+ActIdEnum_Game_Get_Announcement = 获取公告
+ActIdEnum_Game_Get_Server_list = 获取服务器列表
+ActIdEnum_Game_Select_Server = 选择服务器
+ActIdEnum_Game_User_Login = 账号登陆
+ActIdEnum_Game_User_login_Fail = 账号登陆失败
+ActIdEnum_Game_Create_Role = 角色创建
+ActIdEnum_Game_Create_Role_Fail = 角色创建失败
+ActIdEnum_Game_Role_Login = 角色登陆
+ActIdEnum_Game_Role_login_Fail = 角色登陆失败
+ActIdEnum_Game_Role_Guide_Start = 角色引导开始
+ActIdEnum_Game_Role_Guide_End = 角色引导失败
+ActIdEnum_Game_Role_Start_Map_Instance = 角色进入副本
+ActIdEnum_Game_Role_Finish_Map_Instance = 角色完成副本

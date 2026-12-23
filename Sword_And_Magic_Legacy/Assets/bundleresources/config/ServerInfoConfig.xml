@@ -1,0 +1,16 @@
+<ServerList ServerVersion="1" announce = "Announcement content">
+  <zone name="Internal Region">
+    <!--ip，Make sure the port corresponds to the server-side port; confirm with the server before making any changes. -->
+    <server name="Public network test" hot="true" new="true" recommand="true" isShow="true"   ip="180.150.179.193" port="29000,29001,29002,29003,29004,29005" clusterId ="2"/>
+    <server name="External testing" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.222" port="29000,29001,29002" clusterId ="9"/>
+    <server name="Planning Test" hot="true" new="true" recommand="true" isShow="true"   ip="192.168.1.200" port="29000" clusterId ="2"/>
+    <server name="QA Test 1" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.215" port="29000" clusterId ="5"/>
+    <server name="Planning Test 2" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.224" port="29000" clusterId ="6"/>
+    <server name="Spacetime distortion" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.226" port="29000" clusterId ="7"/>   
+    <server name="Guo Ju's uniform" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29002" clusterId ="1003"/>
+    <server name="Single God Server" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29003" clusterId ="3"/>
+    <server name="That Wenqiangs clothes" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29004" clusterId ="11"/>
+    <server name="Du Zhi military uniform" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29005" clusterId ="101"/>
+    <server name="Cross-server" hot="true" new="true" recommand="true" isShow="false"    ip="192.168.1.220" port="29000" clusterId ="10"/>
+  </zone>
+</ServerList>

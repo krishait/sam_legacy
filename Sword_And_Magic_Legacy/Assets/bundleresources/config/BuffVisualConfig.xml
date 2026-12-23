@@ -1,0 +1,281 @@
+<BuffVisualList>
+  <BuffVisual name="测试表现" id="0" actName="受伤" actDuration="200" bindPoint="default" isFollow="0" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="测试表现2" id="1" actName="受伤" actDuration="200" bindPoint="default" isFollow="0" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="重伤效果" id="2" actName="" actDuration="0" bindPoint="NAME" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&ZhongShang]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="火焰燃烧" id="3" actName="被击" actDuration="1000" bindPoint="HH_shenti" isFollow="0" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Beattack&Mage&Prefabs&PLAY_FS_MZ_Huo]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="防御姿态-被击中" id="4" actName="防御反击" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Warrior&Prefabs&PLAY_ZS_XuLiZhongJi_JieShu_01_ShengTi]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="防御姿态" id="5" actName="防御循环" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="防御姿态-触发BUFF" id="6" actName="被眩晕" actDuration="0" bindPoint="" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Fly&Mage&XuKongAoXiangi_huo&prefab&XuKongAoXiangi_huo]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="沙漠龙地底移动" id="7" actName="特殊移动" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="沙漠龙龙车特效" id="8" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&BOSS_ShaBaoLong&Prefabs&BOSS_ShaBaoLong_JiNeng_2]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="巨剑风系爆发" id="9" actName="" actDuration="0" bindPoint="CC_Weapon" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_WuQi_Feng_JuJian]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="法杖火系爆发" id="10" actName="" actDuration="0" bindPoint="CC_Weapon" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_WuQi_Huo_FaZhang]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="风系系爆发特效" id="11" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_WuQi_Feng]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="寒冰护盾特效" id="12" actName="" actDuration="0" bindPoint="Bip001 Spine" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Mage&Prefabs&PLAY_FS_HuoYanKongJian_Bing_FuWen02_HanBingHuJia_KongZhong]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="火系护盾特效" id="13" actName="" actDuration="0" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_HuDun_Huo]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="遁隐加速特效" id="14" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Demon&Prefabs&PLAY_SMR_DunYinShaJi_CF]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="恶魔之手-拉近" id="15" actName="恶魔之手_拉近" actDuration="500" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Demon&Prefabs&PLAY_SMR_DunYinShaJi_CF]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="恶魔之手-拉回" id="16" actName="恶魔之手_拉回" actDuration="500" bindPoint="default" isFollow="1" changeScale="1.0">
+      <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="恶魔之手-拉近_火" id="17" actName="恶魔之手_拉近_火" actDuration="500" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="火焰斗篷" id="18" actName="" actDuration="500" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&BOSS_ChuShiBoss&Prefabs&BOSS_ChuShiBoss_DianDiHuo]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="恶魔之手_拉回_火" id="19" actName="恶魔之手_拉回_火" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="法师火球缠绕" id="20" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Mage&Prefabs&PLAY_FS_ChiYanShengTian_HuoQiu]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="直线预警" id="21" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&YuJing&Prefabs&YuJing_Xian_30M]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔化" id="22" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Demon&Prefabs&PLAY_MoHua]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="直线预警2" id="23" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&YuJing&Prefabs&YuJing_ZhiXian_5M]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="固定距离圆预警" id="24" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&YuJing&Prefabs&YuJing_Yuan_5M_12M]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="冰冻" id="25" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "3" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&Boss_AiLin&Prefabs&Boss_AiLin_JiNeng_6_ZiShen]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="隐身" id="26" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "2" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="法师冰球缠绕" id="27" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Mage&Prefabs&PLAY_FS_ChiYanShengTian_Bing]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="冰雾" id="28" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "2" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_Bingdong]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="寒冰棺材" id="29" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "3" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Mage&Prefabs&HanBingGuan]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="通用-被击飞" id="30" actName="被击飞" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="通用-眩晕" id="31" actName="眩晕" actDuration="500" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_MaBi]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="通用-减速" id="32" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_JianSu]]></effectPath>
+  </BuffVisual>
+	<BuffVisual name="通用-加速" id="33" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_BUFF_JiaSu]]></effectPath>
+  </BuffVisual>
+ 	<BuffVisual name="通用-加攻" id="34" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_BUFF_GongJiShangSheng]]></effectPath>
+  </BuffVisual>
+ 	<BuffVisual name="通用-减攻" id="35" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_GongJiXiaJiang]]></effectPath>
+  </BuffVisual>
+ 	<BuffVisual name="通用-加防" id="36" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_BUFF_FangYuShangSheng]]></effectPath>
+  </BuffVisual>
+ 	<BuffVisual name="通用-减防" id="37" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_FangYuXiaJiang]]></effectPath>
+  </BuffVisual>
+   	<BuffVisual name="通用-治疗" id="38" actName="" actDuration="" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_BUFF_ShengMingHuiFu]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="通用-嘲讽" id="39" actName="" actDuration="" bindPoint="NAME" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_BeiChaoFeng]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="通用-定身" id="40" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_DingShen]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="通用-倒地" id="41" actName="倒地" actDuration="3000" bindPoint="NAME" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="通用-流血" id="42" actName="" actDuration="" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_DEBUFF_LiuXue]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="冰霜风暴" id="43" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Mage&Prefabs&PLAY_FS_BingShuangFengBao]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="防御姿态光" id="44" actName="防御循环_光" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="光系免控护盾特效" id="45" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Warrior&Prefabs&PLAY_ZS_JuJianZhiBi_FW_1_HuDun]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能疾跑" id="46" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&MoLing_JiPao]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能治疗" id="47" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&MoLing_ZhiLiao]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能护盾" id="48" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "4" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能霸体" id="49" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "5" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能净化" id="50" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&MoLing_JingHua]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能无敌" id="51" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "1" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能振奋" id="52" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&MoLing_ZhenFen]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="圣光之种爆炸" id="53" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&BOSS_JiXieSangDeLu&Prefabs&BOSS_JiXieSangDeLu_DiLe_SiWang]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="战士变大" id="54" actName="" actDuration="0" bindPoint="CC_Weapon" isFollow="1" shaderType= "7" changeScale="1.4">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_WuQi_Feng_JuJian]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="狂暴变大" id="55" actName="" actDuration="0" bindPoint="CC_Weapon" isFollow="1" changeScale="1.3">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&PLAYER_WuQi_Feng_JuJian]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="反伤" id="56" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "6" changeScale="1.0">
+  <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="标记" id="57" actName="" actDuration="" bindPoint="NAME" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Demon&Prefabs&PLAY_SMR_BiaoJi]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="小矮人头顶光" id="58" actName="" actDuration="" bindPoint="NAME" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&ShuZi_1]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="头顶3" id="59" actName="" actDuration="" bindPoint="NAME" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&3]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="战车霸体加速" id="60" actName="霸体加速" actDuration="0" bindPoint="" isFollow="1" shaderType= "5" changeScale="1.0">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="欢乐宫惩罚1S" id="61" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "3" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&Boss_AiLin&Prefabs&Boss_AiLin_JiNeng_4_LiuXing]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="战场战车绝命" id="62" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Monster&Skill&Monster_ZhanChe&Prefabs&Monster_ZhanChe_JueMingFanJi]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="大出血" id="63" actName="" actDuration="" bindPoint="Bip001 Spine2" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Skill&Demon&Prefabs&PLAY_SMR_LiuXue]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="闪电链表现用" id="64" actName="被击" actDuration="0" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&equip&Prefabs&ShanDianLian_MZ]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="控制效果递减表现" id="65" actName="" actDuration="0" bindPoint="HH_youshou" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&equip&Prefabs&DaRLingTuZhan_Buff]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="血吼表现" id="66" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&equip&Prefabs&PaoXiao_Buff]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="冰环表现" id="67" actName="" actDuration="0" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&equip&Prefabs&Bingfa_Buff]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔化旋风" id="68" actName="" actDuration="0" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Fly&BOSS_YingHuang&Prefabs&BOSS_YingHuang_JiNeng_3]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="混乱战场——冰冻光环" id="69" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "4" changeScale="1.4">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="混乱战场——吸血光环" id="70" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "5" changeScale="1.4">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="混乱战场——减速光环" id="71" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "6" changeScale="1.4">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="混乱战场——击退光环" id="72" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "7" changeScale="1.4">
+    <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="真理女神——光shader" id="73" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "4" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&BOSS_ZhenLiNvShen&Prefabs&BOSS_ZhenLiNvShen_JiNeng_1_Bai]]></effectPath>
+  </BuffVisual>
+   <BuffVisual name="真理女神——暗shader" id="74" actName="" actDuration="" bindPoint="default" isFollow="1" shaderType= "6" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&BOSS_ZhenLiNvShen&Prefabs&BOSS_ZhenLiNvShen_JiNeng_1_Hei]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能点燃" id="75" actName="" actDuration="" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&CommonEffect&BUFF&Prefabs&MoLing_DianRan]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="魔灵主动技能刷新" id="76" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Program&Prefabs&LiHua]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="宠物变身" id="77" actName="" actDuration="" bindPoint="default" isFollow="0" changeScale="1.0">
+    <effectPath><![CDATA[Effect&ChongWu&Prefabs&ChongWu_BianShen]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="游侠武器减甲" id="78" actName="" actDuration="" bindPoint="HH_shenti" isFollow="0" changeScale="1.0">
+    <effectPath><![CDATA[Effect&equip&Prefabs&PLAY_Archer_PoJia_Buff]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="鹰之种" id="79" actName="" actDuration="0" bindPoint="HH_LeftBack_GongJian" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&Player&Skill&Archer&Prefabs&BUFF_Ying]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="熊之种" id="80" actName="" actDuration="0" bindPoint="HH_LeftBack_GongJian" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&Player&Skill&Archer&Prefabs&BUFF_Xiong]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="灵魂链红" id="81" actName="被击" actDuration="0" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&ChongWu&Prefabs&ChongWu_XiNiu_Bao_Hong]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="灵魂链蓝" id="82" actName="被击" actDuration="0" bindPoint="HH_shenti" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&ChongWu&Prefabs&ChongWu_XiNiu_Bao_Lan]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="灵魂链流血" id="83" actName="" actDuration="0" bindPoint="Bip001 Spine2" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[Effect&ChongWu&Prefabs&ChongWu_XiNiu_LiuXue]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="圣山BOSS二阶段切换姿态" id="84" actName="特殊移动" actDuration="0" bindPoint="" isFollow="1" changeScale="1.0">
+  <effectPath><![CDATA[]]></effectPath>
+  </BuffVisual>
+  <BuffVisual name="天使无敌护罩" id="85" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Monster&Skill&Monster_ShengZuTianShi&Prefabs&Monsrer_ShenZuTianShi_JiNeng_5]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="惩戒之剑" id="86" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Beattack&Warrior&Prefabs&PLAY_ZS_FANGYUFANJI_MZ_Guang]]></effectPath>
+  </BuffVisual>
+    <BuffVisual name="烈焰灼身" id="87" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&Player&Beattack&Mage&Prefabs&PLAY_FS_YunShiShu_SuiLie_XunHuan]]></effectPath>
+  </BuffVisual>
+      <BuffVisual name="瘴气侵体" id="88" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&Boss_AiLin&Prefabs&Boss_AiLin_JiNeng_3_HuiFu]]></effectPath>
+  </BuffVisual>
+      <BuffVisual name="魔气护体" id="89" actName="" actDuration="" bindPoint="default" isFollow="1" changeScale="1.0">
+    <effectPath><![CDATA[Effect&BOSS&Skill&BOSS_KeYaoNan&Prefabs&BOSS_KeYaoNan_JiNeng_3]]></effectPath>
+  </BuffVisual>
+</BuffVisualList>
+
+
+<!--effectPath写resources目录下的相对路径,比如"Effect&Player&Skill1",注意,路径分隔符是 "&"
+    NONE = 0,
+    GOLD = 1,
+    TRANSPARENT = 2,
+    CHILL = 3,
+    SHIELD = 4,
+    IMMUNE = 5,-->

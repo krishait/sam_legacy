@@ -1,0 +1,8 @@
+# No line end conversion anywhere: map data, bundled texts and scripts must stay byte for byte.
+* -text
+
+# Keys are replaced by placeholders when these files are committed.
+# The filter "samsecrets" lives in the git config of the owner's PC.
+/Assets/Scripts/Assembly-CSharp/DlgChatOutputCell.cs filter=samsecrets
+/Assets/Scripts/Assembly-CSharp/UDPMan.cs filter=samsecrets
+/Assets/Scripts/Assembly-CSharp/YunvaMan.cs filter=samsecrets

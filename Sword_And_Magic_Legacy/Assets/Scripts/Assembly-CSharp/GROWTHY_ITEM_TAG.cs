@@ -1,0 +1,8 @@
+public enum GROWTHY_ITEM_TAG
+{
+	CHANGE = 0,
+	EVOLUTION = 1,
+	REINFORCE = 2,
+	SYNTHESIS = 3,
+	DISASSEMBLE = 4
+}

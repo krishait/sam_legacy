@@ -1,0 +1,63 @@
+<LoginRoleConf>
+  
+  <SelectRoleConf pos = "(0.0, 0.0, 0.0)" rotate = "(0, -165.4387, 0)" campos = "(0.0, 1.0, -3.0)" camrotate = "(0, 0, 0)"/>
+  
+  <CreateRoleList>	
+    <Profession id="1" name="战士展示模型">
+      <Player gender = "0" open = "2" pos = "(-9.41, 0.01, 7.70)" rotate = "(0, 0, 0)" skin = "821" weapon = "25"  icon = "role_male_zhanshi">
+        <Camera initpos ="(-10.9100, 2.6600, 8.5800)" initrotate = "(49.3600, 126.0000, 84.0928)"/>
+        <Animation><![CDATA[Animator&SceneObject&ZSNANXUANREN]]></Animation>
+      </Player>
+      <Player gender = "1" open = "2" pos = "(5.24, 8.12, 5.27)" rotate = "(0, -179.3, 0)" skin = "821" weapon = "25"  icon = "role_female_zhanshi">
+        <Camera initpos ="(6.0106, 9.4200, 2.8604)" initrotate = "(7.8000, 344.7000, 358.9508)"/>
+        <Animation><![CDATA[Animator&SceneObject&ZSNVXUANREN]]></Animation>
+      </Player>    
+	  </Profession>
+	
+    <Profession id="2" name="狩摩展示模型">
+      <Player gender = "0" open = "2" pos = "(0.58, 0.01, 9.09)" rotate = "(0, -156.3, 0)" skin = "822" weapon = "26"  icon = "role_male_shoumo">
+        <Camera initpos ="(3.5405, 2.0270, 8.7187)" initrotate = "(21.8106, 286.7000, 343.6848)"/>
+        <Animation><![CDATA[Animator&SceneObject&SMRXUANREN]]></Animation>
+      </Player>
+	  </Profession>	
+	
+    <Profession id="3" name="法师展示模型">
+      <Player gender = "0" open = "2" pos = "(-1.99, 5.86, -0.41)" rotate = "(0, 76.1, 0)" skin = "819" weapon = "23"  icon = "role_male_fashi">
+        <Camera initpos ="(-1.4469, 7.6600, 1.5581)" initrotate = "(16.6000, 196.1000, 268.2241)"/>
+        <Animation><![CDATA[Animator&SceneObject&FSNANXUANREN]]></Animation>
+      </Player>
+      <Player gender = "1" open = "2" pos = "(7.36, 3.17, -1.16)" rotate = "(0, -72.7, 0)" skin = "819" weapon = "23"  icon = "role_female_fashi">
+        <Camera initpos ="(5.2475, 4.5570, -1.6541)" initrotate = "(15.8400, 78.3000, 12.9235)"/>
+        <Animation><![CDATA[Animator&SceneObject&FSNVXUANREN]]></Animation>
+      </Player>
+	  </Profession>	
+	
+    <Profession id="4" name="舞娘展示模型">
+      <Player gender = "1" open = "2" pos = "(0.02, 1.51, 2.08)" rotate = "(0, 0, 0)" skin = "820" weapon = "0"  icon = "role_female_wuniang">
+        <Camera initpos ="(-1.1154, 3.5800, 2.2100)" initrotate = "(38.3600, 103.0000, 47.2397)"/>
+        <Animation><![CDATA[Animator&SceneObject&WNXUANREN]]></Animation>
+      </Player>
+	  </Profession>
+  
+    <Profession id="5" name="游侠展示模型">
+      <Player gender = "0" open = "2" pos = "(8.57, 0.01, 16.28)" rotate = "(0, 0, 0)" skin = "823" weapon = "27"  icon = "role_male_youxia">
+        <Camera initpos ="(5.600, 1.0000, 16.5100)" initrotate = "(-2, 85.0000, 0)"/>
+        <Animation><![CDATA[Animator&SceneObject&GJSNANXUANREN]]></Animation>
+      </Player>
+      <Player gender = "1" open = "2" pos = "(-9.02, 8.12, 12.97)" rotate = "(0, -179.3, 0)" skin = "823" weapon = "27"  icon = "role_female_youxia">
+        <Camera initpos ="(-7.7106, 9.6482, 10.6122)" initrotate = "(5.5279, -48.2034, 0)"/>
+        <Animation><![CDATA[Animator&SceneObject&GJSNVXUANREN]]></Animation>
+      </Player>  
+	  </Profession>	
+  
+    <Profession id="6" name="迅刺展示模型">
+      <Player gender = "1" open = "2" pos = "(5.24, 8.12, 5.27)" rotate = "(0, -179.3, 0)" skin = "14091" weapon = "3539"  icon = "role_female_xunci">
+        <Camera initpos ="(6.0106, 9.4200, 2.8604)" initrotate = "(7.8000, 344.7000, 358.9508)"/>
+        <Animation><![CDATA[Animator&SceneObject&XCXUANREN]]></Animation>
+      </Player>    
+	  </Profession> 
+    
+  
+
+  </CreateRoleList>
+</LoginRoleConf>

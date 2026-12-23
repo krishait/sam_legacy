@@ -1,0 +1,4 @@
+public enum LEAGUE_INCR_REPU
+{
+	LEAGUE_INCR_REPU_ACTIVE = 0
+}

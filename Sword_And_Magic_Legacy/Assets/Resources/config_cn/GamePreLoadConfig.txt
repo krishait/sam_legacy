@@ -1,0 +1,16 @@
+<!--StayType 表示预加载的内容在内存中生命周期。选项有3个：0为使用生命周期，1为当前场景生命周期，
+      2为整个游戏生命周期。此选项针对所有的预加载都生效-->
+    <!--Priority 表示优先级。默认为1.选项有4个：0为最低级，1为正常级，2为高级，3为最高级
+      此选项会直接影响游戏其他资源的加载顺序，慎用-->
+<GamePreCacheList>
+  <CacheLst id="0" name="副本结算特效">
+    <Item StayType = "1" Priority = "3">
+      <Path><![CDATA[Effect&UI&Prefabs&UI_SanXing_01]]></Path>
+    </Item>
+  </CacheLst>
+  <CacheLst id="1" name="藏宝图怪物">
+    <Item StayType = "1" Priority = "3">
+    <NpcID tid = "4678|4679|4680|4681|4682|4683|4684|4685|4676|4674|4677|4675|"/>
+    </Item>
+  </CacheLst>
+</GamePreCacheList>

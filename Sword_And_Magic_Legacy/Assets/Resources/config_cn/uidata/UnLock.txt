@@ -1,0 +1,104 @@
+<Sheet1>
+id	名称	通用限制id	目标界面	按钮路径	错误提示	锁方式
+id	name	limitId	dlgName	btnPath	errorTip	lockType
+int	string	int	string	string	stringID	int
+id请保证唯一性，并且一旦确定后请勿随意修改		GeneralLimit.xml里的id 没有是0	没有，设为null	没有，设为null。1.控件本身能响应点击2不能隐藏，被替换	没有，设为null	1加锁，2置灰，3加锁并置灰，4隐藏
+1	挂机	1	DlgMain	Anchor_BottonRight&ButtonHungUp	1242	4
+2	成就	2	DlgMainMenu	Anchor_Left&Buttons&Btn_Advan	1243	3
+3	魔灵	3	DlgMainMenu	Anchor_Left&Buttons&Btn_Pet	1244	3
+4	副本	4	DlgMainMenu	Anchor_right&Buttons&Btn_Dungeon	2798	3
+5	活动主界面	5	DlgMainMenu	Anchor_right&Buttons&Btn_Activity	2798	3
+6	锻造	6	DlgEquipMain	AnchorTopLeft&DlgTabView&UIGrid&2_GirdCell	2798	2
+7	强化	7	DlgEquipMain	AnchorTopLeft&DlgTabView&UIGrid&1_GirdCell	1245	2
+8	竞技按钮	8	DlgMainMenu	Anchor_right&Buttons&Btn_PVP	1246	3
+9	英雄副本	9	DlgDungeon	Anchor_topleft&DlgTabView&UIGrid&1_GridItem	1247	2
+10	任务	10	DlgMainMenu	Anchor_right&Buttons&Btn_Daily	1246	3
+11	3v3竞技场	11	DlgArenaChoice	AnchorCenter&Arena3V3&DlgButton	1248	2
+12	宝石	12	DlgEquipMain	AnchorTopLeft&DlgTabView&UIGrid&3_GirdCell	1249	2
+13	成就总览	13	DlgAdventureMain	AnchorTopLeft&DlgSimpleTabView&UIGrid&2_GirdCell	null	4
+14	外观发光	14	DlgSkinMain	AnchorTopLeft&DlgTabView&UIGrid&1_GirdCell	1245	2
+15	福利	34	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button3	1242	3
+16	兑换	16	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button2	null	3
+17	坐骑	17	DlgMinionMain	AnchorTopLeft&DlgTabView&UIGrid&1_GirdCell	1250	2
+18	翅膀	18	DlgMinionMain	AnchorTopLeft&DlgTabView&UIGrid&2_GirdCell	1251	2
+19	转职	19	DlgSkill	DlgSkillActive&Operation&ChangeBranchBtn	1248	3
+20	称号	20	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button9	1246	3
+21	被动技能	21	DlgSkill	AnchorTopLeft&SwitchBtn&Passive	null	4
+22	技能	22	DlgMainMenu	Anchor_Left&Buttons&Btn_Skill	1253	3
+23	幻化	23	DlgServantPropertyMain	Anchor_Center&Anchor_Left&Tab&DlgTabView&UIGrid&2_GirdCell	1254	2
+24	占星界面	36	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button5	1255	3
+25	分解界面	26	DlgInventory	Decompose	2798	2
+26	公会	27	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button8	1256	3
+27	被动技能	28	DlgSkillMain	AnchorTopLeft&SwitchBtn&DlgSimpleTabView&UIGrid&2_GirdCell	1248	2
+28	发送语音	0	null	null	null	4
+29	交易	30	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button4	1246	3
+30	升级按钮	31	DlgLeague	Anchor_Center&GuildInfo&Exp&DlgButton	1254	3
+31	捐献按钮	32	DlgLeague	Anchor_Center&GuildInfo&Fund&DlgButton	1254	3
+32	排行	33	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button6	1246	3
+33	福利	34	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button3	1242	2
+34	兑换	35	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button2	null	3
+35	占星界面	36	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button5	1255	2
+36	公会	37	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button8	1256	2
+37	交易	38	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button4	1246	2
+38	外观	39	DlgMainMenu	CenterAnchor&CenterPart&Buttons&Control - Simple Button1	1245	3
+39	附魔界面	42	null	null	null	3
+40	头像界面冒险等级	46	DlgHostInfo	Anchor_Center&AdventureGradeInfo&Bg	1243	3
+41	金币创建公会	47	DlgLeagueCreate	Anchor_center&MoneyCreate&gold_create_btn_bg	1258	2
+42	宝石	48	DlgEquipMain	AnchorTopLeft&DlgTabView&UIGrid&3_GirdCell	1249	2
+43	在线竞技场	49	DlgArenaChoice	AnchorCenter&Arena3V3&DlgButton	1248	2
+44	礼品卡	50	DlgWelfare	Anchor_Left&DlgScrollView&Scroll View&UIGrid&3_ScrollCell	1242	2
+45	群攻技能	0	null	null	1259	3
+46	大招	0	null	null	1253	3
+47	冒险者进阶	0	null	null	1242	3
+48	换线	0	null	null	1242	3
+49	15级副本	0	null	null	1260	3
+50	冒险者进阶2级	0	null	null	1261	3
+51	20级副本	0	null	null	1246	3
+52	强化转移	0	null	null	1262	3
+53	随机商店	15	DlgExchangeMain	AnchorTopLeft&DlgTabView&UIGrid&1_GirdCell	1249	2
+54	地狱难度副本	53	DlgDungeon	Anchor_topleft&DlgTabView&UIGrid&2_GridItem	3236	2
+55	符文升级按钮	55	DlgSkillActive	Anchor_Right&Operation&ForRuneSelect&HaveUnLocked&Upgrade&UpgradeBtn	1246	2
+56	战场	56	DlgArenaChoice	AnchorCenter&Battle&DlgButton	2777	2
+57	混乱战场	57	DlgArenaChoice	AnchorCenter&League&DlgButton	1263	2
+58	战场报名	56	DlgBattle	AnchorCenter&SignStat&BtnSign	2777	2
+59	公会祭神	58	DlgLeagueMain	AnchorTopLeft&DlgTabView&UIGrid&3_GirdCell	3235	2
+60	随机副本	59	DlgMainMenu	Anchor_right&Buttons&RandomDungeonBtn	3236	4
+61	血脉技能开启	60	DlgSkillMain	AnchorTopLeft&SwitchBtn&DlgSimpleTabView&UIGrid&3_GirdCell	3235	2
+62	混乱战场血脉天赋隐藏（临时）	54	DlgChaosBattle	AnchorCenter&BloodSkill_Btn	null	4
+63	愚弄放浪王	72	DlgActivityFestaval	Anchor_Center&DlgSimpleGridView&UIGrid&GridCell_11_Festaval_Act	6149	3
+64	费恩的农庄	63	DlgActivityFestaval	Anchor_Center&DlgSimpleGridView&UIGrid&GridCell_12_Festaval_BOSS	5448	3
+65	节日页签	0	DlgActivityMain	AnchorTopLeft&DlgTabView&UIGrid&1_GirdCell	4499	3
+66	一键报名	66	DlgMainMenu	Anchor_right&Buttons&OneKeyAutoMatch	1248	4
+67	纹章升级	67	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level2Scroll&DlgScrollView&Scroll View&UIGrid&1_GirdCell	5108	2
+68	加入阵营	68	DlgArenaMain	AnchorTopLeft&DlgTabView&UIGrid&2_GirdCell1	3235	3
+69	节日活动	50	DlgActivityMain	AnchorTopLeft&DlgTabView&UIGrid&2_GirdCell	4499	3
+70	魂器	71	DlgMinionMain	AnchorTopLeft&DlgTabView&UIGrid&3_GirdCell	6200	2
+71	纹章槽升级	67	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level2Scroll&DlgScrollView&Scroll View&UIGrid&2_GirdCell	5108	4
+72	翅膀淬炼	73	DlgWingMain	Anchor_Center&Anchor_Left&Tab&Level2Scroll&DlgScrollView&Scroll View&UIGrid&1_GirdCell	6348	2
+73	符文灌注	74	DlgSkillPerfusionTab	Anchor_Center&Anchor_Left&Tab&DlgTabView&UIGrid&1_GirdCell	6430	2
+74	幸运红包	75	DlgChatNormal	ChatInput&Anchor_Left&Bg_more&Btn_RedPacket	null	4
+75	聊天皮肤	76	DlgChatAppearance	ChatInput&Anchor_Left&Bg_more&Btn_ChatBox	null	4
+76	装备器灵	77	DlgEquipMain	AnchorTopLeft&DlgTabView&UIGrid&4_GirdCell	6959	2
+77	缘分觉醒	78	DlgServantShape	Anchor_Center&DlgSkinDetail&AfterUnlock&DlgTabViewAwaken&UIGrid&1_GirdCell	6960	2
+78	角色转职	79	DlgSkillMain	AnchorTopLeft&SwitchBtn&DlgSimpleTabView&UIGrid&4_GirdCell	7031	4
+79	魂器魂格	80	DlgHorcruxMain	Anchor_Center&Anchor_Left&Tab&DlgTabView&UIGrid&1_GirdCell	7141	2
+80	装备进阶	81	DlgEquipStrengthen	Anchor_Center&Anchor_Left&Tap&DlgSimpleTabView&UIGrid&4_GirdCell	7523	2
+81	军衔勋章	82	DlgTitleMain	AnchorTopLeft&DlgSimpleTabView&UIGrid&1_1_GirdCell	3236	2
+82	勋章属性查看	83	DlgHostInfo	Anchor_Center&MilitaryTitleInfo&Bg	3236	3
+83	勋章占星	84	DlgLottery	DlgSimpleGridView&UIGrid&GridCell_4	3236	2
+84	阵营占星	85	DlgLottery	DlgSimpleGridView&UIGrid&GridCell_3	3235	2
+85	纹章占星	86	DlgLottery	DlgSimpleGridView&UIGrid&GridCell_2	5108	2
+86	主界面语音	0	null	null	null	4
+87	聊天界面语音	0	null	null	null	4
+88	附魔佩戴	88	DlgFlashSecondTitle	Anchor_Center&Anchor_Left&Tap&DlgTabView&UIGrid&0_GirdCell	null	4
+89	附魔培养	88	DlgFlashSecondTitle	Anchor_Center&Anchor_Left&Tap&DlgTabView&UIGrid&1_GirdCell	null	4
+90	坐骑升级1	88	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level2Scroll&DlgScrollView&Scroll View&UIGrid&3_GirdCell	null	4
+91	翅膀强化1	88	DlgWingMain	Anchor_Center&Anchor_Left&Tab&Level2Scroll&DlgScrollView&Scroll View&UIGrid&2_GirdCell	null	4
+92	魂器注灵1	88	DlgHorcruxMain	Anchor_Center&Anchor_Left&Tab&Level2Scroll&DlgScrollView&Scroll View&UIGrid&2_GirdCell	null	4
+93	坐骑升级2	88	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level2Scroll&DlgScrollView&Scroll View&UIGrid&4_GirdCell	null	4
+94	坐骑升级3	88	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level2Scroll&DlgScrollView&Scroll View&UIGrid&5_GirdCell	null	4
+95	翅膀强化2	88	DlgWingMain	Anchor_Center&Anchor_Left&Tab&Level2Scroll&DlgScrollView&Scroll View&UIGrid&3_GirdCell	null	4
+96	翅膀强化3	88	DlgWingMain	Anchor_Center&Anchor_Left&Tab&Level2Scroll&DlgScrollView&Scroll View&UIGrid&4_GirdCell	null	4
+97	魂器注灵1	88	DlgHorcruxMain	Anchor_Center&Anchor_Left&Tab&Level2Scroll&DlgScrollView&Scroll View&UIGrid&3_GirdCell	null	4
+98	坐骑标签4	88	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level1Scroll&DlgScrollView&Scroll View&UIGrid&3_GirdCell	null	4
+99	坐骑标签3	17	DlgMountSecondPage	AnchorCenter&Anchor_Left&Level1Scroll&DlgScrollView&Scroll View&UIGrid&2_GirdCell	null	4

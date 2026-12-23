@@ -1,0 +1,15 @@
+<Sheet1>
+任务id	名称(不能空着，无意义的话写null)	任务id	冒险者等级	界面背景图片	追踪按钮可点击的条件（XX任务完成）
+id	name	taskId	adventureLV	bgIcon	traceCondition
+int	stringID	int	int	string	int
+id请保证唯一性，并且一旦确定后请勿随意修改					
+1	156	161	0	dungeon_inlist_img_bg2	0
+2	157	162	0	dungeon_inlist_img_bg6	0
+3	158	282	0	dungeon_inlist_img_bg8	0
+4	159	164	0	dungeon_inlist_img_bg1	0
+5	160	165	0	dungeon_inlist_img_bg12	0
+6	156	161	1	dungeon_inlist_img_bg2	158
+7	157	162	1	dungeon_inlist_img_bg6	161
+8	158	282	1	dungeon_inlist_img_bg8	162
+9	159	164	1	dungeon_inlist_img_bg1	282
+10	160	165	1	dungeon_inlist_img_bg12	164

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: jiuseluboss_Android_0
+  m_Shader: {fileID: 4800000, guid: 3ed4157272d7121498b7460df77bdb00, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 2800000, guid: 6cc199ddb525b3d44825a2b9f8af6e94, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ChannelMap:
+        m_Texture: {fileID: 2800000, guid: 9e9b84639e3e3034296d88350b253743, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: d39037faa5ac6a744acf57291f0b7889, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectMap:
+        m_Texture: {fileID: 2800000, guid: bb026b1f616c78a4ba19860a6f422523, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _highLightMap:
+        m_Texture: {fileID: 2800000, guid: 1ad21cf1505d9484cb796b361c1ebc60, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _RimPower: 10
+    - _ambientFactor: 1
+    - _cullOff: 0.64285713
+    - _flash: 0
+    - _glowColor: 0.94642854
+    - _highLightAniSpeed: 0.8
+    - _highLightFactor: 1
+    - _lightFactor: 0
+    - _shineness: 10
+    m_Colors:
+    - _Color: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
+    - _RimColor: {r: 0.102941155, g: 0.0075692036, b: 0.021381672, a: 1}
+    - _SpecColor: {r: 0.1544118, g: 0.049956758, b: 0.049956758, a: 1}
+    - _flashColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _lightPos: {r: 1, g: 1, b: -1, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

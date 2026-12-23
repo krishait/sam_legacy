@@ -1,0 +1,7 @@
+public enum UEHostHomeState
+{
+	HOME_PLAYER_UNKNOW = -1,
+	HOME_PLAYER_NOHOME = 0,
+	HOME_PLAYER_AUCTION = 1,
+	HOME_PLAYER_OWN = 2
+}

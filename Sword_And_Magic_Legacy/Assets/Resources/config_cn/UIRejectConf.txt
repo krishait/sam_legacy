@@ -1,0 +1,3159 @@
+
+
+<Root>
+  <!-- 是否在客户端控制台打印Debug信息 -->
+  <Debug
+    ShowDebug="false"
+    AddRejectMsg="RejectInfo 1 -------> 添加互斥: {0}把{1}互斥掉了, 需要恢复?({2})"
+    CannotRecoverMsg="RejectInfo 2 -------> 互斥恢复失败：被{0}互斥掉的界面{1}试图恢复，又被{2}互斥掉了，还需要恢复吗？({3})"
+    ForceRecoverMsg="RejectInfo 3 -------> 互斥强制恢复：被{0}互斥掉的界面{1}已被关闭，需要假恢复，虽然逻辑上恢复成功，但不再显示"
+    SucceedToRecoverMsg ="RejectInfo 4 -------> 互斥恢复成功：被{0}互斥掉的界面{1}恢复成功"
+    RemoveRecoverMsg ="RejectInfo 5 -------> 移除互斥：独占界面{0}主动显示，不再需要恢复，之前被{1}互斥的信息移除"
+    RejectBeginMsg ="RejectInfo 6 -------> 互斥开始：{0}显示了，准备互斥当前显示的界面"
+    RecoverBeginMsg ="RejectInfo 7 -------> 恢复开始：{0}关闭了，准备恢复被它互斥掉的界面"
+  />
+
+  <!-- 永远不会被互斥的界面 -->
+  <ConstDlgList>
+    <DlgBase dlgName="DlgConsole"/>
+    <!--DlgBase dlgName="DlgMsgBoxManager"/-->
+    <!--DlgBase dlgName="DlgMsgBox"/-->
+    <DlgBase dlgName="DlgLoading"/>
+    <DlgBase dlgName="DlgSceneOpen"/>
+    <DlgBase dlgName="DlgTouchScreen"/>
+    <DlgBase dlgName="DlgArena3V3Match"/>
+    <DlgBase dlgName="DlgVision3V3Match"/>
+    <DlgBase dlgName="DlgTeamMatch"/>
+    <DlgBase dlgName="DlgRevive"/>
+    <DlgBase dlgName="DlgCommonSuccess"/>
+    <DlgBase dlgName="DlgVoiceRecording"/>
+    <DlgBase dlgName="DlgFlowerReceive"/>
+    <DlgBase dlgName="DlgWaitingForLogin"/>
+    <DlgBase dlgName="DlgFailedToLogin"/>
+    <DlgBase dlgName="DlgNoticeDialog"/>
+    <DlgBase dlgName="DlgWaterMark"/>
+    <DlgBase dlgName="DlgVision3V3Buff"/>
+    <DlgBase dlgName="DlgVision3V3Result"/>
+    <DlgBase dlgName="DlgVisionDeath"/>
+    <DlgBase dlgName="DlgVision3V3Win"/>
+    <!--DlgBase dlgName="DlgPreviewPush"/-->
+    <!--DlgBase dlgName="DlgChatTip"/-->
+    <!--DlgBase dlgName="DlgTipProp"/-->
+    <!--DlgBase dlgName="DlgCommonExp"/-->
+    <!--DlgBase dlgName="DlgFightPower"/-->
+    <!--DlgBase dlgName="DlgTipMan"/-->
+    <!--DlgBase dlgName="DlgHelpHint"/-->
+    <!--DlgBase dlgName="DlgHintCover"/-->
+    <!--DlgBase dlgName="DlgQuickAction"/-->
+  </ConstDlgList>
+
+  <!-- 被互斥掉后，总是需要恢复的界面 -->
+  <MustRecoverDlgList>
+    <DlgBase dlgName="DlgNoticeArrow"/>
+    <DlgBase dlgName="DlgMain"/>
+    <DlgBase dlgName="DlgTeamMate"/>
+    <DlgBase dlgName="DlgJoystick"/>
+    <DlgBase dlgName="DlgInviteMessage"/>
+    <DlgBase dlgName="DlgMessageCenter"/>
+    <DlgBase dlgName="MsgFurnitureMsg"/>
+    <DlgBase dlgName="DlgWelfarePackage"/>
+    <DlgBase dlgName="DlgVision3V3Buff"/>
+    <DlgBase dlgName="DlgVision3V3Death"/>
+	<DlgBase dlgName="DlgPreviewPush"/>
+    
+  </MustRecoverDlgList>
+
+  <!-- 独占界面互斥信息，RejectInfo里只填跟它不互斥的，注意Panel里只能填Panel，不能填子界面 -->
+  <ExceptRejectList>
+
+	<!--【开屏推送】 -->
+    <DlgBase dlgName="DlgPreviewPush" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgMain"/>
+    </DlgBase>
+    <!--【悬浮】 -->
+    <DlgBase dlgName="DlgEquipSoulHover" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgLottery"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgEquipHoverPropPreview"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <!--ExceptRejectInfo dlgName="DlgSystemMail"/-->
+    </DlgBase>
+    <!--【悬浮】 -->
+    <DlgBase dlgName="DlgMedalHover" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgLottery"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgEquipHoverPropPreview"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <!--ExceptRejectInfo dlgName="DlgSystemMail"/-->
+    </DlgBase>
+    <!--【悬浮】 -->
+    <DlgBase dlgName="DlgEquipHover" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgLottery"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgEquipHoverPropPreview"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <!--ExceptRejectInfo dlgName="DlgSystemMail"/-->
+    </DlgBase>
+    <DlgBase dlgName="DlgItemHover" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <!--ExceptRejectInfo dlgName="DlgSystemMail"/-->
+    </DlgBase>
+
+    <!--【通用购买】 -->
+    <DlgBase dlgName="DlgGeneralItemBuy" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【装备包购买】 -->
+    <DlgBase dlgName="DlgInventoryUnlock" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【主菜单】 -->
+    <DlgBase dlgName="DlgMainMenu" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgCashHelp"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【日常】界面 -->
+    <DlgBase dlgName="DlgTaskMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFeederTask"/>
+      <ExceptRejectInfo dlgName="DlgDailyTask"/>
+      <ExceptRejectInfo dlgName="DlgWeeklyTask"/>
+      <ExceptRejectInfo dlgName="DlgTaskHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+	  <ExceptRejectInfo dlgName="DlgFightPoint"/>
+    </DlgBase>
+
+
+
+    <!--【装备】 -->
+    <DlgBase dlgName="DlgEquipMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgEquip"/>
+      <ExceptRejectInfo dlgName="DlgEquipReinforce"/>
+	    <ExceptRejectInfo dlgName="DlgEquipUpgrade"/>
+	    <ExceptRejectInfo dlgName="DlgEquipRecast"/>
+	    <ExceptRejectInfo dlgName="DlgEquipInherit"/>
+	    <ExceptRejectInfo dlgName="DlgEquipRecastConfirm"/>
+	    <ExceptRejectInfo dlgName="DlgEquipHoverPropPreview"/>
+	    <ExceptRejectInfo dlgName="DlgEquipStrengthen"/>
+      <ExceptRejectInfo dlgName="DlgEquipForge"/>
+      <ExceptRejectInfo dlgName="DlgEquipCompose"/>
+      <ExceptRejectInfo dlgName="DlgEquipPolish"/>
+      <ExceptRejectInfo dlgName="DlgEquipDecompose"/>
+      <ExceptRejectInfo dlgName="DlgGeneralItemBuy"/>
+      <ExceptRejectInfo dlgName="DlgGemInlay"/>
+      <ExceptRejectInfo dlgName="DlgGemCompose"/>
+      <ExceptRejectInfo dlgName="DlgGemMain"/>
+      <ExceptRejectInfo dlgName="DlgEquipHelp"/>
+      <ExceptRejectInfo dlgName="DlgGemSlotRefine"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgEquipSoul"/>
+      <ExceptRejectInfo dlgName="DlgEquipSoulInlay"/>
+      <ExceptRejectInfo dlgName="DlgEquipSoulReinforce"/>
+      <ExceptRejectInfo dlgName="DlgEquipSoulDecompose"/>
+      <ExceptRejectInfo dlgName="DlgGemChange"/> 
+      <ExceptRejectInfo dlgName="DlgEquipSoulReinforceSuc"/>    
+      <ExceptRejectInfo dlgName="DlgEquipAdvance"/>    
+    </DlgBase>
+
+    <!--【详细属性】 -->
+    <DlgBase dlgName="DlgPlayerProp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【技能】 -->
+    <DlgBase dlgName="DlgSkillMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgSkillActive"/>
+      <ExceptRejectInfo dlgName="DlgSkillPassive"/>
+      <ExceptRejectInfo dlgName="DlgSkillHelp"/>
+      <ExceptRejectInfo dlgName="DlgLeagueHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgSkillBlood"/>
+      <ExceptRejectInfo dlgName="DlgChangeProfession"/>
+	    <ExceptRejectInfo dlgName="DlgSkillPerfusionTab"/>
+	    <ExceptRejectInfo dlgName="DlgSkillPerfusion"/>
+      <ExceptRejectInfo dlgName="DlgChangeProfessionHelp"/>
+	  
+    </DlgBase>
+    <!--【使魔】一级标签界面 -->
+    <DlgBase dlgName="DlgMinionMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgServantPropertyMain"/>
+      <ExceptRejectInfo dlgName="DlgMountSecondPage"/>
+      <ExceptRejectInfo dlgName="DlgServantMain"/>
+      <ExceptRejectInfo dlgName="DlgServantSummon"/>
+      <ExceptRejectInfo dlgName="DlgServantShape"/>
+      <ExceptRejectInfo dlgName="DlgServantInfo"/>
+      <ExceptRejectInfo dlgName="DlgServantEquip"/>
+      <ExceptRejectInfo dlgName="DlgServantExpStone"/>
+      <ExceptRejectInfo dlgName="DlgServantCollection"/>
+      <ExceptRejectInfo dlgName="DlgMount"/>
+      <ExceptRejectInfo dlgName="DlgMountSeal"/>
+      <ExceptRejectInfo dlgName="DlgMountSealUpgrade"/>
+      <ExceptRejectInfo dlgName="DlgServantSkillInfo"/>
+      <ExceptRejectInfo dlgName="DlgServantHelp"/>
+      <ExceptRejectInfo dlgName="DlgMountHelp"/>
+      <ExceptRejectInfo dlgName="DlgHelpServant"/>
+      <ExceptRejectInfo dlgName="DlgWing"/>
+      <ExceptRejectInfo dlgName="DlgWingRefinement"/>
+      <ExceptRejectInfo dlgName="DlgWingMain"/>
+      <ExceptRejectInfo dlgName="DlgWingHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+	  <ExceptRejectInfo dlgName="DlgHorcruxMain"/>
+      <ExceptRejectInfo dlgName="DlgHorcruxLattice"/>
+	  <ExceptRejectInfo dlgName="DlgHorcruxHelp"/>
+      <ExceptRejectInfo dlgName="DlgHorcrux"/>
+	  <ExceptRejectInfo dlgName="DlgAwakeStar"/>
+	  <ExceptRejectInfo dlgName="DlgAwakeStarPop"/>
+	  <ExceptRejectInfo dlgName="DlgAwakeAdvancePop"/>
+	  <ExceptRejectInfo dlgName="DlgAwakePop"/>
+      <ExceptRejectInfo dlgName="DlgAwakeAdvance"/>
+      <ExceptRejectInfo dlgName="DlgCommonCultivate"/>
+    </DlgBase>
+    
+    <!--【魔灵经验界面】-->
+    <DlgBase dlgName="DlgServantExpStone" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【改名界面】-->
+    <DlgBase dlgName="DlgChangeName" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【公会改名界面】-->
+    <DlgBase dlgName="DlgLeagueChangeName" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【魔灵帮助界面】-->
+
+
+
+    <!--【成就】一级标签界面 -->
+    <DlgBase dlgName="DlgAdventureMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgAdventureAchieve"/>
+      <ExceptRejectInfo dlgName="DlgAdventureLevel"/>
+      <ExceptRejectInfo dlgName="DlgAdventureName"/>
+      <ExceptRejectInfo dlgName="DlgAdventureHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【PVP】一级标签界面 -->
+    <DlgBase dlgName="DlgArenaMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgArenaOffLine"/>
+      <ExceptRejectInfo dlgName="DlgArena3V3"/>
+      <ExceptRejectInfo dlgName="DlgArena3V3Match"/>
+      <ExceptRejectInfo dlgName="DlgArena3V3Help"/>
+      <ExceptRejectInfo dlgName="DlgBattle"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgArenaChoice"/>
+      <ExceptRejectInfo dlgName="DlgActivityBattle"/>
+    </DlgBase>
+
+    <!--【阵营战】 -->
+    <DlgBase dlgName="DlgJoinTheCamp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgTheCamp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase> 
+    
+        <!--【阵营帮助界面】 -->
+    <DlgBase dlgName="DlgPVPNumHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【军功帮助界面】 -->
+    <DlgBase dlgName="DlgExploitHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【功勋帮助界面】 -->
+    <DlgBase dlgName="DlgMeritouriousHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【竞技场相关界面】 -->
+    <DlgBase dlgName="DlgArenaAwardInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgArenaAwardDesc" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgArenaCombatLog" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgArenaRankings" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgArenaOffLine" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgArenaAwardDesc"/>
+      <ExceptRejectInfo dlgName="DlgArenaAwardInfo"/>
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【离线竞技场开始】 -->
+    <DlgBase dlgName="DlgArenaStart" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【离线竞技场结算】界面 -->
+    <DlgBase dlgName="DlgArenaResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【地图】界面 -->
+    <DlgBase dlgName="DlgMap" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【副本】界面 -->
+    <DlgBase dlgName="DlgDungeon" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgDungeonHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【活动】界面 -->
+    <DlgBase dlgName="DlgActivityMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgActivity"/>
+      <ExceptRejectInfo dlgName="DlgActivityFestaval"/>
+      <ExceptRejectInfo dlgName="DlgActivityPeriodic"/>
+      <ExceptRejectInfo dlgName="DlgActivityBattle"/>
+    </DlgBase>
+
+    <!--【活动相关界面】-->
+    <DlgBase dlgName="DlgBountyTask" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgActivityInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgActivityBattle" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgBountyHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    <DlgBase dlgName="DlgActivityTimeLimit" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【摄像机】界面 -->
+    <DlgBase dlgName="DlgCameraMove" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgNormalDialog"/>
+      <ExceptRejectInfo dlgName="DlgLottery"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【Loading】界面 -->
+    <DlgBase dlgName="DlgLoading" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgLogin"/>
+      <ExceptRejectInfo dlgName="DlgSelectRole"/>
+      <ExceptRejectInfo dlgName="DlgArenaOffLine"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【组队匹配确认】界面 -->
+    <DlgBase dlgName="DlgTeamMatch" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【3V3组队匹配确认】界面 -->
+    <DlgBase dlgName="DlgArena3V3Match" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【3V3结果】界面 -->
+    <DlgBase dlgName="DlgArena3V3Result" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【点金】界面 -->
+    <DlgBase dlgName="DlgMidas" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgCashHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【购买体力】界面 -->
+    <DlgBase dlgName="DlgStrengthPoint" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgCashHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【全屏剧情对话】界面 -->
+    <DlgBase dlgName="DlgFSDialog" needRecoverAll="true"/>
+
+    <!--【视角模式切换】指引界面 -->
+    <DlgBase dlgName="DlgGuidChangeView" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【新技能获得】界面 -->
+    <DlgBase dlgName="DlgGuidNewSkillCtrl" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+        
+        <!--【技能灌注帮助界面】 -->
+    <DlgBase dlgName="DlgSkillPerfusionHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【改名】界面 -->
+    <DlgBase dlgName="DlgHostRename" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+	  <ExceptRejectInfo dlgName="DlgWelfarePackageActivity"/>
+    </DlgBase>
+
+    <!--【背包】界面 -->
+    <DlgBase dlgName="DlgInventory" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【占星】界面 -->
+    <DlgBase dlgName="DlgLottery" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgLotteryResult"/>
+      <ExceptRejectInfo dlgName="DlgLotteryServant"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgLotteryHelp"/>
+      <!--<ExceptRejectInfo dlgName="DlgItemHover"/>-->
+    </DlgBase>
+
+    <!--【交易拍卖】界面 -->
+    <DlgBase dlgName="DlgAuctionMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgAuctionSell"/>
+      <ExceptRejectInfo dlgName="DlgAuctionFilter"/>
+      <ExceptRejectInfo dlgName="DlgAuctionSearch"/>
+      <ExceptRejectInfo dlgName="DlgAuctionSortSetting"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgAuctionSellSetting" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgAuctionSortSetting" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgAuctionSearch" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【战场】界面 -->
+    <DlgBase dlgName="DlgBattle" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgBattleAward"/>
+      <ExceptRejectInfo dlgName="DlgBattleInfo"/>
+    </DlgBase>
+    
+    <DlgBase dlgName="DlgBattleModeSelect" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgBattleAward"/>
+      <ExceptRejectInfo dlgName="DlgBattleInfo"/>
+    </DlgBase>
+    
+    <!--【战场】界面 -->
+    <DlgBase dlgName="DlgBattleRank" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgBattleAward"/>
+    </DlgBase>
+
+    <!--【公会排名】界面 -->
+    <DlgBase dlgName="DlgLeagueRank" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgBattleAward"/>
+    </DlgBase>
+
+    <!--【战场奖励】界面 -->
+    <DlgBase dlgName="DlgBattleAward" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【战场规则】界面 -->
+    <DlgBase dlgName="DlgBattleInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+	
+	<!--【变身战场】界面 -->
+    <DlgBase dlgName="DlgActivityFestivalBattle" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgActivityFestivalBattleAward"/>
+      <ExceptRejectInfo dlgName="DlgActivityFestivalBattleHelp"/>
+    </DlgBase>
+	
+    <!--【变身战场规则】界面 -->
+    <DlgBase dlgName="DlgActivityFestivalBattleHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+	  </DlgBase>
+	  
+    <!--【变身战场奖励】界面 -->
+    <DlgBase dlgName="DlgActivityFestivalBattleAward" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+		</DlgBase>
+		
+    <!--【称号】界面 --><!--
+    <DlgBase dlgName="DlgAdventureName" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>-->
+
+    <!--【称号】界面 -->
+    <DlgBase dlgName="DlgTitleMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgTitleSecondPage"/>
+      <ExceptRejectInfo dlgName="DlgAdventureNameSecondPage"/>
+      <ExceptRejectInfo dlgName="DlgAdventureName"/>
+      <ExceptRejectInfo dlgName="DlgMilitaryTitleLevel"/>
+      <ExceptRejectInfo dlgName="DlgMilitaryMedal"/>
+      <ExceptRejectInfo dlgName="DlgCommonCultivate"/>
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【称号】界面 -->
+    <DlgBase dlgName="DlgMilitaryMedalDecompose" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【称号】界面 -->
+    <DlgBase dlgName="DlgMilitaryUpgrade" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【称号】界面 -->
+    <DlgBase dlgName="DlgHostMedalPropPreview" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--幸运大转盘 -->
+    <DlgBase dlgName="DlgWelfareLuckyWheel" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--幸运大转盘 -->
+    <DlgBase dlgName="DlgWelfareLuckyWheelHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--幸运大转盘 -->
+    <DlgBase dlgName="DlgWelfareLuckyWheelRewardPreview" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【加入或创建公会】界面 -->
+    <DlgBase dlgName="DlgLeagueJoinOrCreate" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【创建公会】界面 -->
+    <DlgBase dlgName="DlgLeagueCreate" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【加入公会】界面 -->
+    <DlgBase dlgName="DlgLeagueJoin" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【公会】一级标签界面 -->
+    <DlgBase dlgName="DlgLeagueMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgLeague"/>
+      <ExceptRejectInfo dlgName="DlgLeagueMember"/>
+      <ExceptRejectInfo dlgName="DlgLeagueMemberMain"/>
+      <ExceptRejectInfo dlgName="DlgLeagueApplyList"/>
+      <ExceptRejectInfo dlgName="DlgLeagueActivityHelp"/>
+      <ExceptRejectInfo dlgName="DlgLeaguePower"/>
+      <ExceptRejectInfo dlgName="DlgLeagueHelp"/>
+      <ExceptRejectInfo dlgName="DlgLeagueRecord"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgLeagueBoss"/>
+      <ExceptRejectInfo dlgName="DlgLeagueKPHelp"/>
+      <ExceptRejectInfo dlgName="DlgLeagueSkill"/>
+      <ExceptRejectInfo dlgName="DlgLeagueInfoMain"/>
+      <ExceptRejectInfo dlgName="DlgLeagueWelfare"/>
+      <ExceptRejectInfo dlgName="DlgLeagueSacrifice"/>
+    </DlgBase>
+
+    <!--【公会福利换购】 -->
+    <DlgBase dlgName="DlgLeagueWelfare" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【协助祭神】界面 -->
+    <DlgBase dlgName="DlgLeagueSacrificeAssist" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【公会捐献】界面 -->
+    <DlgBase dlgName="DlgLeagueDonation" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【竞技场3v3】界面 -->
+    <DlgBase dlgName="DlgArena3V3" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgArena3V3Help"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【3V3竞技场开始】 -->
+    <DlgBase dlgName="DlgArena3V3Start" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【竞技场购买门票】界面 -->
+    <DlgBase dlgName="DlgArena3V3Ticket" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【竞技场奖励】界面 -->
+    <DlgBase dlgName="DlgArena3V3Award" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【副本结算】界面 -->
+    <DlgBase dlgName="DlgInstanceResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgDungeonVictory"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【等级提升】界面 -->
+    <!--<DlgBase dlgName="DlgLevelUp" needRecoverAll="true"/>-->
+
+    <!--【QTE】界面 -->
+    <DlgBase dlgName="DlgQTE" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgTargetMain"/>
+    </DlgBase>
+
+    <!--【附近玩家】界面 -->
+    <DlgBase dlgName="DlgTeamNearPlayer" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【排行榜】界面 -->
+    <DlgBase dlgName="DlgRanksMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgRankPlayerFightPoint"/>
+      <ExceptRejectInfo dlgName="DlgRankPlayerlevel"/>
+      <ExceptRejectInfo dlgName="DlgRankPlayerArena"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgRank3v3"/>
+      <ExceptRejectInfo dlgName="DlgRankBadmen"/>
+      <ExceptRejectInfo dlgName="DlgRankLeague"/>
+      <ExceptRejectInfo dlgName="DlgRankMountFightPoint"/>
+      <ExceptRejectInfo dlgName="DlgRankOccupationLevel"/>
+      <ExceptRejectInfo dlgName="DlgRankServentFightPoint"/>
+      <ExceptRejectInfo dlgName="DlgRankWingFightPoint"/>
+      <ExceptRejectInfo dlgName="DlgRank3V3"/>
+      <ExceptRejectInfo dlgName="DlgRankFlower"/>
+      <ExceptRejectInfo dlgName="DlgRankHomePoint"/>
+      <ExceptRejectInfo dlgName="DlgFlowerGive"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgRankAchievement"/>
+      <ExceptRejectInfo dlgName="DlgRankPretige"/>
+      <ExceptRejectInfo dlgName="DlgRanksList"/>
+      <ExceptRejectInfo dlgName="DlgServerLevel"/>
+      <ExceptRejectInfo dlgName="DlgRankCampLeague"/>
+      <ExceptRejectInfo dlgName="DlgRankCampPersonal"/>
+      <ExceptRejectInfo dlgName="DlgRankHundredTower"/>
+      <ExceptRejectInfo dlgName="DlgRankHorcruxFightPoint"/>
+      <ExceptRejectInfo dlgName="DlgRankAdventureNameFightPoint"/>
+      <ExceptRejectInfo dlgName="DlgRankMilitaryTitleFightPoint"/>
+    </DlgBase>
+
+    <!--【社交聊天】一级标签界面 -->
+    <DlgBase dlgName="DlgChatMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <!--ExceptRejectInfo dlgName="DlgExpProgress"/-->
+      <ExceptRejectInfo dlgName="DlgInviteMessage"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatNormal"/>
+      <ExceptRejectInfo dlgName="DlgChatEmotion"/>
+      <ExceptRejectInfo dlgName="DlgInventory"/>
+      <ExceptRejectInfo dlgName="DlgChatMail"/>
+      <ExceptRejectInfo dlgName="DlgChatTempFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatOfflineFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatKakaoFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatKakaoFriendInvite"/>
+      <ExceptRejectInfo dlgName="DlgChatFoe"/>
+      <ExceptRejectInfo dlgName="DlgChatBlack"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgMailEdit"/>
+      <ExceptRejectInfo dlgName="DlgMain"/>
+      <ExceptRejectInfo dlgName="DlgFlowerGive"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【人物】一级标签界面 -->
+    <DlgBase dlgName="DlgHostMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgHostInfo"/>
+      <ExceptRejectInfo dlgName="DlgHomeInfo"/>
+      <ExceptRejectInfo dlgName="DlgHomeMainTenanceHelp"/>
+      <ExceptRejectInfo dlgName="DlgGameSetting"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgExchangeMain"/>
+      <ExceptRejectInfo dlgName="DlgGameSettingMain"/>
+      <ExceptRejectInfo dlgName="DlgGameSettingDetailHelp"/>
+      <ExceptRejectInfo dlgName="DlgGameSettingDetail"/>
+      <ExceptRejectInfo dlgName="DlgPushSetting"/>
+      <ExceptRejectInfo dlgName="DlgPCKeySetting"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgChangeLoginType"/>
+      <ExceptRejectInfo dlgName="DlgGameNotice"/>
+    </DlgBase>
+    <!--【更新公告】一级标签界面 -->
+    <DlgBase dlgName="DlgWhatsNewMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgWhatsNew1"/>
+      <ExceptRejectInfo dlgName="DlgWhatsNew2"/>
+      <ExceptRejectInfo dlgName="DlgWhatsNew3"/>
+      <ExceptRejectInfo dlgName="DlgWhatsNew4"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【外观】一级标签界面 -->
+    <DlgBase dlgName="DlgSkinMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgSkin"/>
+      <ExceptRejectInfo dlgName="DlgFlash"/>
+      <ExceptRejectInfo dlgName="DlgCommonCultivate"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgSkinHelp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgSkinSecondTitle"/>
+      <ExceptRejectInfo dlgName="DlgFlashSecondTitle"/>
+      <ExceptRejectInfo dlgName="DlgCommonCultivate"/>
+    </DlgBase>
+
+    <!--【系统邮件内容界面】 -->
+    <DlgBase dlgName="DlgSystemMail" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【邮件编辑界面】 -->
+    <DlgBase dlgName="DlgMailEdit" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgItemCountSet"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【坐骑纹章充能界面】 -->
+    <DlgBase dlgName="DlgMountSealCompose" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgItemCountSet"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【转职界面】 -->
+    <DlgBase dlgName="DlgSwitchProf" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【福利VIP充值界面】 -->
+    <DlgBase dlgName="DlgChargeMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgCharge"/>
+      <ExceptRejectInfo dlgName="DlgChargeVIP"/>
+      <ExceptRejectInfo dlgName="DlgWelfare"/>
+      <ExceptRejectInfo dlgName="DlgWelfareSignIn"/>
+      <ExceptRejectInfo dlgName="DlgWelfareMultiAward"/>
+      <ExceptRejectInfo dlgName="DlgWelfareMultiAwardCenter"/>
+      <ExceptRejectInfo dlgName="DlgWelfareSingleAward"/>
+      <ExceptRejectInfo dlgName="DlgWelfareCashBuy"/>
+      <ExceptRejectInfo dlgName="DlgWelfareOpenSvrFundBuy"/>
+      <ExceptRejectInfo dlgName="DlgWelfareContiLogin"/>
+	    <ExceptRejectInfo dlgName="DlgWelfareContiLogin_NA"/>
+      <ExceptRejectInfo dlgName="DlgWelfareLevelGift"/>
+      <ExceptRejectInfo dlgName="DlgWelfareSignInAccumulatePop"/>
+      <ExceptRejectInfo dlgName="DlgWelfareCode"/>
+      <ExceptRejectInfo dlgName="DlgWelfareBuyBack"/>
+      <ExceptRejectInfo dlgName="DlgWelfareCashReclaim"/>
+      <ExceptRejectInfo dlgName="DlgWelfareFirstCharge"/>
+      <ExceptRejectInfo dlgName="DlgChargeHelp"/>
+      <ExceptRejectInfo dlgName="DlgWelfareNotice1"/>
+      <ExceptRejectInfo dlgName="DlgWelfareNotice2"/>
+      <ExceptRejectInfo dlgName="DlgWelfareNotice3"/>
+      <ExceptRejectInfo dlgName="DlgWelfareNotice4"/>
+      <ExceptRejectInfo dlgName="DlgWelfareNotice5"/>
+      <ExceptRejectInfo dlgName="DlgWelfareEraser"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgGeneralize"/>
+      <ExceptRejectInfo dlgName="DlgGeneralizeBind"/>
+      <ExceptRejectInfo dlgName="DlgGeneralizeMain"/>
+      <ExceptRejectInfo dlgName="DlgWelfareVipLimit"/>
+      <ExceptRejectInfo dlgName="DlgWelfareVipLimitPreview"/>
+      <ExceptRejectInfo dlgName="DlgWelfareEraserPreview"/>
+      <ExceptRejectInfo dlgName="DlgWelfareOpenServer"/>
+      <ExceptRejectInfo dlgName="DlgWelfareTask"/>
+      <ExceptRejectInfo dlgName="DlgWelfareTaskSingle"/>
+      <ExceptRejectInfo dlgName="DlgWelfareReturnHonor"/>
+      <ExceptRejectInfo dlgName="DlgWelfareReturnHonorHelp"/>
+      <ExceptRejectInfo dlgName="DlgWelfareReturnBind"/>
+      <ExceptRejectInfo dlgName="DlgWelfareReturnBound"/>
+      <ExceptRejectInfo dlgName="DlgWelfareReturnBoundInfo"/>
+      <ExceptRejectInfo dlgName="DlgWelfareMultiWelfare"/>
+      <ExceptRejectInfo dlgName="DlgWelfareMultiAwardDaily"/>
+      <ExceptRejectInfo dlgName="DlgWelfareMultiAwardContinue"/>
+    </DlgBase>
+
+    <!--【兑换界面】 -->
+    <DlgBase dlgName="DlgExchangeMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgExchange"/>
+      <ExceptRejectInfo dlgName="DlgExchangeRandom"/>
+    </DlgBase>
+
+    <!--【韩国福利礼包】 -->
+    <DlgBase dlgName="DlgWelfarePackage" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgWelfarePackageActivity"/>
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgInviteMessage"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatNormal"/>
+      <ExceptRejectInfo dlgName="DlgChatEmotion"/>
+      <ExceptRejectInfo dlgName="DlgInventory"/>
+      <ExceptRejectInfo dlgName="DlgChatMail"/>
+      <ExceptRejectInfo dlgName="DlgChatTempFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatOfflineFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatKakaoFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatKakaoFriendInvite"/>
+      <ExceptRejectInfo dlgName="DlgChatFoe"/>
+      <ExceptRejectInfo dlgName="DlgChatBlack"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgMailEdit"/>
+      <ExceptRejectInfo dlgName="DlgFlowerGive"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+	  <ExceptRejectInfo dlgName="DlgHostRename"/>
+    </DlgBase>
+
+    <!--【如何结成推广关系界面】 -->
+    <DlgBase dlgName="DlgGeneralizeHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【vip礼包】 -->
+    <DlgBase dlgName="DlgVIPGift" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【vip限购礼包】 -->
+    <DlgBase dlgName="DlgWelfareVipLimitPreview" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【刮奖福利预览】 -->
+    <DlgBase dlgName="DlgWelfareEraserPreview" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【七日谈界面】 -->
+    <DlgBase dlgName="DlgWelfareSevenDays" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【累计签到】 -->
+    <DlgBase dlgName="DlgWelfareSignInAccumulate" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgWelfareSignInAccumulatePop"/>
+    </DlgBase>
+    <!--【帮助】 -->
+
+    <!--【观察】 -->
+    <DlgBase dlgName="DlgObserveMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgObserve"/>
+      <ExceptRejectInfo dlgName="DlgObservePlayerProp"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【清除体力】 -->
+    <DlgBase dlgName="DlgFatigueClear" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【退出游戏】 -->
+    <DlgBase dlgName="DlgQuitGame" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【领土战结算】 -->
+    <DlgBase dlgName="DlgLeagueWarResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【献花】 -->
+    <DlgBase dlgName="DlgFlowerGive" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【战力提升指引】 -->
+    <DlgBase dlgName="DlgFightPointTip" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【公会战信息】 -->
+    <DlgBase dlgName="DlgLeagueWarInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【公会boss活动信息】 -->
+    <DlgBase dlgName="DlgLeagueBossActivityInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgArenaMain"/>
+    </DlgBase>
+
+    <!--【混乱战场】 -->
+    <DlgBase dlgName="DlgChaosBattle" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgChaosBattleAward"/>
+    </DlgBase>
+
+    <!--【战场奖励】界面 -->
+    <DlgBase dlgName="DlgChaosBattleAward" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【战场奖励】界面 -->
+    <DlgBase dlgName="DlgChaosBattleResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【补偿经验界面】 -->
+    <DlgBase dlgName="DlgExpCompensation" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【战场结果界面】 -->
+    <DlgBase dlgName="DlgBattleResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【内存不足界面】 -->
+    <DlgBase dlgName="DlgMemoryDeficiency" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【离线竞技场排名突破】界面 -->
+    <DlgBase dlgName="DlgArenaBestRanking" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgSharePictures" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgTeamWaiting" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgJoystick"/>
+    </DlgBase>
+    <!--【随机副本】界面 -->
+    <DlgBase dlgName="DlgDungeonRandom" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgJoystick"/>
+    </DlgBase>
+
+    <!--【副本一键报名】界面 -->
+    <DlgBase dlgName="DlgOneKeyAutoMatch" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgJoystick"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgMarriageInfoEngagedMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgMarriageInfoEngagedWedding"/>
+      <ExceptRejectInfo dlgName="DlgMarriageInfoEngagedDress"/>
+      <ExceptRejectInfo dlgName="DlgMarriageInfoEngagedSendInvite"/>
+      <ExceptRejectInfo dlgName="DlgMarriageInfoEngagedWeddingOpen"/>
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgMarriageInfoSingle" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgMarriageInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgMarryEngaged" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgMarriageOpenReady" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【婚姻帮助界面】 -->
+    <DlgBase dlgName="DlgMarriageInfoHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【阵营战结算】-->
+    <DlgBase dlgName="DlgCampResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【阵营战积分排行榜】-->
+    <DlgBase dlgName="DlgCampInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+
+	<!--【阵营战奖励预览】 -->
+    <DlgBase dlgName="DlgCampAwardExpain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+	<!--【阵营战奖励预览 奖励档次】 -->
+    <DlgBase dlgName="DlgCampAwardInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+	<!--【阵营战奖励预览 阵营奖励说明】 -->
+    <DlgBase dlgName="DlgCampAwardDesc" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+	<!--【阵营战信息展示】 -->
+    <DlgBase dlgName="DlgCampReveal" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+	<!--【阵营战信息帮助】 -->
+    <DlgBase dlgName="DlgCampBattleInfo" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+	<!--【血色斗技场相关界面】 -->
+    <DlgBase dlgName="DlgVision3V3" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+    </DlgBase>
+
+    	<!--【变身大作战相关界面】 -->
+    <DlgBase dlgName="DlgPlayerTransform" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+    </DlgBase>
+
+    <!--【变身大作战奖励】界面 -->
+    <DlgBase dlgName="DlgPlayerTransformAward" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【混乱迷宫】界面 -->
+    <DlgBase dlgName="DlgChaosMaze" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【百层塔】 -->
+    <DlgBase dlgName="DlgHundredTower" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgHundredTowerHelp"/>
+    </DlgBase>
+
+    <!--【百层塔记录】界面 -->
+    <DlgBase dlgName="DlgHundredTowerTime" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgDungeonVictory"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgVision3V3Explain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgVision3V3Start" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgVision3V3Result" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgVision3V3Match" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgVision3V3Buff" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <DlgBase dlgName="DlgVision3V3Win" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <DlgBase dlgName="DlgVision3V3Death" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+	<!--【家具摆放】 -->
+    <DlgBase dlgName="DlgHomeDecoration" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgJoystick"/>
+      <ExceptRejectInfo dlgName="DlgHomeFurnitureShop"/>
+      <ExceptRejectInfo dlgName="DlgHomeFurnitureStore"/>
+      <ExceptRejectInfo dlgName="DlgHomePoint"/>
+    </DlgBase>
+  
+   <!--【装备重铸确认】 -->
+    <DlgBase dlgName="DlgEquipRecastConfirm" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【家园竞拍界面】 -->
+    <DlgBase dlgName="DlgHomeAuctionFilterBuy" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgHomeAuctionFilterBuyhelp"/>
+    </DlgBase>
+
+    <!--【地标竞拍界面】 -->
+    <DlgBase dlgName="DlgHomeAuctionFilter" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgHomeAuctionFilterhelp"/>
+    </DlgBase>
+
+
+    <!--【家园女仆主界面】 -->
+    <DlgBase dlgName="DlgMaidMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgMaid"/>
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+   <!--【家园女仆帮助界面】 -->
+    <DlgBase dlgName="DlgMaidExplain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+   <!--【家园家具帮助界面】 -->
+    <DlgBase dlgName="DlgFurnitureExplain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+
+   <!--【家园资金存入界面】 -->
+    <DlgBase dlgName="DlgHomeMainTenanceDeposit" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+   <!--【家园位置查看】 -->
+    <DlgBase dlgName="DlgMapHomePosition" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+   <!--【家园出价】 -->
+    <DlgBase dlgName="DlgHomeAuctionBuy" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+	
+	<!--【弹出Notice】界面 -->
+	<DlgBase dlgName="DlgLineNoticePage" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+	 <!--【查看Notice】界面 -->
+	<DlgBase dlgName="DlgLineNoticeBoardMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgLineNoticeBoard"/>	  
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+       
+        <!--【努力值帮助界面】 -->
+    <DlgBase dlgName="DlgBuyBackHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【家园公告板】 -->
+    <DlgBase dlgName="DlgHomeNew" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【家园购物车】 -->
+    <DlgBase dlgName="DlgShoppingCartMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgHomeShoppingCart"/>
+    </DlgBase>
+
+    <!--【家园公寓入口】 -->
+    <DlgBase dlgName="DlgHomeVisitmain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgHomeVisit"/>
+    </DlgBase>
+	
+	<!--【家园留言板】 -->
+    <DlgBase dlgName="DlgHomeBoard" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+
+     <!--【家园礼包弹出界面】 -->
+    <DlgBase dlgName="DlgHomeBoardReward" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>  
+
+    <!--【韩国福利礼包】 -->
+    <DlgBase dlgName="DlgWelfarePackage" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgWelfarePackageActivity"/>
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgInviteMessage"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatNormal"/>
+      <ExceptRejectInfo dlgName="DlgChatEmotion"/>
+      <ExceptRejectInfo dlgName="DlgInventory"/>
+      <ExceptRejectInfo dlgName="DlgChatMail"/>
+      <ExceptRejectInfo dlgName="DlgChatTempFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatOfflineFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatKakaoFriend"/>
+      <ExceptRejectInfo dlgName="DlgChatKakaoFriendInvite"/>
+      <ExceptRejectInfo dlgName="DlgChatFoe"/>
+      <ExceptRejectInfo dlgName="DlgChatBlack"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgMailEdit"/>
+      <ExceptRejectInfo dlgName="DlgFlowerGive"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+	  <ExceptRejectInfo dlgName="DlgHostRename"/>
+    </DlgBase>
+
+    <!--【精彩活动界面】 -->
+    <DlgBase dlgName="DlgWelfareWonderfulMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+      <ExceptRejectInfo dlgName="DlgWelfareWonderful"/>
+    </DlgBase>
+    
+    <!--【红包发放界面】 -->
+    <DlgBase dlgName="DlgRedPacketMain" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgRedPacketSend"/>
+      <ExceptRejectInfo dlgName="DlgRedPacketWorld"/>
+      <ExceptRejectInfo dlgName="DlgRedPacketLeague"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+			<ExceptRejectInfo dlgName="DlgRedPacketGrab"/>
+			<ExceptRejectInfo dlgName="DlgRedPacketSendSuccess"/>														 
+			<ExceptRejectInfo dlgName="DlgRedPacketNothing"/>
+    </DlgBase>
+    
+    <!--【聊天皮肤界面】 -->
+    <DlgBase dlgName="DlgChatSkin" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgFightPower"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【弹出JapanNotice】界面 -->
+    <DlgBase dlgName="DlgJapanNoticePage" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【所有称号属性】界面 -->
+    <DlgBase dlgName="DlgAdventureNameAllAttribute" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【天启迷宫】界面 -->
+    <DlgBase dlgName="DlgApocalypseMaze" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+	
+	    <!--【天启迷宫】帮助界面 -->
+    <DlgBase dlgName="DlgApocalypseHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+	
+	    <!--【天启迷宫】奖励帮助界面 -->
+    <DlgBase dlgName="DlgApocalypseAwardHelp" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【天启迷宫结算】界面 -->
+    <DlgBase dlgName="DlgApocalypseMazeResult" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【天启迷宫介绍】界面 -->
+    <DlgBase dlgName="DlgApocalypseDescription" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【天启迷宫奖励介绍】界面 -->
+    <DlgBase dlgName="DlgApocalypseAwardDescription" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【天启迷宫特殊事件】界面 -->
+    <DlgBase dlgName="DlgApocalypseSpecialEvent" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+    
+    <!--【天启层数选择】界面 -->
+    <DlgBase dlgName="DlgApocalypseFloorSelection" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【战力对比】界面 -->
+    <DlgBase dlgName="DlgFightPowerCompare" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【魔灵装备分解】界面 -->
+    <DlgBase dlgName="DlgServantEquipDecompose" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+
+    <!--【魔灵装备悬浮】界面 -->
+    <DlgBase dlgName="DlgServantEquipHover" needRecoverAll="true">
+      <ExceptRejectInfo dlgName="DlgHelpHint"/>
+      <ExceptRejectInfo dlgName="DlgHintCover"/>
+      <ExceptRejectInfo dlgName="DlgTipProp"/>
+      <ExceptRejectInfo dlgName="DlgTipMan"/>
+      <ExceptRejectInfo dlgName="DlgCommonExp"/>
+      <ExceptRejectInfo dlgName="DlgExpProgress"/>
+      <ExceptRejectInfo dlgName="DlgQuickAction"/>
+      <ExceptRejectInfo dlgName="DlgChatTip"/>
+      <ExceptRejectInfo dlgName="DlgMsgBoxManager"/>
+      <ExceptRejectInfo dlgName="DlgMsgBox"/>
+    </DlgBase>
+  </ExceptRejectList>
+
+  <!-- 普通界面互斥信息，RejectInfo里填跟它互斥的-->
+  <RejectList>
+    <DlgBase dlgName="DlgSceneOpen">
+      <!--ExceptRejectInfo dlgName="DlgMain"/-->
+      <!--ExceptRejectInfo dlgName="DlgJoystick"/-->
+      <!--RejectInfo dlgName="DlgTeamMate" needRecover ="true"/-->
+      <RejectInfo dlgName="DlgHelpHint" needRecover ="false"/>
+      <RejectInfo dlgName="DlgHintCover" needRecover ="false"/>
+      <RejectInfo dlgName="DlgGuidMoving" needRecover ="true"/>
+      <RejectInfo dlgName="DlgExpRev" needRecover ="false"/>
+    </DlgBase>
+
+    <!--【组队栏】互斥界面：左侧NPC对话-->
+    <!--DlgBase dlgName="DlgTeamMate"-->
+    <!--RejectInfo dlgName="DlgNormalDialog" needRecover ="true"/-->
+    <!--/DlgBase-->
+
+    <!--【任务提示】互斥界面：任务追踪-->
+    <DlgBase dlgName="DlgNewTaskNotify">
+      <RejectInfo dlgName="DlgMain/DlgMainTask" needRecover ="true"/>
+    </DlgBase>
+	
+    <!--【家园对象提示】互斥界面：任务追踪-->
+    <DlgBase dlgName="DlgHomeObjectMsg">
+      <RejectInfo dlgName="DlgMain/DlgMainTask" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【家园对象提示】互斥界面：任务追踪-->
+    <DlgBase dlgName="DlgHomeObjectMsgShare">
+      <RejectInfo dlgName="DlgMain/DlgMainTask" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【家园商场】互斥界面：家园仓库-->
+    <DlgBase dlgName="DlgHomeFurnitureShop">
+      <RejectInfo dlgName="DlgHomeFurnitureStore" needRecover ="false"/>
+      <RejectInfo dlgName="DlgHomePoint" needRecover ="false"/>
+    </DlgBase>
+
+    <!--【主聊天界面】互斥界面：小聊天界面-->
+    <DlgBase dlgName="DlgChatMain">
+      <RejectInfo dlgName="DlgMain/DlgChatOutputMini" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【公会战】互斥界面：任务追踪-->
+    <DlgBase dlgName="DlgLeagueWar">
+      <RejectInfo dlgName="DlgMain/DlgMainTask" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【公会宴】互斥界面：任务追踪-->
+    <DlgBase dlgName="DlgLeagueDinner">
+      <RejectInfo dlgName="DlgMain/DlgMainTask" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【左侧NPC对话】互斥界面：自动寻径提示-->
+    <DlgBase dlgName="DlgNormalDialog">
+      <RejectInfo dlgName="DlgMain/DlgAutoMoving" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【消息中心】互斥界面：组队栏-->
+    <DlgBase dlgName="DlgInviteMessage">
+      <RejectInfo dlgName="DlgTeamMate" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【战力提升】动画-->
+    <DlgBase dlgName="DlgFightPower">
+      <RejectInfo dlgName="DlgMain/DlgHostPlayerBuff" needRecover ="true"/>
+      <RejectInfo dlgName="DlgMain/DlgWelfareBtn" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【目标】界面 -->
+    <DlgBase dlgName="DlgTargetMenu">
+      <RejectInfo dlgName="DlgMain/DlgHostPlayerBuff" needRecover ="true"/>
+      <RejectInfo dlgName="DlgMain/DlgElsePlayerBuff" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【组队操作】子界面 -->
+    <DlgBase dlgName="DlgTeamMate/DlgTeamMateHostOp">
+      <RejectInfo dlgName="DlgMain/DlgWelfareBtn" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【主菜单经验条】互斥掉消息提示 -->
+    <DlgBase dlgName="DlgExpProgress">
+      <RejectInfo dlgName="DlgChatTip" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【主界面战场栏】互斥掉福利按钮 -->
+    <DlgBase dlgName="DlgMain/BattleField">
+      <RejectInfo dlgName="DlgMain/DlgWelfareBtn" needRecover ="true"/>
+      <RejectInfo dlgName="DlgTaskComplete" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【日常】周长斥日常，临时解决周长和日常界面重叠的bug，用互斥 -->
+    <DlgBase dlgName="DlgWeeklyTask">
+      <RejectInfo dlgName="DlgDailyTask" needRecover ="true"/>
+    </DlgBase>
+
+    <!--【公会福利】互斥公会技能 -->
+    <DlgBase dlgName="DlgLeagueWelfare">
+      <RejectInfo dlgName="DlgLeagueSkill" needRecover ="true"/>
+    </DlgBase>
+	
+    <!--【阵营战】互斥界面：任务追踪-->
+    <!--DlgBase dlgName="DlgCampSituation"-->
+      <!--RejectInfo dlgName="DlgMain/DlgMainTask" needRecover ="true"/-->
+    <!--/DlgBase-->
+    <!--需添加：成就完成提示界面需互斥消息中心和聊天窗口-->
+
+  </RejectList>
+
+</Root>

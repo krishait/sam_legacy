@@ -1,0 +1,14 @@
+public enum GROWTHY_TYPE
+{
+	MONEY = 0,
+	SOCIAL = 1,
+	ITEM = 2,
+	PLAYEND = 3,
+	ACHIEVEMENT = 4,
+	AUCTION = 5,
+	GUILD = 6,
+	USER_INFO = 7,
+	USER_INFO_CHAR = 8,
+	USER_INFO_ITEM = 9,
+	USER_INFLOW = 10
+}

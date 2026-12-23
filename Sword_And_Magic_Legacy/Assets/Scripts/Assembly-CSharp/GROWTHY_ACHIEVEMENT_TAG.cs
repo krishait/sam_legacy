@@ -1,0 +1,6 @@
+public enum GROWTHY_ACHIEVEMENT_TAG
+{
+	QUEST = 0,
+	ADVENTURER = 1,
+	ACHIEVEMENT = 2
+}
