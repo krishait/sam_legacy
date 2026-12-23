@@ -1,0 +1,1792 @@
+<InstanceList>
+
+  <Instance id="0" dataSetID="0" noLoading="true">
+    <path><![CDATA[MapRes&J5&J5]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationY = "0" enable = "0"/>
+    <HangUp enable = "1" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance>
+
+  <Instance id="116" dataSetID="2">
+    <path><![CDATA[MapRes&J5&J5]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationY = "0" enable = "0"/>
+    <nameText playerNameShow = "0"/>
+  </Instance>
+
+  <Instance id="2" nameEn="DRAGON WASTELAND" dataSetID="0" needlevel="20" canswitchline="1" leagueWarLine="1">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+    <bloom intensity="0.89" threshhold="1.05" r="219" g="210" b="132" iteration_Int="1" blurSpread="18"/>
+    <transPoint id = "0" posX = "-93" posY = "3.2" posZ = "-138" radius = "4" />
+    <leagueWarPoint posX="-120" posY="-5" posZ="78"/>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+    <!-- leftDownPos*和rightUp*:本地图图片的左下角/右上角在对应场景中的场景坐标* -->
+    <!-- width/height：本地图的图片尺寸；-->
+    <!-- mapPos*：本地图图片在大世界地图（图片）中的控件坐标（以中心为0点，横轴为X，纵轴为Y，右上为正象限）；-->
+    <!-- scale：切换至世界地图时缩小比例-->
+    <mapPostion img = "2" leftDownPosX="-267" leftDownPosZ="267" leftUpX="267" leftUpZ="267" rightUpX="267" rightUpZ="-267" width="512" height="512" IsShowInWorldMap="1" mapPosX="120" mapPosY="-40" scale = "0.1"/>
+    <!-- 系列地图标记点  pos*：场景坐标；img：标记点图标名-->
+    <mapPoint ptid = "1" posX="-93" posY="14.3" posZ="-142" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="-120" posY="-5" posZ="78" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-62" posY="3" posZ="-135" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-53" posY="0" posZ="203" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="-91" posY="1.06" posZ="-64" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-21" posY="2" posZ="-77" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-102" posY="-3.98" posZ="96" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="-107" posY="-2.36" posZ="173" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "9" posX="8" posY="-9.88" posZ="72" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="3" nameEn="DRAGON WASTELAND" dataSetID="0" needlevel="50" canswitchline="1" leagueWarLine="5">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "3" leftDownPosX="170" leftDownPosZ="-250" leftUpX="-277" leftUpZ="-250" rightUpX="-277" rightUpZ="262" width="512" height="512" IsShowInWorldMap="1" mapPosX="148" mapPosY="75" scale = "0.1"/>
+    <transPoint id = "0" posX = "-120" posY = "0" posZ = "44" radius = "4" />
+    <leagueWarPoint posX="-146" posY="15" posZ="-156"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+    <mapPoint ptid = "1" posX="-129.8" posY="0" posZ="47.7" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="-146" posY="15" posZ="-156" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-108" posY="0" posZ="58" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-67" posY="0" posZ="162" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="-44" posY="0" posZ="42" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-46" posY="0" posZ="70.6" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="9" posY="-1.2" posZ="80" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="28.8" posY="-1.2" posZ="127" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "9" posX="10" posY="-1.4" posZ="107" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "10" posX="-136" posY="0" posZ="181" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "11" posX="0.5" posY="1.9" posZ="-75" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "12" posX="0" posY="4.7" posZ="-129" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "13" posX="-51" posY="4.3" posZ="-127" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "14" posX="-98" posY="7.7" posZ="-104" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "15" posX="-141" posY="15" posZ="-153" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="4" nameEn="LIBERTY CITY" dataSetID="0" needlevel="10" canswitchline="1" leagueWarLine="0" showpitcar="1">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&03LibertyCity]]></music>
+    <ico><![CDATA[main_libertycity_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <transPoint id = "0" posX = "-15.0295" posY = "14.3279" posZ = "-41.9677" radius = "2" />
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+    <mapPostion img = "4" leftDownPosX="65" leftDownPosZ="100" leftUpX="65" leftUpZ="-105" rightUpX="-147" rightUpZ="-105" width="512" height="512" IsShowInWorldMap="1" mapPosX="-33" mapPosY="-133" scale = "0.1" />
+    <mapPoint ptid = "1" posX="-15" posY="14.3" posZ="-34" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="-55" posY="15.3" posZ="18" img = "map_npc_ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="48" posY="15.3" posZ="-34" img = "map_npc_ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="50" posY="15" posZ="-14" img = "Map_Exchange_Ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="6" nameEn="THE WILD" dataSetID="0" needlevel="12" canswitchline="1" leagueWarLine="4">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_wildfield_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <transPoint id = "0" posX = "-140" posY = "-11" posZ = "-61" radius = "4" />
+    <leagueWarPoint posX="30" posY="-1.86" posZ="55"/>
+    <mapPostion img = "6" leftDownPosX="255" leftDownPosZ="-255" leftUpX="-255" leftUpZ="-255" rightUpX="-255" rightUpZ="255" width="512" height="512" IsShowInWorldMap="1" mapPosX="-87" mapPosY="-235" scale = "0.05"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+    <mapPoint ptid = "1" posX="-136" posY="11.3" posZ="-60" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="30" posY="-1.86" posZ="55" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-151" posY="-9.4" posZ="-80" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-26.3" posY="-11.67" posZ="-76" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="19" posY="-14.8" posZ="-73" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="70" posY="-14.14" posZ="-71" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-84" posY="-12.75" posZ="36" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="-88" posY="12.75" posZ="-50" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="7" nameEn="ADVENTURE TRAINING CAMP" dataSetID="0" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_AdventureTrainingCamp_ico]]></ico>
+    <bloom intensity="0.89" threshhold="1.05" r="219" g="210" b="132" iteration_Int="1" blurSpread="18"/>
+    <mapPostion img = "7" leftDownPosX="-133" leftDownPosZ="-158" leftUpX="-133" leftUpZ="128" rightUpX="153" rightUpZ="128" width="512" height="512" IsShowInWorldMap="0" mapPosX="-105" mapPosY="-225" scale = "0.1"/>
+    <shadow rotationX = "45.2" rotationY = "129" enable = "1"/>
+  </Instance>
+
+  <Instance id="8" nameEn="MAGIC FOREST" dataSetID="0" needlevel="40" canswitchline="1" leagueWarLine="3">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_sorceryforest_ico]]></ico>
+    <bloom intensity="0.89" threshhold="1.05" r="219" g="210" b="132" iteration_Int="1" blurSpread="18"/>
+    <mapPostion img = "8" leftDownPosX="-242" leftDownPosZ="-247" leftUpX="-242" leftUpZ="197" rightUpX="202" rightUpZ="197" width="512" height="512" IsShowInWorldMap="1" mapPosX="-168" mapPosY="36" scale = "0.1"/>
+    <transPoint id = "0" posX = "-21.52707" posY = "25.7" posZ = "-52.59081" radius = "4" />
+    <leagueWarPoint posX="28" posY="12.5" posZ="154"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+    <mapPoint ptid = "1" posX="-9" posY="25.6" posZ="-22" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="28" posY="12.5" posZ="154" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-32" posY="25.6" posZ="-5" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-20" posY="21.6" posZ="-145" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="-23" posY="21.64" posZ="-142" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-51" posY="19.15" posZ="-215" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-6" posY="16.95" posZ="80" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="15" posY="12.5" posZ="130" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "9" posX="-69" posY="14.53" posZ="58" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="101" nameEn="ABANDONED CISTERN" dataSetID="1">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_bandonedcistern_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="102" nameEn="SANDSTORM BATTLE" dataSetID="2">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_sandstormbattle_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="103" nameEn="CRAZY SAND" dataSetID="3">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="104" nameEn="TEST FROM THE GOD OF FIRE" dataSetID="4">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="105" nameEn="DRAGON WASTELAND" dataSetID="5">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+  </Instance>
+
+  <Instance id="106" nameEn="DEMON CIRCLE" dataSetID="6">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_demoncircle_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="107" nameEn="WASTELAND OF KALMLS" dataSetID="7">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="5" nameEn="CHAOS" dataSetID="0">
+    <path><![CDATA[MapRes&J5&J5]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationY = "0" enable = "0"/>
+  </Instance>
+
+  <Instance id="108" nameEn="ADVENTURE TRAINING CAMP" dataSetID="8">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="109" nameEn="MYTH OF THE SOULS" dataSetID="1">
+    <path><![CDATA[MapRes&J5&J5]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_evilsland_ico_cn]]></ico>
+  </Instance>
+
+  <Instance id="110" nameEn="MYSTERY" dataSetID="9">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="111" nameEn="THE COLOSSEUM" dataSetID="1">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="112" nameEn="FANTASY FOREST" dataSetID="2">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_fantasyforest_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="113" nameEn="FANTASY FOREST" dataSetID="3">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="114" nameEn="THE COLOSSEUM" dataSetID="1" noLoading="true">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_Arena_ico]]></ico>
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+
+  <Instance id="115" nameEn="INTRUDERS OF NIGHTMARE" dataSetID="5" noLoading="true">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="117" nameEn="ROYAL TOMB" dataSetID="1">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_royaltomb_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+
+  <Instance id="118" nameEn="TRIAL OF DESTINY" dataSetID="2">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_TrialOfDestiny_ico]]></ico>
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+
+  <Instance id="119" nameEn="THE WILD CAMP" dataSetID="2">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thewildcamp_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+
+  <Instance id="120" nameEn="THE PORTAL" dataSetID="3" noLoading="true">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+
+  <Instance id="121" nameEn="THE TRIAL OF HEROES" dataSetID="1">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thetrialofheroes_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+
+  <Instance id="122" nameEn="ADVENTURE TRAINING CAMP" dataSetID="2" noLoading="true">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "45.2" rotationY = "129" enable = "1"/>
+  </Instance>
+
+  <Instance id="123" nameEn="THE NEW FOREST" dataSetID="3">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+  </Instance>
+
+  <Instance id="124" nameEn="ADVENTURE TRAINING CAMP" dataSetID="4" noLoading="true">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "45.2" rotationY = "129" enable = "1"/>
+  </Instance>
+
+  <Instance id="125" nameEn="CRESCENT POND" dataSetID="2">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_crescentpond_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+
+  <Instance id="126" nameEn="THE COLOSSEUM" dataSetID="4" forbidride="1">
+    <path><![CDATA[MapRes&J15&J15]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_Arena_ico]]></ico>
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+
+  <Instance id="10" nameEn="MOONLIGHT ICELAND" dataSetID="0" needlevel="30" canswitchline="1" leagueWarLine="2">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+    <mapPostion img = "10" leftDownPosX="-260" leftDownPosZ="255" leftUpX="260" leftUpZ="255" rightUpX="260" rightUpZ="-265" width="512" height="512" IsShowInWorldMap="1" mapPosX="-4" mapPosY="111" scale = "0.1"/>
+    <transPoint id = "0" posX = "-2.234189" posY = "2.207174" posZ = "-9.530072" radius = "4" />
+    <leagueWarPoint posX="-144" posY="6" posZ="84"/>
+    <mapPoint ptid = "1" posX="-2" posY="2.1" posZ="-6" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="-144" posY="6" posZ="84" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-20" posY="5" posZ="-13" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-169" posY="-3.8" posZ="-157" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="-62" posY="1.29" posZ="89" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-143" posY="4.15" posZ="112" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-181" posY="0" posZ="-167" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="-181" posY="0" posZ="-167" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "9" posX="64" posY="0" posZ="-91" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "10" posX="64" posY="0" posZ="-91" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "11" posX="-181" posY="0" posZ="-167" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "12" posX="186" posY="0" posZ="13" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="127" nameEn="FANTASY FOREST" dataSetID="7" noLoading="true">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="9" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+    <mapPostion img = "9" leftDownPosX="-226" leftDownPosZ="-240" leftUpX="-226" leftUpZ="235" rightUpX="240" rightUpZ="235" width="512" height="512" IsShowInWorldMap="1" mapPosX="96" mapPosY="-160" scale = "0.1"/>
+	<leagueWarPoint posX="0" posY="26" posZ="0"/>
+    <transPoint id = "0" posX = "230.0" posY = "17.9" posZ = "228" radius = "4" />
+    <mapPoint ptid = "1" posX="230" posY="15" posZ="228" img = "map_trans_ico" showInList = "1"/>
+	<mapPoint ptid = "8" posX="0" posY="22.4" posZ="0" img = "Map_Exchange_Ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="228" posY="17.5" posZ="210" img = "Map_Exchange_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="16.8" posY="17.9" posZ="213" img = "Map_Exchange_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="88" posY="17.8" posZ="89" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="88" posY="22.6" posZ="-92" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-88" posY="25.9" posZ="-68" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-103" posY="22.4" posZ="102" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="128" nameEn="FRIGIDHORNBILL BATTLE" dataSetID="3">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_frigidhornbillbattle_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+
+  <Instance id="129" nameEn="YINGHUANG BATTLE" dataSetID="3">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_yinghuangbattle_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+
+  <Instance id="131" nameEn="THE KINGS TREASURE" dataSetID="4">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[equip_Battle_light_ico]]></ico>
+  </Instance>
+
+  <Instance id="132" nameEn="THE COLOSSEUM" dataSetID="5">
+    <path><![CDATA[MapRes&J15&J15]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_Arena_ico]]></ico>
+    <shadow rotationX = "45.2" rotationY = "129" enable = "1"/>
+  </Instance>
+
+  <Instance id="133" nameEn="ADVENTURE TRAINING CAMP" dataSetID="10" noLoading="true">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+
+  <Instance id="134" nameEn="THE WASTE TOWER" dataSetID="11" >
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="135" nameEn="THE WALL" dataSetID="12" >
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="136" nameEn="TREASURE OF ICELAND" dataSetID="5" >
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_bandonedcistern_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="137" nameEn="THE TREASURE OF BARRACKS" dataSetID="6" >
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thewildcamp_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="138" nameEn="THE TRAPS" dataSetID="7" >
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_bandonedcistern_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="11" nameEn="SHADOW JUNGLE" dataSetID="0" needlevel="70" canswitchline="1" leagueWarLine="3">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_sorceryforest_ico]]></ico>
+    <bloom intensity="0.89" threshhold="1.05" r="219" g="210" b="132" iteration_Int="1" blurSpread="18"/>
+    <mapPostion img = "11" leftDownPosX="-200" leftDownPosZ="190" leftUpX="207" leftUpZ="200" rightUpX="207" rightUpZ="-200" width="512" height="512" IsShowInWorldMap="1" mapPosX="-200" mapPosY="-115" scale = "0.1"/>
+    <transPoint id = "0" posX = "-1.7192" posY = "48.4413" posZ = "11.5286" radius = "2" />
+    <leagueWarPoint posX="149" posY="43.5" posZ="-36"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+    <mapPoint ptid = "1" posX="-3" posY="25.6" posZ="12" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="149" posY="12.5" posZ="-36" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="3" posY="25.6" posZ="23" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-70" posY="21.6" posZ="-10" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="15" posY="48.4" posZ="35" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-46" posY="50" posZ="31" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-28" posY="48.45" posZ="30" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="-68" posY="53" posZ="-18" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "9" posX="-66" posY="55.2" posZ="7" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "10" posX="-102" posY="57.23" posZ="-40" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "11" posX="-102" posY="57.61" posZ="-40" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "12" posX="-180" posY="64.7" posZ="11" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "13" posX="45" posY="48.4" posZ="27" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "14" posX="75" posY="48.58" posZ="41" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "15" posX="80" posY="48.58" posZ="48" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "16" posX="135" posY="43.8" posZ="-15" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="12" nameEn="ETERNAL FROZEN" dataSetID="0" needlevel="60" canswitchline="1" leagueWarLine="1">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "12" leftDownPosX="263" leftDownPosZ="231" leftUpX="263" leftUpZ="-189" rightUpX="-263" rightUpZ="-189" width="512" height="512" IsShowInWorldMap="1" mapPosX="45" mapPosY="256" scale = "0.1"/>
+    <transPoint id = "0" posX = "-113" posY = "-2.8" posZ = "122" radius = "3" />
+    <leagueWarPoint posX="205" posY="-1" posZ="-107"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+    <mapPoint ptid = "1" posX="-110" posY="-1.5" posZ="131" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="205" posY="-1" posZ="-107" img = "Map_LeagueWar_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-121" posY="0" posZ="148" img = "Map_League_Best_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="-107" posY="-0.6" posZ="-129" img = "Map_League_Normal_Party_Ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="-112" posY="-1" posZ="30" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-112" posY="-2" posZ="67" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-190" posY="-8" posZ="93" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "8" posX="-196" posY="-7" posZ="125" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "9" posX="-203" posY="-7" posZ="25" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "10" posX="-109" posY="0" posZ="-36" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "11" posX="-167" posY="-7" posZ="-78" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "12" posX="-202" posY="-7" posZ="-77" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "13" posX="-200" posY="-7" posZ="-101" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "14" posX="66" posY="9" posZ="118" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "15" posX="107" posY="9" posZ="-38" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "16" posX="170" posY="0" posZ="-43" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "17" posX="96" posY="8" posZ="62" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "18" posX="141" posY="11" posZ="64" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "19" posX="130" posY="9" posZ="-4" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="140" nameEn="DRAGON WASTELAND" dataSetID="1" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+
+  <Instance id="141" nameEn="DRAGON WASTELAND" dataSetID="2" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+
+  <Instance id="142" nameEn="DRAGON WASTELAND" dataSetID="3" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+
+  <Instance id="143" nameEn="NAKE CAVE" dataSetID="1" needlevel="60" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+  </Instance>
+
+  <Instance id="144" nameEn="HOLY ICELAND" dataSetID="2" needlevel="65" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+  </Instance>
+
+  <Instance id="145" nameEn="NAKE CAVE" dataSetID="3" needlevel="68" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+  </Instance>
+
+  <Instance id="146" nameEn="CRESCENT POND" dataSetID="4">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_crescentpond_ico]]></ico>
+  </Instance>
+
+  <Instance id="147" nameEn="CRESCENT POND" dataSetID="5">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_crescentpond_ico]]></ico>
+  </Instance>
+
+  <Instance id="148" nameEn="DRAGON WASTELAND" dataSetID="4" >
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+
+  <Instance id="150" nameEn="WASTELAND OF KALMLS" dataSetID="8">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="151" nameEn="MISER AND HIS PALACE" dataSetID="2">
+    <path><![CDATA[MapRes&J1&J1]]></path>
+    <music><![CDATA[Audio&Music&03LibertyCity]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+	<HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance>
+
+  <Instance id="152" nameEn="WASTELAND OF KALMLS" dataSetID="3">
+    <path><![CDATA[MapRes&J1&J1]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="153" nameEn="WASTELAND OF KALMLS" dataSetID="4">
+    <path><![CDATA[MapRes&J1&J1]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="154" nameEn="BATTLE FIELD" dataSetID="0">
+    <path><![CDATA[MapRes&J16&J16]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+		<mapPostion img = "16" leftDownPosX="-109" leftDownPosZ="-106" leftUpX="-109" leftUpZ="111" rightUpX="103" rightUpZ="111" width="512" height="512" IsShowInWorldMap="0" mapPosX="120" mapPosY="-40" scale = "0.1"/>
+	<mapPoint ptid = "1" posX="-73" posY="0" posZ="-73" img = "battle_ShuiJing_Enermy_Ico" showInList = "1"/>
+	<mapPoint ptid = "7" posX="-17" posY="0" posZ="0" img = "battle_Chuansong_Enermy_Ico" showInList = "1"/>
+	<mapPoint ptid = "15" posX="70" posY="0" posZ="70" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "21" posX="17" posY="0" posZ="0" img = "battle_Chuansong_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "2" posX="-72" posY="0" posZ="-58" img = "battle_JianTa_Enermy_Ico" showInList = "0"/>
+    <mapPoint ptid = "3" posX="-58" posY="0" posZ="-72" img = "battle_JianTa_Enermy_Ico" showInList = "0"/>
+    <mapPoint ptid = "4" posX="-79" posY="0" posZ="-6" img = "battle_JianTa_Enermy_Ico" showInList = "0"/>
+    <mapPoint ptid = "5" posX="58"  posY="0" posZ="-74" img = "battle_JianTa_Enermy_Ico" showInList = "0"/>
+	<mapPoint ptid = "6" posX="-28" posY="0" posZ="-28" img = "battle_JianTa_Enermy_Ico" showInList = "0"/>
+	<mapPoint ptid = "8" posX="0" posY="0" posZ="-17" img = "battle_Chuansong_Enermy_Ico" showInList = "0"/>
+    <mapPoint ptid = "9" posX="-36" posY="0" posZ="-36" img = "battle_ZhanChe_Ico" showInList = "0"/>
+    <mapPoint ptid = "10" posX="53" posY="0" posZ="11" img = "battle_ZhanChe_Ico" showInList = "0"/>
+    <mapPoint ptid = "11" posX="34" posY="0" posZ="35" img = "battle_ZhanChe_Ico" showInList = "0"/>
+    <mapPoint ptid = "12" posX="-56" posY="0" posZ="-10" img = "battle_ZhanChe_Ico" showInList = "0"/>
+	<mapPoint ptid = "13" posX="-6" posY="0" posZ="-47" img = "battle_FangHuoQiang_Ico" showInList = "0"/>
+	<mapPoint ptid = "14" posX="13" posY="0" posZ="55" img = "battle_FangHuoQiang_Ico" showInList = "0"/>
+    <mapPoint ptid = "16" posX="70" posY="0" posZ="56" img = "battle_JianTa_Me_Ico" showInList = "0"/>
+    <mapPoint ptid = "17" posX="56" posY="0" posZ="70" img = "battle_JianTa_Me_Ico" showInList = "0"/>
+    <mapPoint ptid = "18" posX="78"  posY="0" posZ="-9" img = "battle_JianTa_Me_Ico" showInList = "0"/>
+	<mapPoint ptid = "19" posX="27" posY="0" posZ="27" img = "battle_JianTa_Me_Ico" showInList = "0"/>
+	<mapPoint ptid = "20" posX="-59" posY="0" posZ="79" img = "battle_JianTa_Me_Ico" showInList = "0"/>
+
+	<mapPoint ptid = "22" posX="0" posY="0" posZ="17" img = "battle_Chuansong_Me_Ico" showInList = "0"/>
+  </Instance>
+
+  <Instance id="155" nameEn="MYSTERY" dataSetID="9">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="156" nameEn="MYSTERY" dataSetID="6">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="157" nameEn="MYSTERY" dataSetID="6">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="158" nameEn="ETERNAL FROZEN" dataSetID="4">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="159" nameEn="ETERNAL FROZEN" dataSetID="5">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="160" nameEn="ETERNAL FROZEN" dataSetID="10">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+    <mapPostion img = "10" leftDownPosX="-260" leftDownPosZ="255" leftUpX="260" leftUpZ="255" rightUpX="260" rightUpZ="-265" width="512" height="512" IsShowInWorldMap="1" mapPosX="13" mapPosY="100" scale = "0.1"/>
+  </Instance>
+
+  <Instance id="161" nameEn="ETERNAL FROZEN" dataSetID="7">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="162" nameEn="THE JUNGLE PATH" dataSetID="1" needlevel="70" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+	<shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="163" nameEn="ETERNAL FROZEN" dataSetID="2">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="164" nameEn="ETERNAL FROZEN" dataSetID="2">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="165" nameEn="EVIL PARADISE" dataSetID="4" needlevel="75" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="166" nameEn="ETERNAL FROZEN" dataSetID="6" >
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="167" nameEn="ETERNAL FROZEN" dataSetID="9" >
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="168" nameEn="ETERNAL FROZEN" dataSetID="7" >
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="169" nameEn="ETERNAL FROZEN" dataSetID="10" >
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+
+  <Instance id="170" nameEn="GOLDEN SHADOW" dataSetID="5" needlevel="78" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="171" nameEn="ETERNAL FROZEN" dataSetID="11" >
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+
+<Instance id="172" nameEn="ETERNAL FROZEN" dataSetID="11" >
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+    <HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance>
+
+<Instance id="175" nameEn="ETERNAL FROZEN" dataSetID="2" >
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="176" nameEn="ETERNAL FROZEN" dataSetID="3" >
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+
+<Instance id="17" nameEn="ETERNAL FROZEN" dataSetID="0" needlevel="50" canswitchline="0" leagueWarLine="2">
+    <path><![CDATA[MapRes&J17&J17]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "17" leftDownPosX="-190" leftDownPosZ="192" leftUpX="194" leftUpZ="192" rightUpX="194" rightUpZ="-192" width="512" height="512" IsShowInWorldMap="0" mapPosX="26" mapPosY="53" scale = "0.1"/>
+	<transPoint id = "1" posX = "168.42" posY = "3.3" posZ = "-0.42" radius = "3" />
+	<transPoint id = "2" posX = "-175.23" posY = "3.3" posZ = "-6.94" radius = "3" />
+    <leagueWarPoint posX="205" posY="-1" posZ="-107"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+
+  <Instance id="51" nameEn="PURGATORY ISLAND" dataSetID="1" needlevel="40" canswitchline="0" leagueWarLine="2">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <mapPostion img = "9" leftDownPosX="-226" leftDownPosZ="-240" leftUpX="-226" leftUpZ="235" rightUpX="240" rightUpZ="235" width="512" height="512" IsShowInWorldMap="0" mapPosX="184" mapPosY="-126" scale = "0.1"/>
+    <transPoint id = "0" posX = "-101.4637" posY = "25.86215" posZ = "-92.24373" radius = "3" />
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+
+  <Instance id="52" nameEn="PURGATORY ISLAND" dataSetID="2" needlevel="60" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+    <mapPostion img = "9" leftDownPosX="-226" leftDownPosZ="-240" leftUpX="-226" leftUpZ="235" rightUpX="240" rightUpZ="235" width="512" height="512" IsShowInWorldMap="1" mapPosX="192" mapPosY="-126" scale = "0.1"/>
+    <transPoint id = "0" posX = "230.0" posY = "17.9" posZ = "228" radius = "4" />
+    <mapPoint ptid = "1" posX="230" posY="15" posZ="228" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="228" posY="17.5" posZ="210" img = "Map_Exchange_Ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="16.8" posY="17.9" posZ="213" img = "Map_Exchange_Ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="88" posY="17.8" posZ="89" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="88" posY="22.6" posZ="-92" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="-88" posY="25.9" posZ="-68" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "7" posX="-103" posY="22.4" posZ="102" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="13" nameEn="THE HOLY MOUNTAIN" dataSetID="0" needlevel="80" canswitchline="1" leagueWarLine="2">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+    <mapPostion img = "13" leftDownPosX="-144" leftDownPosZ="-145" leftUpX="-144" leftUpZ="155" rightUpX="156" rightUpZ="155" width="512" height="512" IsShowInWorldMap="1" mapPosX="-58" mapPosY="-6" scale = "0.1"/>
+    <transPoint id = "0" posX = "-2.234189" posY = "2.207174" posZ = "-9.530072" radius = "4" />
+    <leagueWarPoint posX="-144" posY="6" posZ="84"/>
+    <mapPoint ptid = "1" posX="-0.0507" posY="-0.1875" posZ="-0.1616" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="14.1970" posY="-5.5828" posZ="79.3202" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="-13.0305" posY="-5.5828" posZ="78.3768" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="84.1882" posY="63.9970" posZ="-12.5207" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="83.8551" posY="63.6721" posZ="-71.2434" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "6" posX="83.6866" posY="63.9273" posZ="-105.5939" img = "map_monster_ico" showInList = "1"/>
+    <pathMovePoint id ="0" posX="22.9" posY="-0.2" posZ="0" tposX="85.5" tposY="63.7" tposZ="21.7" targetId="1"/>
+    <pathMovePoint id ="1" posX="83.8" posY="63.7" posZ="36.6" tposX="-1.9" tposY="-0.2" tposZ="19.7" targetId="0,2"/>
+    <pathMovePoint id ="2" posX="-16.81151" posY="-0.2432976" posZ="-24.1738" tposX="-20.0396" tposY="16.1218" tposZ="-99.0458" targetId="3"/>
+    <pathMovePoint id ="3" posX="1.74362" posY="16.12075" posZ="-109.457" tposX="4.1347" tposY="-0.1875" tposZ="-16.8796" targetId="0,2"/>
+  </Instance>
+
+  <Instance id="55" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J18&J18]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "29.5" rotationY = "75.95" enable = "1"/>
+    <mapPostion img = "18" leftDownPosX="-187" leftDownPosZ="-178" leftUpX="-187" leftUpZ="176" rightUpX="170" rightUpZ="176" width="512" height="512" IsShowInWorldMap="0" mapPosX="-87" mapPosY="-225" scale = "0.1"/>
+    <transPoint id = "0" posX = "-16.6" posY = "16.10" posZ = "31.5" radius = "4" />
+    <transPoint id = "1" posX = "72.21" posY = "16.12" posZ = "43.63" radius = "4" />
+    <transPoint id = "2" posX = "4.18" posY = "16.05" posZ = "95.0" radius = "4" />
+    <transPoint id = "3" posX = "48.0" posY = "0.20" posZ = "-130.0" radius = "4" />
+    <transPoint id = "4" posX = "10.0" posY = "16.20" posZ = "-32.0" radius = "4" />
+    <transPoint id = "5" posX = "-95.0" posY = "7.30" posZ = "41.0" radius = "4" />
+    <transPoint id = "6" posX = "-118.0" posY = "7.30" posZ = "96.0" radius = "4" />
+    <transPoint id = "7" posX = "-92.0" posY = "0.20" posZ = "-74.0" radius = "4" />
+    <transPoint id = "8" posX = "-30.0" posY = "0.20" posZ = "-150.0" radius = "4" />
+    <transPoint id = "9" posX = "-87.0" posY = "0.20" posZ = "-131.0" radius = "4" />
+		<mapPoint ptid = "0" home_tid = "9636" posX = "-32.50971" posY = "17.37303" posZ = "132.5914" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "1" home_tid = "9682" posX = "106.9511" posY = "17.4" posZ = "8.400345" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "2" home_tid = "9683" posX = "-60.13018" posY = "7.206311" posZ = "0.8636303" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "3" home_tid = "9684" posX = "-36.29659" posY = "0.1837549" posZ = "-116.1314" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "4" home_tid = "9685" posX = "-82.15456" posY = "7.244867" posZ = "73.66777" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "5" home_tid = "9686" posX = "-108.7305" posY = "7.303942" posZ = "4.48304" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "6" home_tid = "9687" posX = "-120.9679" posY = "0.07506585" posZ = "-40.00948" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "7" home_tid = "9688" posX = "-149.6027" posY = "7.26235" posZ = "71.15172" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "8" home_tid = "9689" posX = "87.26885" posY = "0.1608402" posZ = "-141.3153" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "9" home_tid = "9690" posX = "-7.553424" posY = "0.1663296" posZ = "-135.1374" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "10" home_tid = "9691" posX = "-71.45155" posY = "0.1552002" posZ = "-60.19414" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "11" home_tid = "9692" posX = "-95.17387" posY = "0.2247936" posZ = "-145.3397" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "12" home_tid = "9693" posX = "-122.9909" posY = "0.1528408" posZ = "-141.2292" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "13" home_tid = "9694" posX = "-136.0838" posY = "7.353441" posZ = "18.43365" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "14" home_tid = "9695" posX = "-147.3444" posY = "7.473498" posZ = "39.56868" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "15" home_tid = "9696" posX = "-151.3836" posY = "7.349627" posZ = "111.8555" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "16" home_tid = "9701" posX = "123.9309" posY = "0.1736183" posZ = "-112.2872" img = "map_home4_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="56" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J18&J18]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "29.5" rotationY = "75.95" enable = "1"/>
+    <mapPostion img = "18" leftDownPosX="-187" leftDownPosZ="-178" leftUpX="-187" leftUpZ="176" rightUpX="170" rightUpZ="176" width="512" height="512" IsShowInWorldMap="0" mapPosX="-30" mapPosY="-128" scale = "0.1"/>
+    <transPoint id = "0" posX = "-16.6" posY = "16.10" posZ = "31.5" radius = "4" />
+    <transPoint id = "1" posX = "72.21" posY = "16.12" posZ = "43.63" radius = "4" />
+    <transPoint id = "2" posX = "4.18" posY = "16.05" posZ = "95.0" radius = "4" />
+    <transPoint id = "3" posX = "48.0" posY = "0.20" posZ = "-130.0" radius = "4" />
+    <transPoint id = "4" posX = "10.0" posY = "16.20" posZ = "-32.0" radius = "4" />
+    <transPoint id = "5" posX = "-95.0" posY = "7.30" posZ = "41.0" radius = "4" />
+    <transPoint id = "6" posX = "-118.0" posY = "7.30" posZ = "96.0" radius = "4" />
+    <transPoint id = "7" posX = "-92.0" posY = "0.20" posZ = "-74.0" radius = "4" />
+    <transPoint id = "8" posX = "-30.0" posY = "0.20" posZ = "-150.0" radius = "4" />
+    <transPoint id = "9" posX = "-87.0" posY = "0.20" posZ = "-131.0" radius = "4" />
+		<mapPoint ptid = "0" home_tid = "9636" posX = "-32.50971" posY = "17.37303" posZ = "132.5914" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "1" home_tid = "9682" posX = "106.9511" posY = "17.4" posZ = "8.400345" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "2" home_tid = "9683" posX = "-60.13018" posY = "7.206311" posZ = "0.8636303" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "3" home_tid = "9684" posX = "-36.29659" posY = "0.1837549" posZ = "-116.1314" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "4" home_tid = "9685" posX = "-82.15456" posY = "7.244867" posZ = "73.66777" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "5" home_tid = "9686" posX = "-108.7305" posY = "7.303942" posZ = "4.48304" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "6" home_tid = "9687" posX = "-120.9679" posY = "0.07506585" posZ = "-40.00948" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "7" home_tid = "9688" posX = "-149.6027" posY = "7.26235" posZ = "71.15172" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "8" home_tid = "9689" posX = "87.26885" posY = "0.1608402" posZ = "-141.3153" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "9" home_tid = "9690" posX = "-7.553424" posY = "0.1663296" posZ = "-135.1374" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "10" home_tid = "9691" posX = "-71.45155" posY = "0.1552002" posZ = "-60.19414" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "11" home_tid = "9692" posX = "-95.17387" posY = "0.2247936" posZ = "-145.3397" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "12" home_tid = "9693" posX = "-122.9909" posY = "0.1528408" posZ = "-141.2292" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "13" home_tid = "9694" posX = "-136.0838" posY = "7.353441" posZ = "18.43365" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "14" home_tid = "9695" posX = "-147.3444" posY = "7.473498" posZ = "39.56868" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "15" home_tid = "9696" posX = "-151.3836" posY = "7.349627" posZ = "111.8555" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "16" home_tid = "9701" posX = "123.9309" posY = "0.1736183" posZ = "-112.2872" img = "map_home4_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="57" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J18&J18]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "29.5" rotationY = "75.95" enable = "1"/>
+    <mapPostion img = "18" leftDownPosX="-187" leftDownPosZ="-178" leftUpX="-187" leftUpZ="176" rightUpX="170" rightUpZ="176" width="512" height="512" IsShowInWorldMap="0" mapPosX="112" mapPosY="35" scale = "0.1"/>
+    <transPoint id = "0" posX = "-16.6" posY = "16.10" posZ = "31.5" radius = "4" />
+    <transPoint id = "1" posX = "72.21" posY = "16.12" posZ = "43.63" radius = "4" />
+    <transPoint id = "2" posX = "4.18" posY = "16.05" posZ = "95.0" radius = "4" />
+    <transPoint id = "3" posX = "48.0" posY = "0.20" posZ = "-130.0" radius = "4" />
+    <transPoint id = "4" posX = "10.0" posY = "16.20" posZ = "-32.0" radius = "4" />
+    <transPoint id = "5" posX = "-95.0" posY = "7.30" posZ = "41.0" radius = "4" />
+    <transPoint id = "6" posX = "-118.0" posY = "7.30" posZ = "96.0" radius = "4" />
+    <transPoint id = "7" posX = "-92.0" posY = "0.20" posZ = "-74.0" radius = "4" />
+    <transPoint id = "8" posX = "-30.0" posY = "0.20" posZ = "-150.0" radius = "4" />
+    <transPoint id = "9" posX = "-87.0" posY = "0.20" posZ = "-131.0" radius = "4" />
+		<mapPoint ptid = "0" home_tid = "9636" posX = "-32.50971" posY = "17.37303" posZ = "132.5914" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "1" home_tid = "9682" posX = "106.9511" posY = "17.4" posZ = "8.400345" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "2" home_tid = "9683" posX = "-60.13018" posY = "7.206311" posZ = "0.8636303" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "3" home_tid = "9684" posX = "-36.29659" posY = "0.1837549" posZ = "-116.1314" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "4" home_tid = "9685" posX = "-82.15456" posY = "7.244867" posZ = "73.66777" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "5" home_tid = "9686" posX = "-108.7305" posY = "7.303942" posZ = "4.48304" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "6" home_tid = "9687" posX = "-120.9679" posY = "0.07506585" posZ = "-40.00948" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "7" home_tid = "9688" posX = "-149.6027" posY = "7.26235" posZ = "71.15172" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "8" home_tid = "9689" posX = "87.26885" posY = "0.1608402" posZ = "-141.3153" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "9" home_tid = "9690" posX = "-7.553424" posY = "0.1663296" posZ = "-135.1374" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "10" home_tid = "9691" posX = "-71.45155" posY = "0.1552002" posZ = "-60.19414" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "11" home_tid = "9692" posX = "-95.17387" posY = "0.2247936" posZ = "-145.3397" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "12" home_tid = "9693" posX = "-122.9909" posY = "0.1528408" posZ = "-141.2292" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "13" home_tid = "9694" posX = "-136.0838" posY = "7.353441" posZ = "18.43365" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "14" home_tid = "9695" posX = "-147.3444" posY = "7.473498" posZ = "39.56868" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "15" home_tid = "9696" posX = "-151.3836" posY = "7.349627" posZ = "111.8555" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "16" home_tid = "9701" posX = "123.9309" posY = "0.1736183" posZ = "-112.2872" img = "map_home4_ico" showInList = "1"/>
+  </Instance>
+
+  <Instance id="58" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J18&J18]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "29.5" rotationY = "75.95" enable = "1"/>
+    <mapPostion img = "18" leftDownPosX="-187" leftDownPosZ="-178" leftUpX="-187" leftUpZ="176" rightUpX="170" rightUpZ="176" width="512" height="512" IsShowInWorldMap="0" mapPosX="-149" mapPosY="34" scale = "0.1"/>
+    <transPoint id = "0" posX = "-16.6" posY = "16.10" posZ = "31.5" radius = "4" />
+    <transPoint id = "1" posX = "72.21" posY = "16.12" posZ = "43.63" radius = "4" />
+    <transPoint id = "2" posX = "4.18" posY = "16.05" posZ = "95.0" radius = "4" />
+    <transPoint id = "3" posX = "48.0" posY = "0.20" posZ = "-130.0" radius = "4" />
+    <transPoint id = "4" posX = "10.0" posY = "16.20" posZ = "-32.0" radius = "4" />
+    <transPoint id = "5" posX = "-95.0" posY = "7.30" posZ = "41.0" radius = "4" />
+    <transPoint id = "6" posX = "-118.0" posY = "7.30" posZ = "96.0" radius = "4" />
+    <transPoint id = "7" posX = "-92.0" posY = "0.20" posZ = "-74.0" radius = "4" />
+    <transPoint id = "8" posX = "-30.0" posY = "0.20" posZ = "-150.0" radius = "4" />
+    <transPoint id = "9" posX = "-87.0" posY = "0.20" posZ = "-131.0" radius = "4" />
+		<mapPoint ptid = "0" home_tid = "9636" posX = "-32.50971" posY = "17.37303" posZ = "132.5914" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "1" home_tid = "9682" posX = "106.9511" posY = "17.4" posZ = "8.400345" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "2" home_tid = "9683" posX = "-60.13018" posY = "7.206311" posZ = "0.8636303" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "3" home_tid = "9684" posX = "-36.29659" posY = "0.1837549" posZ = "-116.1314" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "4" home_tid = "9685" posX = "-82.15456" posY = "7.244867" posZ = "73.66777" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "5" home_tid = "9686" posX = "-108.7305" posY = "7.303942" posZ = "4.48304" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "6" home_tid = "9687" posX = "-120.9679" posY = "0.07506585" posZ = "-40.00948" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "7" home_tid = "9688" posX = "-149.6027" posY = "7.26235" posZ = "71.15172" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "8" home_tid = "9689" posX = "87.26885" posY = "0.1608402" posZ = "-141.3153" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "9" home_tid = "9690" posX = "-7.553424" posY = "0.1663296" posZ = "-135.1374" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "10" home_tid = "9691" posX = "-71.45155" posY = "0.1552002" posZ = "-60.19414" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "11" home_tid = "9692" posX = "-95.17387" posY = "0.2247936" posZ = "-145.3397" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "12" home_tid = "9693" posX = "-122.9909" posY = "0.1528408" posZ = "-141.2292" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "13" home_tid = "9694" posX = "-136.0838" posY = "7.353441" posZ = "18.43365" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "14" home_tid = "9695" posX = "-147.3444" posY = "7.473498" posZ = "39.56868" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "15" home_tid = "9696" posX = "-151.3836" posY = "7.349627" posZ = "111.8555" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "16" home_tid = "9701" posX = "123.9309" posY = "0.1736183" posZ = "-112.2872" img = "map_home4_ico" showInList = "1"/>
+  </Instance>
+  
+    <Instance id="59" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J18&J18]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "29.5" rotationY = "75.95" enable = "1"/>
+    <mapPostion img = "18" leftDownPosX="-187" leftDownPosZ="-178" leftUpX="-187" leftUpZ="176" rightUpX="170" rightUpZ="176" width="512" height="512" IsShowInWorldMap="0" mapPosX="10" mapPosY="130" scale = "0.1"/>
+    <transPoint id = "0" posX = "-16.6" posY = "16.10" posZ = "31.5" radius = "4" />
+    <transPoint id = "1" posX = "72.21" posY = "16.12" posZ = "43.63" radius = "4" />
+    <transPoint id = "2" posX = "4.18" posY = "16.05" posZ = "95.0" radius = "4" />
+    <transPoint id = "3" posX = "48.0" posY = "0.20" posZ = "-130.0" radius = "4" />
+    <transPoint id = "4" posX = "10.0" posY = "16.20" posZ = "-32.0" radius = "4" />
+    <transPoint id = "5" posX = "-95.0" posY = "7.30" posZ = "41.0" radius = "4" />
+    <transPoint id = "6" posX = "-118.0" posY = "7.30" posZ = "96.0" radius = "4" />
+    <transPoint id = "7" posX = "-92.0" posY = "0.20" posZ = "-74.0" radius = "4" />
+    <transPoint id = "8" posX = "-30.0" posY = "0.20" posZ = "-150.0" radius = "4" />
+    <transPoint id = "9" posX = "-87.0" posY = "0.20" posZ = "-131.0" radius = "4" />
+    <mapPoint ptid = "0" posX="-5.74" posY="16" posZ="99.12" img = "map_home1_ico" showInList = "1"/>
+    <mapPoint ptid = "1" posX="80.77" posY="16" posZ="41.89" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "0" home_tid = "9636" posX = "-32.50971" posY = "17.37303" posZ = "132.5914" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "1" home_tid = "9682" posX = "106.9511" posY = "17.4" posZ = "8.400345" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "2" home_tid = "9683" posX = "-60.13018" posY = "7.206311" posZ = "0.8636303" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "3" home_tid = "9684" posX = "-36.29659" posY = "0.1837549" posZ = "-116.1314" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "4" home_tid = "9685" posX = "-82.15456" posY = "7.244867" posZ = "73.66777" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "5" home_tid = "9686" posX = "-108.7305" posY = "7.303942" posZ = "4.48304" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "6" home_tid = "9687" posX = "-120.9679" posY = "0.07506585" posZ = "-40.00948" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "7" home_tid = "9688" posX = "-149.6027" posY = "7.26235" posZ = "71.15172" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "8" home_tid = "9689" posX = "87.26885" posY = "0.1608402" posZ = "-141.3153" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "9" home_tid = "9690" posX = "-7.553424" posY = "0.1663296" posZ = "-135.1374" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "10" home_tid = "9691" posX = "-71.45155" posY = "0.1552002" posZ = "-60.19414" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "11" home_tid = "9692" posX = "-95.17387" posY = "0.2247936" posZ = "-145.3397" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "12" home_tid = "9693" posX = "-122.9909" posY = "0.1528408" posZ = "-141.2292" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "13" home_tid = "9694" posX = "-136.0838" posY = "7.353441" posZ = "18.43365" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "14" home_tid = "9695" posX = "-147.3444" posY = "7.473498" posZ = "39.56868" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "15" home_tid = "9696" posX = "-151.3836" posY = "7.349627" posZ = "111.8555" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "16" home_tid = "9701" posX = "123.9309" posY = "0.1736183" posZ = "-112.2872" img = "map_home4_ico" showInList = "1"/>
+  </Instance>
+  
+    <Instance id="60" nameEn="PURGATORY ISLAND" dataSetID="0" needlevel="40" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J18&J18]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "29.5" rotationY = "75.95" enable = "1"/>
+    <mapPostion img = "18" leftDownPosX="-187" leftDownPosZ="-178" leftUpX="-187" leftUpZ="176" rightUpX="170" rightUpZ="176" width="512" height="512" IsShowInWorldMap="0" mapPosX="-50" mapPosY="-3" scale = "0.1"/>
+    <transPoint id = "0" posX = "-16.6" posY = "16.10" posZ = "31.5" radius = "4" />
+    <transPoint id = "1" posX = "72.21" posY = "16.12" posZ = "43.63" radius = "4" />
+    <transPoint id = "2" posX = "4.18" posY = "16.05" posZ = "95.0" radius = "4" />
+    <transPoint id = "3" posX = "48.0" posY = "0.20" posZ = "-130.0" radius = "4" />
+    <transPoint id = "4" posX = "10.0" posY = "16.20" posZ = "-32.0" radius = "4" />
+    <transPoint id = "5" posX = "-95.0" posY = "7.30" posZ = "41.0" radius = "4" />
+    <transPoint id = "6" posX = "-118.0" posY = "7.30" posZ = "96.0" radius = "4" />
+    <transPoint id = "7" posX = "-92.0" posY = "0.20" posZ = "-74.0" radius = "4" />
+    <transPoint id = "8" posX = "-30.0" posY = "0.20" posZ = "-150.0" radius = "4" />
+    <transPoint id = "9" posX = "-87.0" posY = "0.20" posZ = "-131.0" radius = "4" />
+		<mapPoint ptid = "0" home_tid = "9636" posX = "-32.50971" posY = "17.37303" posZ = "132.5914" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "1" home_tid = "9682" posX = "106.9511" posY = "17.4" posZ = "8.400345" img = "map_home1_ico" showInList = "1"/>
+		<mapPoint ptid = "2" home_tid = "9683" posX = "-60.13018" posY = "7.206311" posZ = "0.8636303" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "3" home_tid = "9684" posX = "-36.29659" posY = "0.1837549" posZ = "-116.1314" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "4" home_tid = "9685" posX = "-82.15456" posY = "7.244867" posZ = "73.66777" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "5" home_tid = "9686" posX = "-108.7305" posY = "7.303942" posZ = "4.48304" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "6" home_tid = "9687" posX = "-120.9679" posY = "0.07506585" posZ = "-40.00948" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "7" home_tid = "9688" posX = "-149.6027" posY = "7.26235" posZ = "71.15172" img = "map_home2_ico" showInList = "1"/>
+		<mapPoint ptid = "8" home_tid = "9689" posX = "87.26885" posY = "0.1608402" posZ = "-141.3153" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "9" home_tid = "9690" posX = "-7.553424" posY = "0.1663296" posZ = "-135.1374" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "10" home_tid = "9691" posX = "-71.45155" posY = "0.1552002" posZ = "-60.19414" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "11" home_tid = "9692" posX = "-95.17387" posY = "0.2247936" posZ = "-145.3397" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "12" home_tid = "9693" posX = "-122.9909" posY = "0.1528408" posZ = "-141.2292" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "13" home_tid = "9694" posX = "-136.0838" posY = "7.353441" posZ = "18.43365" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "14" home_tid = "9695" posX = "-147.3444" posY = "7.473498" posZ = "39.56868" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "15" home_tid = "9696" posX = "-151.3836" posY = "7.349627" posZ = "111.8555" img = "map_home3_ico" showInList = "1"/>
+		<mapPoint ptid = "16" home_tid = "9701" posX = "123.9309" posY = "0.1736183" posZ = "-112.2872" img = "map_home4_ico" showInList = "1"/>
+  </Instance>
+  
+  <Instance id="173" nameEn="HOME" dataSetID="1" canswitchline="0" forbidride="1" noSceneOpen="true">
+    <path><![CDATA[MapRes&J19&J19]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_sandstormbattle_ico]]></ico>
+    <shadow rotationX = "53.0" rotationY = "22.9" enable = "1"/>
+    <HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance> 
+  
+  <Instance id="174" nameEn="LOST TEMPLE" dataSetID="1" needlevel="80" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="177" nameEn="BLOODY ARENA" dataSetID="1" needlevel="55" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J15&J15]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance> 
+
+  <Instance id="178" nameEn="HOME" dataSetID="1" canswitchline="0" forbidride="1" noSceneOpen="true">
+    <path><![CDATA[MapRes&J19&J19]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_sandstormbattle_ico]]></ico>
+    <shadow rotationX = "53.0" rotationY = "22.9" enable = "1"/>
+    <HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance> 
+  
+  <Instance id="179" nameEn="HOME" dataSetID="1" canswitchline="0" forbidride="1" noSceneOpen="true">
+    <path><![CDATA[MapRes&J19&J19]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_sandstormbattle_ico]]></ico>
+    <shadow rotationX = "53.0" rotationY = "22.9" enable = "1"/>
+    <HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance> 
+  
+  <Instance id="180" nameEn="HOME" dataSetID="1" canswitchline="0" forbidride="1" noSceneOpen="true">
+    <path><![CDATA[MapRes&J19&J19]]></path>
+    <music><![CDATA[Audio&Music&00Login]]></music>
+    <ico><![CDATA[main_sandstormbattle_ico]]></ico>
+    <shadow rotationX = "53.0" rotationY = "22.9" enable = "1"/>
+    <HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance>
+
+  <Instance id="181" nameEn="ETERNAL FROZEN" dataSetID="4" >
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="182" nameEn="HOLY HILLTOP" dataSetID="5" needlevel="85" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="183" nameEn="ETERNAL FROZEN" dataSetID="12" >
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&07ChristmasDay]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="184" nameEn="KILL THE GOD" dataSetID="6" needlevel="88" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+<Instance id="185" nameEn="MISER AND HIS PALACE" dataSetID="5" >
+    <path><![CDATA[MapRes&J1&J1]]></path>
+    <music><![CDATA[Audio&Music&03LibertyCity]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+    <HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance>
+
+<Instance id="186" nameEn="MAPLE VALLEY" dataSetID="1" needlevel="50" canswitchline="0" leagueWarLine="2">
+    <path><![CDATA[MapRes&J17&J17]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "17" leftDownPosX="-190" leftDownPosZ="192" leftUpX="194" leftUpZ="192" rightUpX="194" rightUpZ="-192" width="512" height="512" IsShowInWorldMap="0" mapPosX="26" mapPosY="53" scale = "0.1"/>
+	<transPoint id = "1" posX = "168.42" posY = "3.3" posZ = "-0.42" radius = "3" />
+	<transPoint id = "2" posX = "-175.23" posY = "3.3" posZ = "-6.94" radius = "3" />
+    <leagueWarPoint posX="205" posY="-1" posZ="-107"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+	<HangUp enable = "0"/>
+  </Instance> 
+  
+  <Instance id="61" nameEn="SHADOW JUNGLE" dataSetID="6" needlevel="70" canswitchline="0" leagueWarLine="2">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_sorceryforest_ico]]></ico>
+    <bloom intensity="0.89" threshhold="1.05" r="219" g="210" b="132" iteration_Int="1" blurSpread="18"/>
+	<mapPostion img = "11" leftDownPosX="-200" leftDownPosZ="190" leftUpX="207" leftUpZ="200" rightUpX="207" rightUpZ="-200" width="512" height="512" IsShowInWorldMap="1" mapPosX="-900" mapPosY="-915" scale = "0.1"/>
+    <transPoint id = "0" posX = "-1.7192" posY = "48.4413" posZ = "11.5286" radius = "2" />
+	<transPoint id = "1" posX = "43.9" posY = "48.5" posZ = "16.5" radius = "2" />
+	<transPoint id = "2" posX = "116.9" posY = "43.9" posZ = "-8.2" radius = "2" />
+	<transPoint id = "3" posX = "160.6" posY = "43.82" posZ = "-13.52" radius = "2" />
+	<transPoint id = "4" posX = "-99.28" posY = "57.23" posZ = "-16.72" radius = "2" />
+    <leagueWarPoint posX="149" posY="43.5" posZ="-36"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+
+ <Instance id="187" nameEn="ILLUSION SPACE" dataSetID="12" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+<Instance id="188" nameEn="ILLUSION SPACE" dataSetID="13" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="189" nameEn="ILLUSION SPACE" dataSetID="14" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="190" nameEn="ILLUSION SPACE" dataSetID="15" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="191" nameEn="ILLUSION SPACE" dataSetID="13" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="192" nameEn="ILLUSION SPACE" dataSetID="14" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="193" nameEn="ILLUSION SPACE" dataSetID="15" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="194" nameEn="ILLUSION SPACE" dataSetID="16" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="195" nameEn="ILLUSION SPACE" dataSetID="17" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+    
+  <Instance id="196" nameEn="ILLUSION SPACE" dataSetID="7" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+    
+  <Instance id="197" nameEn="ILLUSION SPACE" dataSetID="8" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+    
+  <Instance id="198" nameEn="ILLUSION SPACE" dataSetID="9" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+    
+  <Instance id="199" nameEn="ILLUSION SPACE" dataSetID="10" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="200" nameEn="ILLUSION SPACE" dataSetID="11" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="201" nameEn="ILLUSION SPACE" dataSetID="5" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+   
+  <Instance id="202" nameEn="ILLUSION SPACE" dataSetID="6" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+   
+  <Instance id="203" nameEn="ILLUSION SPACE" dataSetID="7" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+   
+  <Instance id="204" nameEn="ILLUSION SPACE" dataSetID="5" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="205" nameEn="ILLUSION SPACE" dataSetID="6" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="206" nameEn="ILLUSION SPACE" dataSetID="7" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J7&J7]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="207" nameEn="ILLUSION SPACE" dataSetID="9" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="208" nameEn="ILLUSION SPACE" dataSetID="10" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="209" nameEn="ILLUSION SPACE" dataSetID="11" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="210" nameEn="ILLUSION SPACE" dataSetID="12" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="211" nameEn="ILLUSION SPACE" dataSetID="5" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="212" nameEn="ILLUSION SPACE" dataSetID="6" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="213" nameEn="ILLUSION SPACE" dataSetID="7" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="214" nameEn="ILLUSION SPACE" dataSetID="13" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="215" nameEn="ILLUSION SPACE" dataSetID="14" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="216" nameEn="ILLUSION SPACE" dataSetID="15" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="217" nameEn="ILLUSION SPACE" dataSetID="16" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="218" nameEn="ILLUSION SPACE" dataSetID="17" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="219" nameEn="ILLUSION SPACE" dataSetID="18" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="220" nameEn="ILLUSION SPACE" dataSetID="7" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="221" nameEn="ILLUSION SPACE" dataSetID="8" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+    
+  <Instance id="222" nameEn="ILLUSION SPACE" dataSetID="9" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+    
+  <Instance id="223" nameEn="ILLUSION SPACE" dataSetID="10" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+   
+  <Instance id="224" nameEn="ILLUSION SPACE" dataSetID="8" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+ 
+  <Instance id="225" nameEn="ILLUSION SPACE" dataSetID="9" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="226" nameEn="ILLUSION SPACE" dataSetID="10" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="227" nameEn="ILLUSION SPACE" dataSetID="11" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="228" nameEn="ILLUSION SPACE" dataSetID="7" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+   
+  <Instance id="229" nameEn="ILLUSION SPACE" dataSetID="8" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+   
+  <Instance id="230" nameEn="ILLUSION SPACE" dataSetID="9" needlevel="30" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J13&J13]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+  <Instance id="233" nameEn="BATTLE FIELD" dataSetID="13">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+	<mapPostion img = "16" leftDownPosX="-109" leftDownPosZ="-106" leftUpX="-109" leftUpZ="111" rightUpX="103" rightUpZ="111" width="512" height="512" IsShowInWorldMap="0" mapPosX="120" mapPosY="-40" scale = "0.1"/>
+	  </Instance>
+	  
+<Instance id="20" nameEn="EYES OF MEGA" dataSetID="0" needlevel="90" canswitchline="1" leagueWarLine="3">
+    <path><![CDATA[MapRes&J20&J20]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_sorceryforest_ico]]></ico>
+    <bloom intensity="0.89" threshhold="1.05" r="219" g="210" b="132" iteration_Int="1" blurSpread="18"/>
+    <mapPostion img = "20" leftDownPosX="-200" leftDownPosZ="-200" leftUpX="-200" leftUpZ="200" rightUpX="200" rightUpZ="200" width="512" height="512" IsShowInWorldMap="1" mapPosX="208" mapPosY="158" scale = "0.1"/>
+    <transPoint id = "0" posX = "61.2" posY = "0" posZ = "-136.23" radius = "4" />
+    <leagueWarPoint posX="-38.48" posY="0" posZ="108.04"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+    <mapPoint ptid = "1" posX="61.1" posY="0" posZ="-136.6" img = "map_trans_ico" showInList = "1"/>
+    <mapPoint ptid = "2" posX="16.8" posY="0" posZ="-155" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "3" posX="40.4" posY="0" posZ="-9" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "4" posX="147.7" posY="0" posZ="-4.5" img = "map_monster_ico" showInList = "1"/>
+    <mapPoint ptid = "5" posX="-98" posY="0" posZ="143.7" img = "map_monster_ico" showInList = "1"/>
+	<mapPoint ptid = "6" posX="37" posY="0" posZ="149.3" img = "map_monster_ico" showInList = "1"/>
+	<mapPoint ptid = "7" posX="-145.92" posY="0" posZ="29.6" img = "map_monster_ico" showInList = "1"/>
+  </Instance>
+  
+  <Instance id="234" nameEn="EYES OF MEGA" dataSetID="1">
+    <path><![CDATA[MapRes&J20&J20]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+	<mapPostion img = "16" leftDownPosX="-109" leftDownPosZ="-106" leftUpX="-109" leftUpZ="111" rightUpX="103" rightUpZ="111" width="512" height="512" IsShowInWorldMap="0" mapPosX="120" mapPosY="-40" scale = "0.1"/>
+  </Instance>
+  
+  <Instance id="235" nameEn="ARCANE VORTEX" dataSetID="2">
+    <path><![CDATA[MapRes&J20&J20]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+  
+   <Instance id="236" nameEn="CAMP OF NIGHTMARE" dataSetID="3">
+    <path><![CDATA[MapRes&J20&J20]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+  
+  <Instance id="237" nameEn="LIBERTY CITY" dataSetID="8">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&03LibertyCity]]></music>
+    <ico><![CDATA[main_libertycity_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <transPoint id = "0" posX = "-15.0295" posY = "14.3279" posZ = "-41.9677" radius = "2" />
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+  
+  <Instance id="238" nameEn="CANYON OF MIASMA" dataSetID="4">
+    <path><![CDATA[MapRes&J20&J20]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+  
+  <Instance id="239" nameEn="ALL TURNED" dataSetID="13">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="240" nameEn="TRIAL OF DESTINY" dataSetID="9">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_TrialOfDestiny_ico]]></ico>
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+
+  <Instance id="241" nameEn="FANTASY FOREST" dataSetID="17">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_fantasyforest_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+  
+  
+  <Instance id="242" nameEn="ABANDONED CISTERN" dataSetID="18">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_bandonedcistern_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="243" nameEn="DEMON CIRCLE" dataSetID="19">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_demoncircle_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="244" nameEn="ROYAL TOMB" dataSetID="19">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_royaltomb_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+  
+  <Instance id="245" nameEn="THE WILD CAMP" dataSetID="20">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thewildcamp_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+  
+  <Instance id="246" nameEn="THE TRIAL OF HEROES" dataSetID="14">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thetrialofheroes_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+  
+  
+  <Instance id="247" nameEn="DRAGON WASTELAND" dataSetID="13" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+ 
+  <Instance id="248" nameEn="DRAGON WASTELAND" dataSetID="14" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+ 
+   <Instance id="249" nameEn="CRESCENT POND" dataSetID="2">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_crescentpond_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+ 
+   <Instance id="250" nameEn="TRIAL OF DESTINY" dataSetID="10">
+    <path><![CDATA[MapRes&J4&J4]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_TrialOfDestiny_ico]]></ico>
+    <shadow rotationX = "27.6" rotationY = "-142.3" enable = "1"/>
+  </Instance>
+
+  <Instance id="251" nameEn="FANTASY FOREST" dataSetID="18">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_fantasyforest_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+  
+  
+  <Instance id="252" nameEn="ABANDONED CISTERN" dataSetID="20">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_bandonedcistern_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="253" nameEn="DEMON CIRCLE" dataSetID="21">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_demoncircle_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="254" nameEn="ROYAL TOMB" dataSetID="21">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_royaltomb_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+  
+  <Instance id="255" nameEn="THE WILD CAMP" dataSetID="22">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thewildcamp_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+  
+  <Instance id="256" nameEn="THE TRIAL OF HEROES" dataSetID="16">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_thetrialofheroes_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+  
+  <Instance id="257" nameEn="CRESCENT POND" dataSetID="17">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_crescentpond_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+  
+  <Instance id="258" nameEn="DRAGON WASTELAND" dataSetID="15" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+ 
+  <Instance id="259" nameEn="DRAGON WASTELAND" dataSetID="16" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+ 
+   <Instance id="260" nameEn="DRAGON WASTELAND" dataSetID="13" needlevel="50" canswitchline="1" leagueWarLine="0">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance>
+
+    <Instance id="261" nameEn="ABANDONED CISTERN" dataSetID="22">
+    <path><![CDATA[MapRes&J2&J2]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_bandonedcistern_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+
+    <Instance id="262" nameEn="DRAGON WASTELAND" dataSetID="27">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+  </Instance> 
+
+  <Instance id="263" nameEn="FANTASY FOREST" dataSetID="19">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&02NightBattle-BOSS]]></music>
+    <ico><![CDATA[main_fantasyforest_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+  </Instance>
+    
+  <Instance id="264" nameEn="CRESCENT POND" dataSetID="18">
+    <path><![CDATA[MapRes&J8&J8]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_crescentpond_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+  </Instance>
+      
+  <Instance id="265" nameEn="ILLUSION SPACE" dataSetID="11">
+    <path><![CDATA[MapRes&J11&J11]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+  </Instance>
+  
+  <Instance id="266" nameEn="ROYAL TOMB" dataSetID="23">
+    <path><![CDATA[MapRes&J10&J10]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_royaltomb_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+  </Instance>
+  
+  <Instance id="267" nameEn="NAKE CAVE" dataSetID="14">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+  </Instance>
+  
+    <Instance id="268" nameEn="EYES OF MEGA" dataSetID="5">
+    <path><![CDATA[MapRes&J20&J20]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+	<mapPostion img = "16" leftDownPosX="-109" leftDownPosZ="-106" leftUpX="-109" leftUpZ="111" rightUpX="103" rightUpZ="111" width="512" height="512" IsShowInWorldMap="0" mapPosX="120" mapPosY="-40" scale = "0.1"/>
+  </Instance>
+  
+
+     <Instance id="270" nameEn="ROYAL TOMB" dataSetID="6">
+    <path><![CDATA[MapRes&J1&J1]]></path>
+    <music><![CDATA[Audio&Music&03LibertyCity]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <shadow rotationX = "44" rotationY = "-128" enable = "1"/>
+	<HangUp enable = "0" autoClickReady = "10" clickInTick = "20" autoInTick = "5"/>
+  </Instance>
+
+ 
+  <Instance id="21" nameEn="CHAOS MAZE" dataSetID="12" needlevel="1" canswitchline="0" leagueWarLine="3">
+    <path><![CDATA[MapRes&J12&J12]]></path>
+    <music><![CDATA[Audio&Music&30CommonBattle]]></music>
+    <ico><![CDATA[main_sorceryforest_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "12" leftDownPosX="263" leftDownPosZ="231" leftUpX="263" leftUpZ="-189" rightUpX="-263" rightUpZ="-189" width="512" height="512" IsShowInWorldMap="0" mapPosX="45" mapPosY="256" scale = "0.1"/>
+    <transPoint id = "0" posX = "-113" posY = "-2.8" posZ = "122" radius = "3" />
+    <leagueWarPoint posX="205" posY="-1" posZ="-107"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+	<mapPoint ptid = "1" posX="-199.9" posY="-7.6" posZ="42" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "2" posX="-119" posY="-0.7" posZ="-145.5" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "3" posX="201" posY="0" posZ="-169.5" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "4" posX="202.5" posY="9" posZ="133" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+  </Instance>
+  
+  <Instance id="22" nameEn="CHAOS MAZE" dataSetID="2" needlevel="1" canswitchline="0" leagueWarLine="2">
+    <path><![CDATA[MapRes&J17&J17]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_chaos_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "17" leftDownPosX="-190" leftDownPosZ="192" leftUpX="194" leftUpZ="192" rightUpX="194" rightUpZ="-192" width="512" height="512" IsShowInWorldMap="0" mapPosX="26" mapPosY="53" scale = "0.1"/>
+	<transPoint id = "1" posX = "168.42" posY = "3.3" posZ = "-0.42" radius = "3" />
+	<transPoint id = "2" posX = "-175.23" posY = "3.3" posZ = "-6.94" radius = "3" />
+    <leagueWarPoint posX="205" posY="-1" posZ="-107"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+	<mapPoint ptid = "1" posX="-69.6" posY="13" posZ="-115.9" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "2" posX="-165" posY="3.3" posZ="-19.1" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "3" posX="167.2" posY="3.3" posZ="-5.7" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "4" posX="117.4" posY="13" posZ="137" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+  </Instance>
+  
+  <Instance id="23" nameEn="CHAOS MAZE" dataSetID="9" needlevel="1" canswitchline="0" leagueWarLine="2" showpitcar="1">
+    <path><![CDATA[MapRes&J9&J9]]></path>
+    <music><![CDATA[Audio&Music&01DailightBattle-BOSS]]></music>
+    <ico><![CDATA[main_holyhell_ico]]></ico>
+    <shadow rotationX = "40.7" rotationY = "-149.8" enable = "1"/>
+    <mapPostion img = "9" leftDownPosX="-226" leftDownPosZ="-240" leftUpX="-226" leftUpZ="235" rightUpX="240" rightUpZ="235" width="512" height="512" IsShowInWorldMap="0" mapPosX="96" mapPosY="-160" scale = "0.1"/>
+	<leagueWarPoint posX="0" posY="26" posZ="0"/>
+    <transPoint id = "0" posX = "230.0" posY = "17.9" posZ = "228" radius = "4" />
+	<mapPoint ptid = "1" posX="215.7" posY="17.5" posZ="218.2" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "2" posX="163" posY="22.6" posZ="-160.4" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "3" posX="-162.8" posY="26" posZ="-165.4" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "4" posX="-153.5" posY="22.6" posZ="155.1" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	
+  </Instance>
+  
+  <Instance id="24" nameEn="CHAOS MAZE" dataSetID="12" needlevel="1" canswitchline="0" leagueWarLine="5">
+    <path><![CDATA[MapRes&J3&J3]]></path>
+    <music><![CDATA[Audio&Music&04DragonWasteland]]></music>
+    <ico><![CDATA[main_dragonwasteland_ico]]></ico>
+    <bloom intensity="1.05" threshhold="0.99" r="118" g="142" b="199" iteration_Int="2" blurSpread="80"/>
+    <mapPostion img = "3" leftDownPosX="170" leftDownPosZ="-250" leftUpX="-277" leftUpZ="-250" rightUpX="-277" rightUpZ="262" width="512" height="512" IsShowInWorldMap="0" mapPosX="148" mapPosY="75" scale = "0.1"/>
+    <transPoint id = "0" posX = "-120" posY = "0" posZ = "44" radius = "4" />
+    <leagueWarPoint posX="-146" posY="15" posZ="-156"/>
+    <shadow rotationX = "60" rotationY = "166" enable = "1"/>
+	<mapPoint ptid = "1" posX="-7.5" posY="0" posZ="165.6" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "2" posX="-143.6" posY="0.1" posZ="75" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "3" posX="79.7" posY="-3.5" posZ="-85.4" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "4" posX="-161.1" posY="25.9" posZ="-185.8" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+  </Instance>
+  
+  <Instance id="25" nameEn="CHAOS MAZE" dataSetID="16" needlevel="1" canswitchline="0" leagueWarLine="4">
+    <path><![CDATA[MapRes&J6&J6]]></path>
+    <music><![CDATA[Audio&Music&06FreshBirdHome]]></music>
+    <ico><![CDATA[main_wildfield_ico]]></ico>
+    <bloom intensity="0.35" threshhold="0.59" r="255" g="226" b="133" iteration_Int="1" blurSpread="9"/>
+    <transPoint id = "0" posX = "-140" posY = "-11" posZ = "-61" radius = "4" />
+    <leagueWarPoint posX="30" posY="-1.86" posZ="55"/>
+    <mapPostion img = "6" leftDownPosX="255" leftDownPosZ="-255" leftUpX="-255" leftUpZ="-255" rightUpX="-255" rightUpZ="255" width="512" height="512" IsShowInWorldMap="0" mapPosX="-87" mapPosY="-235" scale = "0.05"/>
+    <shadow rotationX = "26.6" rotationY = "56.7" enable = "1"/>
+	<mapPoint ptid = "1" posX="-152.9" posY="-11.3" posZ="-64.4" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "2" posX="-95.6" posY="-5.3" posZ="98.4" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "3" posX="149.6" posY="-15.6" posZ="98.4" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+	<mapPoint ptid = "4" posX="108.6" posY="-13.1" posZ="-60.9" img = "battle_ShuiJing_Me_Ico" showInList = "1"/>
+  </Instance>
+  
+</InstanceList>

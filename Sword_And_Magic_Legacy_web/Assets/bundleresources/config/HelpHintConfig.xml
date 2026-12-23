@@ -1,0 +1,2383 @@
+<HelpHintConf>
+  <HelpHintList>
+    <!--ID在1000号以后的约定为随身空间的帮助提示，会自动操作在随身空间中
+        此文件以ID来索引维护每一个新手帮助的详细表现配置
+        [[	说明，列出了所支持的所有配置项-->
+
+    <!--例子-->
+    <HelpHint id="0">
+
+      <!--弹出限制-->
+      <PopLimit profReq="0" lvlReqMin="0" lvlReqMax="1000" trigTimesMax="1" delayStartCnt="0" useCover="0" coverType="1" skillunfold="0"/>
+      <!--profReq 职业限制，只有为特定职业是才会触发
+        profReq="0" 默认为全职业
+        profReq="1" 战士
+        profReq="2" 狩摩
+        profReq="3" 法师
+        profReq="4" 舞娘
+        profReq="5" 游侠-->
+      <!--lvlReqMin 指引要求的角色最小等级，缺失为0-->
+      <!--lvlReqMax 指引要求的角色最大等级，缺失为1000-->
+      <!--trigTimesMax 指引的最大弹出次数，缺失为1-->
+      <!--delayStartCnt 延迟多久（毫秒）弹出提示，缺失为即刻弹出-->
+      <!--useCover 显示点击范围遮罩，缺省为0不显示，1为显示-->
+      <!--CoverType
+        NO = 0, 遮罩透明
+        CUBE = 1,  遮罩镂空区域为方形
+        CIRCLE = 2,遮罩镂空区域为圆形-->
+      <!--skillunfold 技能界面持续展开，缺省为0不显示，1为显示-->
+
+
+      <!--提示界面的表现和内容配置-->
+      <HintContentConf hintType="0" modelID="299" modelNameID="17" audioID="-1" frame="0"
+                       cellID="-1" alignDlg=""  alignRect="" alignItem="-1" skillBtn="-1" DungeonId ="-1" DungeonButton ="-1" ActivityId =" -1">
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <!--hintType 用于指引的界面，目前有如下几种
+        0 DlgHelpHint中箭头指引
+        1 DlgHelpHint中人物形象指引
+        2 DlgGuidMoving中移动指引
+        3 DlgGuidMoving中攻击指引
+        9 无指引（仅想获得特定控件）
+        10 无指引用于展开界面
+        默认为DlgHelpHint箭头指引
+        -->
+      <!--modelID 头像的形象资源ID
+        -1 为玩家自己
+        299 为艾丽卡 pathdata-->
+      <!--modelNameID 形象名称ID
+        -1 为玩家姓名
+        17 为艾丽卡 talktextdata-->
+      <!--audioID 播放的语音音频文件ID
+        -1 为没有音频资源-->
+      <!--frame 用于控制显示区域的边框
+        0为4个边框都显示
+        1为显示左上右下
+        2为显示左下右上
+        3为都不显示
+		    4默认为0-->
+      <!--hintText 提示文字内容，缺失或者内容为空, 则不弹出提示框-->
+      <!--alignImg 提示界面指向的图片-->
+      <!--cellID 对应动态生成的cell的id，缺省为-1-->
+      <!--alignDlg 提示界面指向的界面，缺失则提示出现在屏幕正中-->
+      <!--alignRect 提示界面指向的rect区域，对话框区域内的局部坐标对应left,top,right,bottom，缺失则没有-->
+      <!--alignItem 指向界面中指定id的控件 id为cell中物品（或魔灵等）的id  ，缺省为-1不起作用-->
+      <!--skillBtn 哪个技能按键的新技能提示-->
+      <!--ActivityId 活动ID，与activityinfo表内第一列活动ID相同 -->
+      <!--DungeonId 副本id  与Dungeon.txt 配置的 单人或组队id 相同-->
+      <!--DungeonButton 副本界面的按钮 
+          1 单人
+          2 组队
+          3 扫荡
+          4 普通副本
+          5 英雄副本
+          6 地狱副本
+          7 炼狱副本
+      -->
+
+
+      <!--关闭方式配置-->
+      <CloseTypeConf hintCloseType="1" timeOutCnt="29000" trigGesType="0" clickTime="1" trigObj="" trigCellID="-1" trigItemId="-1" />
+      <!--hintCloseType 提示界面的关闭方式，缺失为永不关闭，直到下一个新手帮助-->
+      <!--HINT_CLOSE_UIGESTURE = 1;				// 控件手势关闭
+          HINT_CLOSE_TIMEOUT = 2;					// 超时关闭
+          
+          默认为手势关闭-->
+      <!--timeOutCnt 延时关闭时限（毫秒），缺失则时限为20s（不管hintCloseType是什么方式，只要超出这个时间，此引导就会关闭）-->
+      <!--trigGesType 触发关闭的手势类型    
+        Click=0,       
+        JoystickMove,
+        CameraRotaion,
+        PressDown,
+        PressUp-->
+      <!--clickTime 点击多少次之后关闭默认为点击1次-->
+      <!--以下参数不填会默认使用指向的控件-->
+      <!--trigObj 触发关闭的控件路径-->
+      <!--cellID 对应动态生成的cell的id，缺省为-1-->
+      <!--trigItemId 触发关闭的悬浮物品id，缺省为-1，如果为-1，那么任何物品悬浮弹出都触发关闭-->
+
+      <!--后续帮助id，本帮助触发关闭后生效，缺失为没有后续帮助-->
+      <NextHelp nextHelp="-1"/>
+
+      <!--帮助事件对游戏的一些交互操作-->
+      <Operation trigTalk="0"/>
+      <!--trigTalk 触发对话的模板ID，如果大于0，触发指定的对话-->
+    </HelpHint>
+
+
+
+    <!-- 移动战斗教学 -->
+    <!--进入游戏操作摇杆-->
+    <HelpHint id="10001">
+      <PopLimit lvlReqMin="0" lvlReqMax="1" trigTimesMax="100" delayStartCnt="2000" useCover="0" coverType="2"/>
+      <HintContentConf hintType="2">
+
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="999000" trigGesType="1"/>
+      <NextHelp nextHelp="2"/>
+    </HelpHint>
+
+    <!--提示展开技能栏-->
+    <HelpHint id="2">
+      <PopLimit trigTimesMax="100" delayStartCnt="2000" useCover="0" coverType="2"/>
+      <HintContentConf hintType="3" >
+        <alignImg><![CDATA[DlgMain\Anchor_BottonRight\DlgMainSkill\ButtonSkillBig\bg\Sprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf timeOutCnt="29000" trigGesType="0" clickTime="3"/>
+      <NextHelp nextHelp="3"/>
+    </HelpHint>
+
+    <HelpHint id="3">
+      <!--提示旋转相机-->
+      <PopLimit trigTimesMax="100" delayStartCnt="5000" useCover="0" coverType="1"/>
+      <HintContentConf hintType="0" frame="3">
+        <alignImg><![CDATA[DlgMain\EmptyWidget]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  hintCloseType="2" timeOutCnt="8000"  trigGesType="3" />
+    </HelpHint>
+
+
+
+    <!-- 装备强化 -->
+    <HelpHint id="6">
+      <!-- 装备强化-指引点击主菜单-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="7"/>
+    </HelpHint>
+
+    <HelpHint id="7">
+      <!-- 装备强化-指引点击装备按钮-->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Equip]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="8"/>
+    </HelpHint>
+    <HelpHint id="8">
+      <!-- 装备强化-指引点击强化按钮 hintType="1" modelID="299" modelNameID="17"  -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf   >
+        <alignImg><![CDATA[DlgEquipMain\AnchorTopLeft\DlgTabView\UIGrid\1_GirdCell\UISlicedSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="2000000" trigGesType="0"/>
+      <NextHelp nextHelp="9"/>
+    </HelpHint>
+    <HelpHint id="9">
+      <!-- 装备强化-指引点击强化10次 hintType="1" modelID="299" modelNameID="17"  -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  >
+        <alignImg><![CDATA[DlgEquipReinforce\Center\CenterInfo\mid_bottom_part3\reinforceBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf    timeOutCnt="29000" trigGesType="0" clickTime="1"/>
+      <NextHelp nextHelp="10"/>
+    </HelpHint>
+    <HelpHint id="10">
+      <!-- 装备强化-指引点击强化10次 hintType="1" modelID="299" modelNameID="17"  -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="0"/>
+      <HintContentConf  >
+        <alignImg><![CDATA[DlgEquipReinforce\Center\CenterInfo\mid_bottom_part3\reinforceBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf    timeOutCnt="29000" trigGesType="0" clickTime="2"/>
+      <NextHelp nextHelp="155"/>
+    </HelpHint>
+    <HelpHint id="155">
+      <!-- 装备强化-指引点击强化10次 hintType="1" modelID="299" modelNameID="17"  -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="0"/>
+      <HintContentConf  >
+        <alignImg><![CDATA[DlgEquipReinforce\Center\CenterInfo\mid_bottom_part3\reinforceBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf    timeOutCnt="29000" trigGesType="0" clickTime="3"/>
+    </HelpHint>
+
+
+    <!-- 魔灵教学 -->
+    <HelpHint id="11">
+      <!-- 指引点击主菜单按钮-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="14"/>
+    </HelpHint>
+    <HelpHint id="14">
+      <!-- 指引点击魔灵流程-展开魔灵界面 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="15"/>
+    </HelpHint>
+    <HelpHint id="15">
+      <!-- 指引点击魔灵流程-魔灵收集界面内的点击激活按钮  -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf   >
+        <alignImg><![CDATA[DlgServantCollection\Anchor_Center\DlgScrollViewCollect\Scroll View\UIGrid\0_0_ScrollCell\node\BtnActive]]></alignImg>
+      </HintContentConf>   
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0" />
+      <NextHelp nextHelp="16"/>
+    </HelpHint>
+    <HelpHint id="16">
+      <!-- 指引点击魔灵流程-魔灵出战按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgServantPropertyMain\Anchor_Center\Anchor_Left\Tab\DlgTabView\UIGrid\1_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="17"/>
+    </HelpHint>
+    <HelpHint id="17">
+      <!-- 指引点击魔灵流程-点击凯文 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf    >
+        <alignImg><![CDATA[DlgServantSummon\Anchor_Center\DlgScrollViewCollect\Scroll View\UIGrid\0_ScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf    timeOutCnt="29000" trigGesType="0"  />
+      <NextHelp nextHelp="18"/>
+    </HelpHint>
+    <HelpHint id="18">
+      <!-- 指引点击魔灵流程-关闭界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"  >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 点击虚拟摇杆恢复视角 -->
+    <HelpHint id="19">
+      <!--提示旋转相机-->
+      <PopLimit trigTimesMax="100" delayStartCnt="2000" useCover="0" coverType="1"/>
+      <HintContentConf hintType="0" frame="3" >
+        <alignImg><![CDATA[DlgMain\EmptyWidget]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  hintCloseType="2" timeOutCnt="6000"  trigGesType="3" />
+      <NextHelp nextHelp="20"/>
+    </HelpHint>
+    <HelpHint id="20">
+      <!-- 指引点击虚拟摇杆恢复视角-点击虚拟摇杆 -->
+      <PopLimit trigTimesMax="100"   useCover="0" coverType="0"/>
+      <HintContentConf hintType="0"  >
+        <alignImg><![CDATA[DlgJoystick\Offset\Button]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   hintCloseType="2" timeOutCnt="6000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <HelpHint id="12">
+      <!-- 指引点击技能3 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="0" skillunfold="1" />
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_BottonRight\DlgMainSkill\ButtonSkil_3\bg\Sprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0"/>
+    </HelpHint>
+    <HelpHint id="13">
+      <!-- 指引点击挂机按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="2000" useCover="1" coverType="1"/>
+      <HintContentConf frame="4" >
+        <alignImg><![CDATA[DlgMain\Anchor_BottonRight\ButtonHungUp]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf hintCloseType="1" timeOutCnt="5000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 悬赏领奖 -->
+    <HelpHint id="21">
+      <!-- 指引悬赏任务流程-主界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\TouchToGetPrize]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="89"/>
+    </HelpHint>
+    <HelpHint id="89">
+      <!-- 指引悬赏任务流程-领奖按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\0_ScrollCell\CellContent\Btns\ToGetPrize]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="90"/>
+    </HelpHint>
+    <HelpHint id="90">
+      <!-- 指引悬赏任务流程-点击追踪 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellContent\Btns\ToChack]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="109"/>
+    </HelpHint>
+    <HelpHint id="109">
+      <!-- 指引悬赏流程-点击任务追踪 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="110"/>
+    </HelpHint>
+    <HelpHint id="110">
+      <!-- 指引悬赏流程-点击单人挑战 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf hintType="0" 
+                       DungeonId="1011" DungeonButton="1">
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="10000" trigGesType="0"/>
+    </HelpHint>
+
+    <!-- 技能解锁指引 -->
+    <HelpHint id="24">
+      <!-- 指引技能一键升级流程-主菜单按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="25"/>
+    </HelpHint>
+    <HelpHint id="25">
+      <!-- 指引技能一键升级流程-技能按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Skill]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="154"/>
+    </HelpHint>
+    <HelpHint id="154">
+      <!-- 指引技能一键升级流程-一键升级 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgSkillActive\Anchor_Right\Operation\UpgraseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0" clickTime="2"/>
+      <NextHelp nextHelp="26"/>
+    </HelpHint>
+    <HelpHint id="26">
+      <!-- 指引技能一键升级流程-一键升级 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgSkillActive\Anchor_Right\Operation\OneKeyUpgraseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="29001"/>
+    </HelpHint>
+    <HelpHint id="29001">
+      <!-- 指引技能一键升级流程-确认按钮  -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"  >
+        <alignImg><![CDATA[DlgMsgBoxManager\Center\DlgMsgBox(Clone)\ButtonOK]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="60000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 大地图水晶传送 -->
+    <HelpHint id="28">
+      <!-- 指引地图传送水晶-主菜单地图按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MapBtn\MapName_bg\Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="30"/>
+    </HelpHint>
+    <HelpHint id="29">
+      <!-- 指引地图传送水晶-地图按钮 -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="200" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\UpPart\Anchor_TopRigth\tween\mapBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="30"/>
+    </HelpHint>
+    <HelpHint id="30">
+      <!-- 指引地图传送水晶-世界按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMap\Anchor_right\Btn_World\Bg\Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="31"/>
+    </HelpHint>
+    <HelpHint id="31">
+      <!-- 指引地图传送水晶-传送碧空旷野 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMap\Anchor_Center\Map\worldMapContainer\pointRoot\Map_6]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="32"/>
+    </HelpHint>
+    <HelpHint id="32">
+      <!-- 指引地图传送水晶-点击确认 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMsgBoxManager\Center\DlgMsgBox(Clone)\ButtonYes\Background]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 打断技能指引 -->
+    <HelpHint id="35">
+      <!-- 对话271结束指引打断技-展开新技能提示界面 -->
+      <PopLimit lvlReqMax="10" trigTimesMax="100"/>
+      <HintContentConf hintType="10"  skillBtn="2">
+        <alignImg><![CDATA[DlgGuidNewSkillCtrl]]></alignImg>
+      </HintContentConf>
+      <NextHelp nextHelp="36"/>
+    </HelpHint>
+    <HelpHint id="36">
+      <!-- 对话271结束指引打断技-指引打断技 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="2" skillunfold="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_BottonRight\DlgMainSkill\ButtonSkil_2]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 群攻技能指引 -->
+    <HelpHint id="37">
+      <!-- 对话276结束指引群攻技-展开新技能提示界面 -->
+      <PopLimit lvlReqMax="10" trigTimesMax="100"/>
+      <HintContentConf hintType="10"  skillBtn="1">
+        <alignImg><![CDATA[DlgGuidNewSkillCtrl]]></alignImg>
+      </HintContentConf>
+      <NextHelp nextHelp="38"/>
+    </HelpHint>
+    <HelpHint id="38">
+      <!-- 对话276结束指引群攻技-释放群攻技 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="2" skillunfold="1"/>
+      <HintContentConf frame="4" >
+        <alignImg><![CDATA[DlgMain\Anchor_BottonRight\DlgMainSkill\ButtonSkil_1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 装备合成指引 -->
+    <HelpHint id="41">
+      <!-- 指引装备分解合成-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="42"/>
+    </HelpHint>
+    <HelpHint id="42">
+      <!-- 指引装备分解合成-点击装备按键 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Equip]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="43"/>
+    </HelpHint>
+    <HelpHint id="43">
+      <!-- 指引装备分解合成-点击装备锻造 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipMain\AnchorTopLeft\DlgTabView\UIGrid\2_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="49"/>
+    </HelpHint>
+    <HelpHint id="49">
+      <!-- 指引装备分解合成-合成紫色武器 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf   hintType="0"  >
+        <alignImg><![CDATA[DlgEquipCompose\Anchor_Center\DlgButton]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="50"/>
+    </HelpHint>
+    <HelpHint id="50">
+      <!-- 指引装备分解合成-关闭界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipMain\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+	<!-- 装备分解指引 -->
+	<HelpHint id="203">
+      <!-- 指引装备分解合成-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="204"/>
+    </HelpHint>
+
+	<HelpHint id="204">
+      <!-- 指引装备分解合成-点击装备按键 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Equip]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="205"/>
+    </HelpHint>
+
+	<HelpHint id="205">
+      <!-- 指引装备分解合成-点击装备锻造 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipMain\AnchorTopLeft\DlgTabView\UIGrid\2_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="206"/>
+    </HelpHint>
+
+	<HelpHint id="206">
+      <!-- 指引装备分解合成-点击分解按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipForge\Anchor_Center\Anchor_Left\Tap\DlgSimpleTabView\UIGrid\2_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="208"/>
+    </HelpHint>
+
+	<HelpHint id="207">
+      <!-- 指引装备分解合成-点击所有绿色装备按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipDecompose\Anchor_Center\BagSelected\DlgButtonCheck2\bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="208"/>
+    </HelpHint>
+
+	<HelpHint id="208">
+      <!-- 指引装备分解合成-点击分解按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipDecompose\Anchor_Right\DecomposePreView\DlgButtonDecompose]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 外观解锁  战士 -->
+    <HelpHint id="51">
+      <!-- 指引解锁外观-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="52"/>
+    </HelpHint>
+    <HelpHint id="52">
+      <!-- 指引解锁外观-外观按钮 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="53"/>
+    </HelpHint>
+    <HelpHint id="52001">
+      <PopLimit  trigTimesMax="100" />
+      <HintContentConf hintType="10" >
+        <alignImg><![CDATA[DlgSkinMain]]></alignImg>
+      </HintContentConf>
+      <NextHelp nextHelp="53"/>
+    </HelpHint>
+    <HelpHint id="53">
+      <!-- 指引解锁外观-选择行会装 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorleft\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellBg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="54"/>
+    </HelpHint>
+    <HelpHint id="54">
+      <!-- 指引解锁外观-解锁时装外观 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorright\DlgSkinDetail\BtnUnlock]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 指引符文开启升级 -->
+    <HelpHint id="56">
+      <!-- 指引符文开启升级-主菜单按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="57"/>
+    </HelpHint>
+    <HelpHint id="57">
+      <!-- 指引符文开启升级-技能按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Skill]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="58"/>
+    </HelpHint>
+    <HelpHint id="58">
+      <!-- 指引技能一键升级流程-一键升级 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgSkillActive\Anchor_Right\Operation\ForSkillSelect\OneKeyUpgradeBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="59"/>
+    </HelpHint>
+    <HelpHint id="59">
+      <!-- 指引技能一键升级流程-确认按钮  -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1" delayStartCnt="100"/>
+      <HintContentConf  hintType="0"  >
+        <alignImg><![CDATA[DlgMsgBoxManager\Center\DlgMsgBox(Clone)\Btns\ButtonOK]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="60000" trigGesType="0"/>
+      <NextHelp nextHelp="60"/>
+    </HelpHint>
+    <HelpHint id="60">
+      <!-- 指引符文开启升级-符文按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillActive\DlgSimpleGridViewSkill\UIGrid\SkillPart3\SkillCell3\Icon]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="61"/>
+    </HelpHint>
+    <HelpHint id="61">
+      <!-- 指引符文开启升级-开启符文 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillActive\Anchor_Right\Operation\ForRuneSelect\UnlockBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+
+    <!-- 悬赏任务追踪 -->
+    <HelpHint id="63">
+      <!-- 指引悬赏任务开始追踪流程-主界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="64"/>
+    </HelpHint>
+    <HelpHint id="64">
+      <!-- 指引悬赏任务开始追踪流程-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="65"/>
+    </HelpHint>
+    <HelpHint id="65">
+      <!-- 指引悬赏任务开始追踪流程-悬赏按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivity\Anchor_Center\DlgScrollView\Scroll View\UIGrid\0_ScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="79"/>
+    </HelpHint>
+    <HelpHint id="79">
+      <!-- 指引悬赏任务开始追踪流程-悬赏任务品质 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\0_ScrollCell\CellContent\QualityVal]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="3000" trigGesType="1"/>
+      <NextHelp nextHelp="66"/>
+    </HelpHint>
+    <HelpHint id="66">
+      <!-- 指引悬赏开始追踪任务流程-追踪按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\0_ScrollCell\CellContent\Btns\ToChack]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 离线竞技场指引 -->
+    <HelpHint id="67">
+      <!-- 指引流竞技场挑战流程-主界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="68"/>
+    </HelpHint>
+    <HelpHint id="68">
+      <!-- 指引竞技场挑战流程-竞技按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_PVP\Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="69"/>
+    </HelpHint>
+    <HelpHint id="69">
+      <!-- 指引竞技场挑战流程-竞技按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgArenaChoice\Anchor_Center\DlgScrollView\Scroll View\UIGrid\0_ScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="70"/>
+    </HelpHint>
+    <HelpHint id="70">
+      <!-- 指引竞技场挑战流程-换一批按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgArenaOffLine\Anchor_Center\Operation\BtnFresh]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 诸王遗宝活动指引 -->
+    <HelpHint id="71">
+      <!-- 指引活动诸王遗宝-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="72"/>
+    </HelpHint>
+    <HelpHint id="72">
+      <!-- 指引活动诸王遗宝-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="73"/>
+    </HelpHint>
+    <HelpHint id="73">
+      <!-- 指引活动诸王遗宝-诸王遗宝按钮 -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivity\Anchor_Center\DlgSimpleGridView\UIGrid\GridCell_2_ghostdom\bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="74"/>
+    </HelpHint>
+    <HelpHint id="74">
+      <!-- 指引活动诸王遗宝-诸王遗宝按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivityInfo\Anchor_Center\DlgContent\Btn\BtnAutoMatch\Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 灵魂虚空活动指引 -->
+    <HelpHint id="75">
+      <!-- 指引活动灵魂虚空-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="76"/>
+    </HelpHint>
+    <HelpHint id="76">
+      <!-- 指引活动灵魂虚空-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="77"/>
+    </HelpHint>
+    <HelpHint id="77">
+      <!-- 指引活动灵魂虚空-灵魂虚空按钮 -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="500" useCover="1" coverType="1"/>
+       <HintContentConf  ActivityId ="1" >
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="78"/>
+    </HelpHint>
+    <HelpHint id="78">
+      <!-- 指引活动灵魂虚空-前往按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivityInfo\Anchor_Center\DlgContent\Btn\BtnAutoMatch\Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 金币占星指引 -->
+    <HelpHint id="81">
+      <!-- 指引十连抽-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="82"/>
+    </HelpHint>
+    <HelpHint id="82">
+      <!-- 指引十连抽-点击占星界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button5]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="83"/>
+    </HelpHint>
+    <HelpHint id="83">
+      <!-- 指引十连抽-点击占星一次 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="0"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgLottery\Lucky\Anchor_Left\GoldLottery\gold_lottery\button_gole_once\HelpWidget]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="84"/>
+    </HelpHint>
+    <HelpHint id="84">
+      <!-- 指引十连抽-点击退出 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="1" delayStartCnt="4500"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgLotteryResult\Anchor_Center\TopPanel\Anchor_Right\DlgButtonQuit]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="87"/>
+    </HelpHint>
+    <HelpHint id="87">
+      <!-- 指引十连抽-点击关闭 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgLottery\anchor_topright\DlgButtonClose]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf    timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+
+    <!-- 指引冒险者进阶 -->
+    <HelpHint id="91">
+      <!-- 指引冒险者进阶-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="92"/>
+    </HelpHint>
+    <HelpHint id="92">
+      <!-- 指引冒险者进阶-点击成就 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Advan]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="197"/>
+    </HelpHint>
+	<HelpHint id="197">
+      <!-- 指引冒险者进阶-点击冒险者 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgAdventureMain\AnchorTopLeft\DlgSimpleTabView\UIGrid\1_GirdCell\UISlicedSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="95"/>
+    </HelpHint>
+    <HelpHint id="95">
+      <!-- 指引冒险者进阶-点击进阶 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="0"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgAdventureLevel\Anchor_Center\DlgFoldingScrollView\Scroll View\UIGrid\0_FoldingScrollCell\Tween\StarInfo\Status\BtnUpGrade]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+
+
+    <!-- 指引选择2D3D视角 -->
+    <HelpHint id="101">
+      <PopLimit  trigTimesMax="100" />
+      <HintContentConf hintType="10" >
+        <alignImg><![CDATA[DlgGuidChangeView]]></alignImg>
+      </HintContentConf>
+	  <NextHelp nextHelp="224"/>
+    </HelpHint>
+
+
+    <!-- 工会开启 -->
+    <HelpHint id="102">
+      <!-- 指引工会开启-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="103"/>
+    </HelpHint>
+    <HelpHint id="103">
+      <!-- 指引工会开启-点击工会按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button8]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 坐骑指引 -->
+    <HelpHint id="104">
+      <!-- 指引坐骑-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="105"/>
+    </HelpHint>
+    <HelpHint id="105">
+      <!-- 指引坐骑-点击魔灵 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="106"/>
+    </HelpHint>
+    <HelpHint id="106">
+      <!-- 指引坐骑-点击坐骑 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopLeft\DlgTabView\UIGrid\1_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="107"/>
+    </HelpHint>
+    <HelpHint id="107">
+      <!-- 指引坐骑-点击激活 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMount\AnchorCenter\Anchor_Center\MountInfo\SingleMountInfo\MountOper\tween\Unlock_btn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="108"/>
+    </HelpHint>
+    <HelpHint id="108">
+      <!-- 指引坐骑-点击一键升阶 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMount\AnchorCenter\Anchor_Center\MountInfo\SingleMountInfo\MountOper\tween\Reinforce\ReinforceBtn\Reinforce_Btn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0" clickTime="3"/>
+    </HelpHint>
+
+
+
+
+    <!-- 指引活动藏宝图 -->
+    <HelpHint id="114">
+      <!-- 指引活动藏宝图-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="115"/>
+    </HelpHint>
+    <HelpHint id="115">
+      <!-- 指引活动藏宝图-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="116"/>
+    </HelpHint>
+    <HelpHint id="116">
+      <!-- 指引活动藏宝图-藏宝图按钮 -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="500" useCover="1" coverType="1"/>
+       <HintContentConf  ActivityId ="3" >
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="117"/>
+    </HelpHint>
+    <HelpHint id="117">
+      <!-- 指引活动藏宝图-前往按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivityInfo\Anchor_Center\DlgContent\Btn\Btngo\Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 指引扫荡副本荒漠水塔 -->
+    <HelpHint id="118">
+      <!-- 指引扫荡副本荒漠水塔-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="119"/>
+    </HelpHint>
+    <HelpHint id="119">
+      <!-- 指引扫荡副本荒漠水塔-点击扫荡 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="1200" useCover="1" coverType="1"/>
+      <HintContentConf   DungeonId="63" DungeonButton="3">
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 指引被动技能 -->
+    <HelpHint id="126">
+      <!-- 指引被动技能-主菜单按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="127"/>
+    </HelpHint>
+    <HelpHint id="127">
+      <!-- 指引被动技能-技能按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Skill]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="128"/>
+    </HelpHint>
+    <HelpHint id="128">
+      <!-- 指引被动技能-被动技能按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillMain\AnchorTopLeft\SwitchBtn\DlgSimpleTabView\UIGrid\2_GirdCell\UISlicedSprite1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="129"/>
+    </HelpHint>
+    <HelpHint id="129">
+      <!-- 指引被动技能-精通按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillPassive\DlgSimpleGridViewSkill\UIGrid\SkillPart1\SkillCell1\innerframe]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="130"/>
+    </HelpHint>
+    <HelpHint id="130">
+      <!-- 指引被动技能-解锁按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillPassive\Anchor_Right\Operation\UnlockBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="131"/>
+    </HelpHint>
+    <HelpHint id="131">
+      <!-- 指引被动技能-点击三次升级按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="300" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillPassive\Anchor_Right\Operation\UpgraseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"  clickTime="3"/>
+      <NextHelp nextHelp="132"/>
+    </HelpHint>
+    <HelpHint id="132">
+      <!-- 指引被动技能-关闭按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillMain\AnchorTopRight\CloseBtn\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 指引钻石占星 -->
+    <HelpHint id="133">
+      <!-- 指引钻石抽卡-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="134"/>
+    </HelpHint>
+    <HelpHint id="134">
+      <!-- 指引钻石抽卡-点击占星界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button5]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="135"/>
+    </HelpHint>
+    <HelpHint id="135">
+      <!-- 指引钻石抽卡-点击占星一次 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="0"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgLottery\Anchor_Right\Tween\Lottery_Cash_One\Btn\HelpWidget]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+    <!-- 暂时断开流程 -->
+    <HelpHint id="153">
+      <!-- 指引抽奖获取物-抽奖获取物展示界面关闭（特殊设置为需要摇杆移动来保证点击不可消失） -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="5000"  useCover="1" coverType="0"/>
+      <HintContentConf hintType="0" >
+        <alignImg><![CDATA[DlgLotteryServant\Panel\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  hintCloseType="0" timeOutCnt="29000"  trigGesType="0" />
+      <NextHelp nextHelp="136"/>
+    </HelpHint>
+    <HelpHint id="136">
+      <!-- 指引钻石抽卡-点击退出 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="700" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgLotteryResult\Anchor_Center\TopPanel\Anchor_Right\DlgButtonQuit]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="137"/>
+    </HelpHint>
+    <HelpHint id="137">
+      <!-- 指引钻石抽卡-点击关闭 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgLottery\anchor_topright\DlgButtonClose]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf    timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 第二只魔灵出战及解锁出战栏 -->
+    <HelpHint id="138">
+      <!-- 第二只魔灵出战及解锁-点击快捷激活 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgQuickAction\TopRight\GameObject\Btn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="139"/>
+    </HelpHint>
+    <HelpHint id="139">
+      <!-- 第二只魔灵出战及解锁-点击激活  -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="1"/>
+      <HintContentConf   >
+        <alignImg><![CDATA[DlgServantCollection\Anchor_Center\DlgScrollViewCollect\Scroll View\UIGrid\0_ScrollCell\node\BtnActive]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0" />
+      <NextHelp nextHelp="140"/>
+    </HelpHint>
+    <HelpHint id="140">
+      <!-- 第二只魔灵出战及解锁-出战 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgServantPropertyMain\Anchor_Center\Anchor_Left\Tab\DlgTabView\UIGrid\1_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="141"/>
+    </HelpHint>
+    <HelpHint id="141">
+      <!-- 第二只魔灵出战及解锁-魔灵出战栏位2按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgServantSummon\Anchor_Center\DlgServantSummonSlot\DlgGridViewFightField\UIGrid\1_GridCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="142"/>
+    </HelpHint>
+    <HelpHint id="142">
+      <!-- 指引钻石抽卡后魔灵出战栏位解锁-魔灵出战栏位2解锁确认 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="300" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgMsgBoxManager\Center\DlgMsgBox(Clone)\Btns\ButtonYes]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="143"/>
+    </HelpHint>
+    <HelpHint id="143">
+      <!-- 指引钻石抽卡后魔灵出战-点击魔灵出战 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"    alignItem="2497">
+        <alignImg><![CDATA[DlgServantSummon\Anchor_Center\DlgScrollViewCollect\Scroll View\UIGrid\1_ScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="144"/>
+    </HelpHint>
+    <HelpHint id="144">
+      <!-- 指引钻石抽卡后魔灵出战-关闭界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf  hintType="0"   >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+    <!-- 冒险者进阶后刷新悬赏任务 -->
+    <HelpHint id="145">
+      <!-- 指引冒险者进阶-点击关闭 -->
+      <PopLimit trigTimesMax="100"  useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgAdventureMain\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="146"/>
+    </HelpHint>
+    <HelpHint id="146">
+      <!-- 指引悬赏任务刷新流程-主界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="147"/>
+    </HelpHint>
+    <HelpHint id="147">
+      <!-- 指引悬赏任务刷新流程-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="148"/>
+    </HelpHint>
+    <HelpHint id="148">
+      <!-- 指引悬赏任务刷新流程-悬赏按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivity\Anchor_Center\DlgScrollView\Scroll View\UIGrid\0_ScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="149"/>
+    </HelpHint>
+    <HelpHint id="149">
+      <!-- 指引悬赏任务刷新流程-任务品质展示（特殊设置为需要摇杆移动来保证点击不可消失） -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf hintType="0" >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\0_ScrollCell\CellContent\QualityVal]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  hintCloseType="0" timeOutCnt="3000"  trigGesType="1" />
+      <NextHelp nextHelp="150"/>
+    </HelpHint>
+    <HelpHint id="150">
+      <!-- 指引悬赏任务刷新流程-刷新按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgButtonRefresh]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="151"/>
+    </HelpHint>
+    <HelpHint id="151">
+      <!-- 指引悬赏任务刷新流程-任务品质展示（特殊设置为需要摇杆移动来保证点击不可消失） -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf hintType="0" >
+        <alignImg><![CDATA[DlgBountyTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\0_ScrollCell\CellContent\QualityVal]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  hintCloseType="0" timeOutCnt="3000"  trigGesType="1" />
+    </HelpHint>
+
+
+    <!-- 支线任务指引 -->
+    <HelpHint id="156">
+      <!-- 指引支线任务-主界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\taskTitle\BtnLink]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="157"/>
+    </HelpHint>
+    <HelpHint id="157">
+      <!-- 指引支线任务-任务按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgFeederTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\0_ScrollCell\TaskName_normal]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+    <!-- 暂时断开，点击时如果任务已完成则点击会领奖然后跳出任务界面造成指引停留在主界面 -->
+    <HelpHint id="158">
+      <!-- 指引支线任务-任务按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgFeederTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\TaskName_normal]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 外观解锁  法师 -->
+    <HelpHint id="159">
+      <!-- 指引解锁外观-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="160"/>
+    </HelpHint>
+    <HelpHint id="160">
+      <!-- 指引解锁外观-外观按钮 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="161"/>
+    </HelpHint>
+    <HelpHint id="161">
+      <!-- 指引解锁外观-选择行会装 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorleft\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellBg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="162"/>
+    </HelpHint>
+    <HelpHint id="162">
+      <!-- 指引解锁外观-解锁时装外观 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorright\DlgSkinDetail\BtnUnlock]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 外观解锁  猎魔人 -->
+    <HelpHint id="163">
+      <!-- 指引解锁外观-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="164"/>
+    </HelpHint>
+    <HelpHint id="164">
+      <!-- 指引解锁外观-外观按钮 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="165"/>
+    </HelpHint>
+    <HelpHint id="165">
+      <!-- 指引解锁外观-选择行会装 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorleft\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellBg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="166"/>
+    </HelpHint>
+    <HelpHint id="166">
+      <!-- 指引解锁外观-解锁时装外观 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorright\DlgSkinDetail\BtnUnlock]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 外观解锁  舞娘 -->
+    <HelpHint id="167">
+      <!-- 指引解锁外观-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="168"/>
+    </HelpHint>
+    <HelpHint id="168">
+      <!-- 指引解锁外观-外观按钮 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="169"/>
+    </HelpHint>
+    <HelpHint id="169">
+      <!-- 指引解锁外观-选择行会装 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorleft\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellBg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="170"/>
+    </HelpHint>
+    <HelpHint id="170">
+      <!-- 指引解锁外观-解锁时装外观 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorright\DlgSkinDetail\BtnUnlock]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+	
+
+	<!-- 外观解锁  游侠 -->
+    <HelpHint id="198">
+      <!-- 指引解锁外观-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="199"/>
+    </HelpHint>
+    <HelpHint id="199">
+      <!-- 指引解锁外观-外观按钮 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="201"/>
+    </HelpHint>
+    <HelpHint id="201">
+      <!-- 指引解锁外观-选择行会装 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorleft\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellBg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="202"/>
+    </HelpHint>
+    <HelpHint id="202">
+      <!-- 指引解锁外观-解锁时装外观 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorright\DlgSkinDetail\BtnUnlock]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+	
+	
+    <!-- 翅膀限时开启 -->
+    <HelpHint id="171">
+      <!-- 指引翅膀解锁-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="172"/>
+    </HelpHint>
+    <HelpHint id="172">
+      <!-- 指引翅膀解锁-使魔按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="173"/>
+    </HelpHint>
+    <HelpHint id="173">
+      <!-- 指引翅膀解锁-魔翼按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopLeft\DlgTabView\UIGrid\2_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="175"/>
+    </HelpHint>
+    <HelpHint id="175">
+      <!-- 指引翅膀解锁-解锁按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgWing\DlgChild2DTop\Anchor_Right\WingProperty\WingsLocked\Anchor_Center\Cond\UnlockBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 翅膀淬炼 -->
+    <HelpHint id="209">
+      <!-- 指引翅膀淬炼-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="210"/>
+    </HelpHint>
+    <HelpHint id="210">
+      <!-- 指引翅膀淬炼-使魔按钮 -->
+     <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="211"/>
+    </HelpHint>
+   <HelpHint id="211">
+      <!-- 指引翅膀淬炼-魔翼按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopLeft\DlgTabView\UIGrid\2_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="212"/>
+    </HelpHint>
+    <HelpHint id="212">
+      <!-- 指引翅膀解锁-淬炼按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgWingMain\Anchor_Center\Anchor_Left\Tab\DlgTabView\UIGrid\1_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="213"/>
+    </HelpHint>
+    <HelpHint id="213">
+      <!-- 指引翅膀解锁-栏位按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgWingRefinement\DlgChild2DTop\AnchorCenter\QuenchingPoints_TopNode\RefinementPoint00]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="214"/>
+    </HelpHint>
+	<HelpHint id="214">
+      <!-- 指引翅膀解锁-添加羽毛按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgWingRefinement\DlgChild2DTop\AnchorCenter\WingInfo\SingleWingInfo\WingRefinement\ReinforceStones\DlgSimpleGridView\UIGrid\GridCell_1\Operation\BtnIncrease]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="215"/>
+    </HelpHint>
+	<HelpHint id="215">
+      <!-- 指引翅膀解锁-淬炼按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgWingRefinement\DlgChild2DTop\AnchorCenter\WingInfo\SingleWingInfo\WingRefinement\Refinement\NotRefinement\RefinementBtn\Refinement_Btn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+
+
+
+
+
+<!-- 任务追踪栏指引0 -->
+    <HelpHint id="176">
+      <!-- 指引任务追踪栏适用于前期除202外的指引 进入游戏的第一个任务单独制作指引 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0"/>
+    </HelpHint>
+
+<!-- 攻击大按钮指引 -->
+    <HelpHint id="177">
+      <!-- 指引大攻击按钮 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_BottonRight\DlgMainSkill\ButtonSkillBig]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0" clickTime="2"/>
+    </HelpHint>
+
+<!--移动游戏操作摇杆-->
+    <HelpHint id="178">
+      <PopLimit lvlReqMin="0" lvlReqMax="10" trigTimesMax="100" delayStartCnt="19000" useCover="0" coverType="2"/>
+      <HintContentConf hintType="2">
+		
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="5000" trigGesType="1"/>
+    </HelpHint>
+
+<!-- 任务追踪栏指引1 -->
+    <HelpHint id="179">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\1_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0"/>
+    </HelpHint>
+
+<!-- 任务追踪栏指引感叹号 -->
+    <HelpHint id="180">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="2500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\taskTitle\BtnLink]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="10000" trigGesType="0"/>
+	  <NextHelp nextHelp="181"/>
+    </HelpHint>
+
+<!-- 支线任务指引点击前往 -->
+    <HelpHint id="181">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgFeederTask\AnchorCenter\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\go_title\StaticText]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0"/>
+    </HelpHint>
+
+
+	<!-- 影煌战斗后专用指引任务追踪栏指引1 -->
+    <HelpHint id="182">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\1_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+	<!-- 指引点击前往活动界面内的悬赏 -->
+    <HelpHint id="183">
+      <!-- 指引任务追踪栏2 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\2_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+<!-- 指引血脉技能-关闭任务界面 -->
+    <HelpHint id="184">
+      <!-- 指引任务追踪栏2 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgTaskMain\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="185"/>
+    </HelpHint>
+
+<!-- 指引血脉技能-主菜单 -->
+    <HelpHint id="185">
+      <!-- 指引任务追踪栏2 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="186"/>
+    </HelpHint>
+
+<!-- 指引血脉技能-技能按钮 -->
+    <HelpHint id="186">
+      <!-- 指引任务追踪栏2 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Skill]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="187"/>
+    </HelpHint>
+
+<!-- 指引血脉技能-血脉 -->
+    <HelpHint id="187">
+      <!-- 指引任务追踪栏2 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillMain\AnchorTopLeft\SwitchBtn\DlgSimpleTabView\UIGrid\3_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+	  <NextHelp nextHelp="188"/>
+    </HelpHint>
+
+<!-- 指引血脉技能-解锁 -->
+    <HelpHint id="188">
+      <!-- 指引任务追踪栏2 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillBlood\Anchor_Right\Operation\ForRuneSelect\UnlockBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+ <!-- 家园指引 -->
+    <HelpHint id="189">
+      <!-- 家园指引-指引点击角色头像-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\DynamicPanel\Anchor_TopLeft\DlgHostPlayer\Prof]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="190"/>
+    </HelpHint>
+
+	<HelpHint id="190">
+      <!-- 家园指引-指引点击家园按钮-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHostMain\Anchor_TopLeft\DlgTabView\UIGrid\1_GirdCell\UISlicedSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="191"/>
+    </HelpHint>
+
+	<HelpHint id="191">
+      <!-- 家园指引-指引点击家园图标-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHomeInfo\Anchor_Center\MainInfo\DlgButtonBuyRoom]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="192"/>
+    </HelpHint>
+
+	<HelpHint id="192">
+      <!-- 家园指引-指引点击家园图标-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHomeAuctionFilterBuy\AnchorCenter\HouseInfo\ItemInfo\CanBuy\ForInSell\DlgButtonBuy]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+<!-- 连续挑战指引 -->
+    <HelpHint id="193">
+      <!-- 连续挑战-指引点击主菜单-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="194"/>
+    </HelpHint>
+
+	<HelpHint id="194">
+      <!-- 连续挑战-指引点击活动按钮-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="195"/>
+    </HelpHint>
+
+	<HelpHint id="195">
+      <!-- 连续挑战-指引点击连续挑战按钮-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgActivity\Anchor_Center\DlgSimpleGridView\UIGrid\GridCell_4_PurgatoryIsland\bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="196"/>
+    </HelpHint>
+
+	<HelpHint id="196">
+      <!-- 连续挑战-指引点击挑战按钮-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgVision3V3\AnchorCenter\Btn\BtnGo]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+    <!-- <HelpHint id="200">
+      <PopLimit trigTimesMax="100"/>
+      <HintContentConf hintType="0" >
+      <alignImg><![CDATA[DlgMain\Anchor_BottonRight\DlgMainSkill\ButtonSkil_2\WidgetQuickBarIcon\UIImagePicture\Icon]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint> -->
+
+
+
+<!-- 百层塔活动指引 -->
+    <HelpHint id="216">
+      <!-- 指引百层塔-关闭任务界面 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgTaskMain\AnchorTopRight\CloseBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="217"/>
+    </HelpHint>
+
+	<HelpHint id="217">
+      <!-- 指引百层塔-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="218"/>
+    </HelpHint>
+
+    <HelpHint id="218">
+      <!-- 指引百层塔-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="219"/>
+    </HelpHint>
+
+    <HelpHint id="219">
+      <!-- 指引百层塔-百层塔按钮 -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="500" useCover="1" coverType="1"/>
+       <HintContentConf  ActivityId ="24" >
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="261"/>
+    </HelpHint>
+
+    <HelpHint id="261">
+      <!-- 指引活动百层塔-选层按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHundredTower\Anchor_Center\Content\DlgFoldingScrollView_V\Scroll View\UIGrid\0_FoldingScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="220"/>
+    </HelpHint>
+
+    <HelpHint id="220">
+      <!-- 指引活动百层塔-挑战按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHundredTower\Anchor_Center\Button_Go]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+<!-- 任务追踪栏指引0 -->
+    <HelpHint id="221">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="60000" trigGesType="0"/>
+    </HelpHint>
+
+
+<!-- 指引幻光森林-点击单人挑战 -->
+    <HelpHint id="222">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="500" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0"/>
+	  <NextHelp nextHelp="223"/>
+    </HelpHint>
+
+<!-- 指引幻光森林-点击单人挑战 -->
+	<HelpHint id="223">
+      <!-- 指引单人挑战按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="1000" useCover="1" coverType="1"/>
+      <HintContentConf hintType="0" 
+                       DungeonId="805" DungeonButton="1">
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="10000" trigGesType="0"/>
+    </HelpHint>
+
+<!-- 任务追踪栏指引202号任务专用，进入游戏及后续强制任务追踪指引 -->
+    <HelpHint id="224">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="5000" trigGesType="0"/>
+    </HelpHint>
+
+<!-- 任务追踪栏指引202号任务专用，进入游戏及后续强制任务追踪指引 -->
+	<HelpHint id="225">
+      <!-- 指引任务追踪栏 -->
+      <PopLimit  profReq="0" trigTimesMax="100"  delayStartCnt="1000" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\DlgMainTask\DlgScrollView\Scroll View\UIGrid\0_taskCell\offset\NullSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="15000" trigGesType="0"/>
+    </HelpHint>
+
+    <!-- 坐骑限时激活指引 -->
+    <HelpHint id="226">
+      <!-- 指引坐骑-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="227"/>
+    </HelpHint>
+
+    <HelpHint id="227">
+      <!-- 指引坐骑-点击魔灵 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="228"/>
+    </HelpHint>
+
+    <HelpHint id="228">
+      <!-- 指引坐骑-点击坐骑 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopLeft\DlgTabView\UIGrid\1_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="229"/>
+    </HelpHint>
+
+    <HelpHint id="229">
+      <!-- 指引坐骑-点击限时激活 -->
+      <PopLimit trigTimesMax="100" useCover="0" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMount\AnchorCenter\Anchor_Center\MountInfo\SingleMountInfo\MountSkin\BtnActive\TimeActive_btn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+	 <!-- 缘分觉醒 -->
+	<HelpHint id="230">
+      <!-- 指引魔灵缘分觉醒-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="231"/>
+    </HelpHint>
+
+	<HelpHint id="231">
+      <!-- 指引魔灵缘分觉醒-展开魔灵界面 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="232"/>
+    </HelpHint>
+
+	<HelpHint id="232">
+      <!-- 指引魔灵缘分觉醒-点击缘分按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgServantPropertyMain\Anchor_Center\Anchor_Left\Tab\DlgTabView\UIGrid\2_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="233"/>
+    </HelpHint>
+
+	<HelpHint id="233">
+      <!-- 指引魔灵缘分觉醒-点击觉醒按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgServantShape\Anchor_Center\DlgSkinDetail\AfterUnlock\DlgAwakeInfo\Btn\Awaken]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="234"/>
+    </HelpHint>
+
+	<HelpHint id="234">
+      <!-- 指引魔灵缘分觉醒-点击觉醒升星按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgServantShape\Anchor_Center\DlgSkinDetail\AfterUnlock\DlgAwakeInfo\Btn\Stars]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="235"/>
+    </HelpHint>
+
+	<HelpHint id="235">
+      <!-- 指引魔灵缘分觉醒-点击觉醒升星按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgAwakeStar\AnchorCenter\UnlockBtn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+	 <!-- 挑战模式百层塔 -->
+	<HelpHint id="236">
+      <!-- 指引百层塔挑战模式-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="237"/>
+    </HelpHint>
+
+    <HelpHint id="237">
+      <!-- 指引百层塔挑战模式-活动按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_right\Buttons\Btn_Activity]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="238"/>
+    </HelpHint>
+
+    <HelpHint id="238">
+      <!-- 指引百层塔挑战模式-百层塔按钮 -->
+      <PopLimit trigTimesMax="100"  delayStartCnt="500" useCover="1" coverType="1"/>
+       <HintContentConf  ActivityId ="24" >
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="239"/>
+    </HelpHint>
+
+    <HelpHint id="239">
+      <!-- 指引活动百层塔挑战模式-挑战模式按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHundredTower\Anchor_Center\Button_Mode\DlgCheckBox]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="266"/>
+    </HelpHint>
+
+	 <HelpHint id="266">
+      <!-- 指引活动百层塔-选层按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHundredTower\Anchor_Center\Content\DlgFoldingScrollView_V\Scroll View\UIGrid\0_FoldingScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="240"/>
+    </HelpHint>
+
+    <HelpHint id="240">
+      <!-- 指引活动百层塔-挑战按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHundredTower\Anchor_Center\Button_Go]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+	 <!-- 器灵 -->
+    <HelpHint id="241">
+      <!-- 器灵-指引点击主菜单-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="242"/>
+    </HelpHint>
+
+    <HelpHint id="242">
+      <!-- 器灵-指引点击装备按钮-->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Equip]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="243"/>
+    </HelpHint>
+
+    <HelpHint id="243">
+      <!-- 器灵-指引点击器灵按钮-->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf   >
+        <alignImg><![CDATA[DlgEquipMain\AnchorTopLeft\DlgTabView\UIGrid\4_GirdCell\UISlicedSprite]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="244"/>
+    </HelpHint>
+
+     <HelpHint id="244">
+      <!-- 器灵-指引点击护肩-->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf   >
+        <alignImg><![CDATA[DlgEquipSoulInlay\AnchorCenter\EquipCon\UIGrid\3_Equip_HuJian\ico_bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="245"/>
+    </HelpHint>
+
+     <HelpHint id="245">
+      <!-- 器灵-指引点击镶嵌按钮-->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf   >
+        <alignImg><![CDATA[DlgEquipSoulInlay\AnchorCenter\Center\CenterInfo\mid_mid_part2\DlgCheckBox]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+	 <!-- 魂器 -->
+	<HelpHint id="246">
+      <!-- 指引魂器-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="247"/>
+    </HelpHint>
+
+	<HelpHint id="247">
+      <!-- 指引魂器-展开魔灵界面 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Pet]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="248"/>
+    </HelpHint>
+
+	<HelpHint id="248">
+      <!-- 指引魂器-点击魂器按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMinionMain\AnchorTopLeft\DlgTabView\UIGrid\3_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="249"/>
+    </HelpHint>
+
+	<HelpHint id="249">
+      <!-- 指引魂器-点击第三个魂器按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHorcrux\AnchorCenter\Anchor_Left\NavBar\HorcruxList\DlgScrollView\Scroll View\UIGrid\2_ScrollCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="250"/>
+    </HelpHint>
+
+	<HelpHint id="250">
+      <!-- 指引魂器-点击培养按钮 -->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgHorcrux\AnchorCenter\Anchor_Center\HorcruxInfo\SingleInfo\DlgUpgradeChild\Normal\Reinforce\HorcruxProperty\ReinforceBtn\Reinforce_Btn]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000"  clickTime="3" trigGesType="0"/>
+    </HelpHint>
+
+
+	 <!-- 血脉灌注 -->
+	<HelpHint id="251">
+      <!-- 指引血脉灌注-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="252"/>
+    </HelpHint>
+
+    <HelpHint id="252">
+      <!-- 指引血脉灌注-技能按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Skill]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="253"/>
+    </HelpHint>
+
+    <HelpHint id="253">
+      <!-- 指引血脉灌注-血脉按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillMain\AnchorTopLeft\SwitchBtn\DlgSimpleTabView\UIGrid\3_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="254"/>
+    </HelpHint>
+
+	<HelpHint id="254">
+      <!-- 指引血脉灌注-灌注按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillPerfusionTab\Anchor_Center\Anchor_Left\Tab\DlgTabView\UIGrid\1_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="255"/>
+    </HelpHint>
+
+	<HelpHint id="255">
+      <!-- 指引血脉灌注-融合按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillPerfusion\Anchor_Right\SkillOp\Fuse\BtnFuse]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="256"/>
+    </HelpHint>
+
+	<HelpHint id="256">
+      <!-- 指引血脉灌注-灌注按钮 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkillPerfusion\Anchor_Right\SkillOp\Perfusion\BtnPerfusion]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+    <!-- 宝石转换指引 -->
+    <HelpHint id="257">
+      <!-- 指引宝石转换-点击主菜单 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="258"/>
+    </HelpHint>
+
+    <HelpHint id="258">
+      <!-- 指引宝石转换-点击装备按键 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\Anchor_Left\Buttons\Btn_Equip]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="259"/>
+    </HelpHint>
+
+    <HelpHint id="259">
+      <!-- 指引宝石转换-点击宝石按键 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgEquipMain\AnchorTopLeft\DlgTabView\UIGrid\3_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="260"/>
+    </HelpHint>
+
+    <HelpHint id="260">
+      <!-- 指引宝石转换-点击转换按键 -->
+      <PopLimit trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgGemMain\Anchor_Center\Anchor_Left\Tap\DlgSimpleTabView\UIGrid\4_GirdCell]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+    <!-- 外观解锁  迅刺 -->
+    <HelpHint id="262">
+      <!-- 指引解锁外观-主菜单 -->
+      <PopLimit  profReq="0" trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="263"/>
+    </HelpHint>
+
+    <HelpHint id="263">
+      <!-- 指引解锁外观-外观按钮 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgMainMenu\CenterAnchor\CenterPart\Buttons\Control - Simple Button1]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="264"/>
+    </HelpHint>
+
+    <HelpHint id="264">
+      <!-- 指引解锁外观-选择行会装 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorleft\DlgScrollView\Scroll View\UIGrid\1_ScrollCell\CellBg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+      <NextHelp nextHelp="265"/>
+    </HelpHint>
+
+    <HelpHint id="265">
+      <!-- 指引解锁外观-解锁时装外观 -->
+      <PopLimit  profReq="0"  trigTimesMax="100" useCover="1" coverType="1"/>
+      <HintContentConf >
+        <alignImg><![CDATA[DlgSkin\anchorright\DlgSkinDetail\BtnUnlock]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+    <!-- 指引测试 -->
+    <HelpHint id="300">
+      <PopLimit trigTimesMax="100" delayStartCnt="200" useCover="1" coverType="1"/>
+      <HintContentConf  ActivityId ="20" >
+        <alignImg><![CDATA[]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf   timeOutCnt="29000" clickTime="1" trigGesType="0"/>
+    </HelpHint>
+
+	    <!-- 带模型指引测试 -->
+    <HelpHint id="301">
+      <!-- 装备强化-指引点击主菜单-->
+      <PopLimit trigTimesMax="100" delayStartCnt="500" useCover="1" coverType="1"/>
+      <HintContentConf hintType="1" modelID="299" modelNameID="17" >
+        <alignImg><![CDATA[DlgMain\Anchor_TopRight\tween\MainMenuBtn\MainMenuBtn_Ico\MainMenuBtn_Bg]]></alignImg>
+      </HintContentConf>
+      <CloseTypeConf  timeOutCnt="29000" trigGesType="0"/>
+    </HelpHint>
+
+
+  </HelpHintList>
+  
+  
+</HelpHintConf>

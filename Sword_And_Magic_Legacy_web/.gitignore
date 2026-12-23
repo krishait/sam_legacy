@@ -1,0 +1,29 @@
+# Only the Unity project itself is kept here (Library, Temp, Logs, builds, ClaudeCLI and the keystore stay local).
+/*
+!/.gitignore
+!/.gitattributes
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+
+.DS_Store
+Thumbs.db
+
+# one-off debug script with a local path
+/Assets/Editor/InspectUserScreenshotCrops.cs
+/Assets/Editor/InspectUserScreenshotCrops.cs.meta
+
+# never commit secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.ppk
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+
+# built WebGL bundles: Tools > Asset Bundles > Build All WebGL Bundles to StreamingAssets
+/Assets/StreamingAssets/*

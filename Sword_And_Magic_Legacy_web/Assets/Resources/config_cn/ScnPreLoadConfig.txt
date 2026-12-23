@@ -1,0 +1,471 @@
+<ScnPreCacheList>
+<!--PreCacheType 表示是否阻塞加载。
+	选项有两个：
+		0为阻塞必须要加载完后才会进入场景，
+		1为不阻塞。此选项仅针对过场景预加载-->
+      <!--StayType 表示预加载的内容在内存中生命周期。
+	  选项有3个：
+		0为使用生命周期，
+		1为当前场景生命周期，
+      2为整个游戏生命周期。此选项针对所有的预加载都生效-->
+      <!--Priority 表示优先级。默认为1.
+	  选项有4个：
+		0为最低级，
+		1为正常级，
+		2为高级，
+		3为最高级
+      此选项会直接影响游戏其他资源的加载顺序，慎用-->
+  <CacheLst id="0" name="登陆场景">
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&SceneObject&FSNANXUANREN]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&SceneObject&FSNVXUANREN]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&SceneObject&SMRXUANREN]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&SceneObject&WNXUANREN]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&SceneObject&ZSNANXUANREN]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&SceneObject&ZSNVXUANREN]]>
+    </Item>
+<!--<Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&Demon.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&Mage.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&Mage.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&Dancer.mod]]>
+    </Item>-->
+    <Item PreCacheType = "1" StayType = "1" Priority = "2">
+      <![CDATA[Model&NPC&monster&ShenZuTianShi&ShenZuTianShi.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&EMoGuai&EMoGuai.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="116" name="混沌空间">
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&KaXiDiAo&KaXiDiAo.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Audio&Voice&Pangbai_01]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Audio&Voice&Pangbai_02]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="7" name="冒险者训练营">
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&AiLiKa_Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNv&ZhengShiMaoXianZheNv.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&Player&base&male&body&SuDi_Player.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&NPC&monster&JianXiZhanShiMaoXianZhe&JianXiZhanShiMaoXianZhe.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&NPC&monster&YingHuangBoss&YingHuangRest.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Audio&Voice&Alika_01]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="122" name="前两场考试">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&KaiWen&KaiWen.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="4" name="自由之都">
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&FlyMount&ZhuChengFeiXingZuoQi&ZhuChengFeiXingZuoQi.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&Player&base&male&body&Xialuote_Mage.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&Player&base&female&body&AiLiKa_Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&Player&base&male&body&Jiesi_Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "0">
+      <![CDATA[Model&Player&base&male&body&Mage.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="118" name="命运之路">
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&Camera&MingYun_start1]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&Camera&MingYun_start2]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&Camera&MingYun_start3]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&Camera&MingYun_start4]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Animator&Camera&MingYun_start5]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&ZiYouZhiLu_RY_Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&ZiYouZhiLu__Female_Dancer.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&ZiYouZhiLu__Female_Mage.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Audio&Voice&Tuoer_03]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="6" name="碧空旷野">
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Animator&Camera&zhuchengwai]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShiCaoLongShou&ShiCaoLongShou.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&AiLiKa_Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="113" name="幻光森林周边">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&CiJiaShou&CiJiaShou_Xiao.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&Mage.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&CiJiaShou&CiJiaShou.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="127" name="梦幻降临">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&TianShu&TianShu.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan_FanXiangBenPao.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&JiuSeLuBoss&JiuSeLuBoss.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&EMengLvTuanChengYuan&EMengLvTuanChengYuan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&CiJiaShou&CiJiaShou.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="115" name="噩梦旅团">
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&EMengLvTuanChengYuan&EMengLvTuanChengYuan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan_FanXiangBenPao.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&AiLiKa_Warrior_Hurt.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&LuoJi_ZhongShang.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&FlyMount&ShiJiu&ShiJiu.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="112" name="幻光森林">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShuJing&ShuJing.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&CiJiaShou&CiJiaShou.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&JiuSeLuBoss&JiuSeLuBoss.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="2" name="龙骨荒漠">
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Animator&Camera&ShaMo_Start]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&KanBanNiang&KanBanNiang.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Audio&Voice&Luna_01]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&AiLiKa_Warrior.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&EMoGuai&EMoGuai.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoQianFuZhe&ShaMoQianFuZhe.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoTuLang&ShaMoTuLang.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoXianRenZhang&ShaMoXianRenZhang.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoDaoBing&ShaMoDaoBing.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoGongJianShou&ShaMoGongJianShou.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoXiaoEMo&ShaMoXiaoEMo.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&SuDi_Player.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&KeYaoNan&KeYaoNan.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&XiGe&Xige.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&TianShu&TianShu.mod]]>
+    </Item>
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&XianRenZhangWang&XianRenZhangWang.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="101" name="荒漠水塔">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaBaoLongBossMu&ShaBaoLongBossMu.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&KeYaoNan&KeYaoNan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&ShaMoDaoBing&ShaMoDaoBing.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&ShaMoGongJianShou&ShaMoGongJianShou.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&ShaMoTuLang&ShaMoTuLang.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="106" name="恶魔法阵">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShenZuTianShi&ShenZuTianShi.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaMoXiaoEMo&ShaMoXiaoEMo.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "0">
+      <![CDATA[Model&NPC&monster&HaNiKeSiBoss&HaNiKeSiBoss.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="133" name="营救赛尔">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&SuDi_Player.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="102" name="沙暴龙讨伐战">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShaBaoLongBossMu&ShaBaoLongBossMu.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="10" name="皎月冰原">
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Animator&Camera&xueyuan_kaichang]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&DaZhuJiaoJiaLun&DaZhuJiaoJiaLun.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Audio&Voice&Jialun_01]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&BingYuanLang&BingYuanLang.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&XiongBaoXiong&XiongBaoXiong.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&MengMaXiang&MengMaXiang.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShouYeRenShiGui&ShouYeRenShiGui.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&YeManRenNan&YeManRenNan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&YeManRenNv&YeManRenNv.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&YeManRenNan&YeManRenNan_Attack.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&YeManRenNv&YeManRenNv_Attack.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&HaKanDaDI&HaKanDaDi.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&DaZhuJiaoJiaLun&DaZhuJiaoJiaLun.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&TouMingGuai&Jialunbianshen.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&YiGui&YiGui.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&Mage.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&ZhengShiMaoXianZheNan&ZhengShiMaoXianZheNan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&male&body&SuDi_Player.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&Player&base&female&body&AiLiKa_Warrior.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="117" name="皇家陵墓">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&YiGui&YiGui_Little.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Audio&Voice&Olanxier_01]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&AiLinBoss&AiLinBoss.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ShouYeRenShiGui&ShouYeRenShiGui.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&YiGui&YiGui.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="119" name="蛮族军营">
+    <Item PreCacheType = "0" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&ManHouXiYaBoss&ManHouXiYaBoss.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&MengMaXiang&MengMaXiang.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&YeManRenNan&YeManRenNan.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&YeManRenNv&YeManRenNv.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="128" name="寒极鸟讨伐战">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&HanJiNiaoBoss&HanJiNiaoBoss.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="8" name="魔法森林">
+    <Item PreCacheType = "0" StayType = "0" Priority = "1">
+      <![CDATA[Animator&Camera&yulin_kaichang]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&FeiErSiBoss&FeiErSiBoss.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&DuBaoWa&DuBaoWa.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&HuaJingLing&HuaJingLing.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&MoRuiHua&MoRuiHua.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&SenLinYouLong&SenLinYouLong.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&servnpc&AiSha&AiSha.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&GroundMount&YingZuiShou&YingZuiShou.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "0" Priority = "1">
+      <![CDATA[Model&NPC&monster&LiZhuaDeLuYi&LiZhuaDeLuYi.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="121" name="英杰试炼">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&FeiErSiBoss&FeiErSiBoss.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&HuaJingLing&HuaJingLing.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&LiZhuaDeLuYi&LiZhuaDeLuYi.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&SenLinYouLong&SenLinYouLong.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="125" name="星月池塘">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&Boss_ZaiPeiZhe-LaMoSuSi&Boss_ZaiPeiZhe_LaMoSuSi.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&MoRuiHua&MoRuiHua.mod]]>
+    </Item>
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&LiZhuaDeLuYi&LiZhuaDeLuYi.mod]]>
+    </Item>
+  </CacheLst>
+  <CacheLst id="129" name="影煌讨伐战">
+    <Item PreCacheType = "1" StayType = "1" Priority = "1">
+      <![CDATA[Model&NPC&monster&YingHuangBoss&YingHuangBoss.mod]]>
+    </Item>
+  </CacheLst>
+</ScnPreCacheList>

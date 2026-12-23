@@ -1,0 +1,54 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: PLAY_CiKeQTE_1_06
+  m_Shader: {fileID: 4800000, guid: 5af0dc0c897873942acd6ba857c49e12, type: 3}
+  m_ShaderKeywords: DISSOLVE VERTEX_COLOR
+  m_LightmapFlags: 5
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: fb5acff56eb39cf499d5a8fcbfb02bb4, type: 3}
+        m_Scale: {x: 1, y: 0.97}
+        m_Offset: {x: 1, y: 1}
+      _dissoveTex:
+        m_Texture: {fileID: 2800000, guid: 5b91ca31af446754bb2a8c8a33ab33c3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 1, y: 0}
+    m_Floats:
+      _AMultiplier: 0.5
+      _ForceX: 0.39285713
+      _ForceY: 0.44642857
+      _HeatTime: 0.03
+      _Illuminate: 0
+      _Scroll2X: 1
+      _Scroll2Y: 0
+      _ScrollX: 1
+      _ScrollY: 0
+      _dissolveFactor: 0
+      _dissoveFactor: 0
+      _dissoveLineInnerWidth: 0.039285716
+      _dissoveLineOuterWidth: 0.023214286
+      _illuminate: 1
+      _mainFactor: 1
+      _startFactor: 0.1
+    m_Colors:
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _ColorAnimate: {r: 1, g: 1, b: 1, a: 1}
+      _DissColor: {r: 0.7169118, g: 0.7581136, b: 0.9558824, a: 0.5019608}
+      _TintColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+      _dissolveColor: {r: 1, g: 1, b: 1, a: 1}
+      _dissoveLineInnerColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      _dissoveLineOuterColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      _tintColor: {r: 1, g: 0.661359, b: 0.53676474, a: 0}

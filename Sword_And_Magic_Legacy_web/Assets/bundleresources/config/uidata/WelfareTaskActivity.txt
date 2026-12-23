@@ -1,0 +1,6 @@
+<Sheet1>
+id	名称	不可见服务器ID	可见服务器	可见玩家类型	活动时间类型	开始时间	结束时间	开启延迟时间	持续时间	奖励内容id序列
+id	name	invisible_server_list	visible_server	visible_role	open_time_type	time_begin	time_end	delay	period	task_content_id_list
+INT	STRING	STRING	INT	INT	INT	STRING	STRING	INT	INT	STRING
+id请保证唯一性,并且一旦确定后请勿随意修改		不可见的服务器ID,已逗号区分，例如：123,345,789…。 \n当A服合到B服以后，玩家的是否可见依赖于B服的服务器ID	【0】：所有服务器可见\n【1】：普通服可见\n【2】：回归服可见	【0】：所有玩家可见\n【1】：普通玩家可见\n【2】：回归玩家可见	0:无期限\n\n1:绝对时间\n\n2:相对开服时间\n\n3:相对角色创建时间\n\n4:相对合服时间			单位小时	单位小时,包括开启延迟时长	welfareTask 表里的id 有多少天填多少项
+1	老玩家回归福利	0	0	2	5	0	0	0	672	1,2,3,4,5,6,7

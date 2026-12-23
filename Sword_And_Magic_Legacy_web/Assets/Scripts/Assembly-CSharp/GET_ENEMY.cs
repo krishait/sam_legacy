@@ -1,0 +1,7 @@
+public enum GET_ENEMY
+{
+	ENEMY_ONLINE = 0,
+	ENEMY_FULLLIST = 1,
+	ENEMY_NEW = 2,
+	ENEMY_IDLIST = 3
+}

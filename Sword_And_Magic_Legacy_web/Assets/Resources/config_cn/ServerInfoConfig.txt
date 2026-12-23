@@ -1,0 +1,16 @@
+<ServerList ServerVersion="1" announce = "公告内容">
+  <zone name="内部大区">
+    <!--ip，端口和服务器端对应起来，修改前和服务器确认 -->
+    <server name="公网测试" hot="true" new="true" recommand="true" isShow="true"   ip="180.150.179.193" port="29000,29001,29002,29003,29004,29005" clusterId ="2"/>
+    <server name="对外测试" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.222" port="29000,29001,29002" clusterId ="9"/>
+    <server name="策划测试" hot="true" new="true" recommand="true" isShow="true"   ip="192.168.1.200" port="29000" clusterId ="2"/>
+    <server name="QA测试1" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.215" port="29000" clusterId ="5"/>
+    <server name="策划测试2" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.224" port="29000" clusterId ="6"/>
+    <server name="时空错乱" hot="true" new="true" recommand="true"  isShow="true"    ip="192.168.1.226" port="29000" clusterId ="7"/>   
+    <server name="郭巨侠服" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29002" clusterId ="1003"/>
+    <server name="单大神服" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29003" clusterId ="3"/>
+    <server name="那文强服" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29004" clusterId ="11"/>
+    <server name="杜治军服" hot="true" new="true" recommand="true" isShow="true"    ip="192.168.1.200" port="29005" clusterId ="101"/>
+    <server name="跨服服务器" hot="true" new="true" recommand="true" isShow="false"    ip="192.168.1.220" port="29000" clusterId ="10"/>
+  </zone>
+</ServerList>

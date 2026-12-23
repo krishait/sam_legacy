@@ -1,0 +1,30 @@
+<Sheet1>
+id	名称	切场景时是否保留	切场景时保留的等级限制	切场景时保留条件是大于还是小于	通用关闭按钮点击后是否保留
+id	name	saveOnLoad	saveOnLoadLevel	saveOnLoadIsBigger	saveOnBtnClose
+int	string	int	int	int	int
+id请保证唯一性，并且一旦确定后请勿随意修改		0不保留，1保留	玩家等级	0小于等于，1大于等于	0不保留，1保留
+1	DlgMain	1	1	1	1
+2	DlgLoading	1	1	1	1
+3	DlgJoystick	1	1	1	1
+4	DlgQuickAction	1	1	1	1
+5	DlgFSDialog	1	1	1	1
+6	DlgInviteMessage	1	1	1	1
+7	DlgRevive	1	1	1	1
+8	DlgLogin	1	1	1	1
+9	DlgTeamMate	1	1	1	1
+10	DlgFightPointTip	1	1	1	1
+11	DlgFightPointNotice 	1	1	1	1
+12	DlgTargetMain	1	1	1	1
+13	DlgExpProgress	1	1	1	1
+14	DlgLeagueWarPush	1	1	1	1
+15	DlgLeagueDinnerPush	1	1	1	1
+16	DlgFlowerReceive	1	1	1	1
+17	DlgLeagueDinner	0	1	1	1
+18	DlgLeagueWar	0	1	1	1
+19	DlgMessageCenter	1	1	1	1
+20	DlgProgressBar	0	1	1	1
+21	DlgLeagueBossPush	1	1	1	1
+22	DlgLeagueBossActivity	1	1	1	1
+23	DlgCampSituation	0	0	0	1
+24	DlgBattleStart	0	0	0	1
+25	DlgSceneOpen	1	1	1	1

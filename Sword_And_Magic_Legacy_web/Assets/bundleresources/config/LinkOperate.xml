@@ -1,0 +1,4208 @@
+<!--
+<Link></Link>							一组Link标签 代表一组动作。
+<Link><Operate></Operate></Link>		一组Operate 代表一组动作下的一个具体操作,可以有多个
+
+<Link>
+	<Operate type = "1"> </Operate>
+	<Operate type = "2"></Operate>		type="1"的动作，和type="2"的动作同时执行
+</Link>
+<Link>
+	<Operate type = "3">
+		<Operate type = "4"></Operate>
+	</Operate>							type="3"的动作执行完成后再执行type="4"的动作
+</Link>
+/-->
+
+<!-- 每一个组Operate标签，可以有一个param,在不同的界面含义如下：
+DlgEquipMain : 选择标签页的第几项,从0开始
+DlgEquipReinforce : 选中要强化的武器 0武器，1头盔，2护肩，3护手，4胸甲，5裤子，6鞋子，7项链，8戒指1，9戒指2
+DlgDungeon: param="1#1" 以#区分 第一个参数： 选择副本类型：0 普通副本 1 英雄副本 ；副本id，自动区分英雄和普通，不用策划关心
+								 第二个参数：当前只能为1。显示一个特定节点 可以没有
+DlgEquipForge: 0 打开合成界面 1打开分解界面
+DlgMinionMain: 0 打开魔灵界面 3 魔灵界面下拉中的第三个收集界面。
+DlgMap: param="1|2"  以“|”分割 第一个参数：1打开世界地图 第二参数：2 表示指引线路2，在线路2的cell下显示一指定节点
+DlgWelfare" param="0,1,0" param为三个参数，以“,”分割，第一个参数为活动类型
+【0】：其他福利类型\n【1】：回归荣光活动【2】：双周福利（任务）【3】：超值回购【4】：礼品卡【5】：精彩活动 【6】：大转盘 【7】：组合活动
+第二个参数为activity id，
+第三个参数为welfare id，活动类型为0即activity类型时，使用activity id进行跳转，其他使用welfare id进行跳转
+-->
+
+<Links>
+  <!-- 一组操作的id，唯一且不重复 NeedLV解锁等级 NeedTask 解锁任务 2项同时满足才能有效  如果NeedTask=0 则只判断等级-->
+  <Link id = "-1" NeedLV= "100" NeedTask="0">
+    <!--type="1" 操作类型1,打开一个DlgEquipMain界面 -->
+    <Operate type="1" dlgName="DlgEquipMain"></Operate>
+    <!--type="2" 操作类型2,在DlgEquipReinforce界面的 EquipCon/UIGrid/1_Equip_WuQi节点上，播放一个特效，特效路径为Effect/UI/Prefabs/UI_SKBuff_Feng -->
+    <Operate type="2" dlgName="DlgEquipReinforce" path="EquipCon/UIGrid/1_Equip_WuQi" effect="Effect/UI/Prefabs/UI_SKBuff_Feng"> </Operate>
+    <!--type="3" 操作类型3,连接到寻径，DlgEquipReinforce：世界ID， destPos：坐标  -->
+    <Operate type="3" instanceID="6" destPos="(1,0,0)"> </Operate>
+  </Link>
+
+
+  <Link id="1" NeedLV= "100" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="1">
+    </Operate>
+    <Operate type="1" dlgName="DlgEquipReinforce" param="0">
+      <Operate type="2" dlgName="DlgEquipReinforce" path="EquipCon/UIGrid/1_Equip_WuQi" effect="Effect/UI/Prefabs/UI_SKBuff_Feng">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <Link id="2" NeedLV= "100" NeedTask="0">
+    <Operate type="1" dlgName="DlgInventory">
+    </Operate>
+  </Link>
+
+  <!--打开占星界面 /-->
+  <Link id="3" NeedLV= "0" NeedTask="159">
+    <Operate type="1" dlgName="DlgLottery" param="0">
+    </Operate>
+  </Link>
+
+  <!--打开点金界面 /-->
+  <Link id="4" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgMidas">
+    </Operate>
+  </Link>
+
+  <!--打开日常界面 /-->
+  <Link id="5" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgTaskMain" param="2">
+    </Operate>
+  </Link>
+
+  <!--打开装备界面 /-->
+  <Link id="6" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain">
+    </Operate>
+  </Link>
+
+  <!--打开强化界面 /-->
+  <Link id="7" NeedLV= "14" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="1">
+	<Operate type="1" dlgName="DlgEquipStrengthen" param="0">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开锻造界面 /-->
+  <Link id="8" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="2">
+      <Operate type="1" dlgName="DlgEquipForge" param="0">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开分解界面 /-->
+  <Link id="9" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="2">
+      <Operate type="1" dlgName="DlgEquipForge" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开技能界面 /-->
+  <Link id="10" NeedLV= "8" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkillMain">
+    </Operate>
+  </Link>
+
+  <!--打开魔灵界面 /-->
+  <Link id="11" NeedLV= "7" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain">
+    </Operate>
+  </Link>
+
+  <!--打开魔灵-收集界面 /-->
+  <Link id="12" NeedLV= "7" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="0" >
+      <Operate type="1" dlgName="DlgServantPropertyMain" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开坐骑界面 /-->
+  <Link id="13" NeedLV= "0" NeedTask="328">
+    <Operate type="1" dlgName="DlgMinionMain" param="1">
+    </Operate>
+  </Link>
+
+  <!--打开翅膀界面 /-->
+  <Link id="14" NeedLV= "0" NeedTask="851">
+    <Operate type="1" dlgName="DlgMinionMain" param="2">
+    </Operate>
+  </Link>
+
+  <!--打开地图界面 /-->
+  <Link id="15" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap">
+    </Operate>
+  </Link>
+
+  <!--打开成就界面 /-->
+  <Link id="16" NeedLV= "8" NeedTask="0">
+    <Operate type="1" dlgName="DlgAdventureMain" param="1">
+    </Operate>
+  </Link>
+
+  <!--打开副本界面 /-->
+  <Link id="17" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0" >
+    </Operate>
+  </Link>
+
+  <!--打开英雄副本界面 /-->
+  <Link id="18" NeedLV= "26" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="1" >
+    </Operate>
+  </Link>
+
+  <!--打开活动-悬赏界面 /-->
+  <Link id="19" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgBountyTask">
+    </Operate>
+  </Link>
+
+  <!--打开活动界面 /-->
+  <Link id="20" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgActivity" param="0" >
+    </Operate>
+  </Link>
+
+  <!--打开离线竞技场界面 /-->
+  <Link id="21" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaOffLine" >
+    </Operate>
+  </Link>
+
+  <!--打开离线竞技场界面 /-->
+  <Link id="22" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgActivity" param="0">
+    </Operate>
+  </Link>
+
+  <!--日常列表-怪物杀手寻路 /-->
+  <Link id="23" NeedLV= "20" NeedTask="0">
+    <Operate type="3" instanceID="10" destPos="(18.81,0.1,-85.55)">
+    </Operate>
+  </Link>
+    <!--打开冒险者进阶 /-->
+  <Link id="24" NeedLV= "19" NeedTask="0">
+    <Operate type="1" dlgName="DlgAdventureMain" param="0" >
+      <Operate type="1" dlgName="DlgAdventureLevel" param="0">
+      </Operate>
+    </Operate>
+  </Link>
+  <!--打开世界地图 /-->
+  <Link id="25" NeedLV= "10" NeedTask="0">
+   <Operate type="3" instanceID="6" destPos="(-84.3,-12.75,36.12)">
+   </Operate>
+  </Link>
+    <!--打开世界地图 /-->
+  <Link id="26" NeedLV= "10" NeedTask="0">
+   <Operate type="3" instanceID="6" destPos="(-19.3,-14.8,-73.5)">
+   </Operate>
+  </Link>
+    <!--打开世界地图 /-->
+  <Link id="27" NeedLV= "10" NeedTask="0">
+   <Operate type="3" instanceID="6" destPos="(70.55,-14.14,-71.59)">
+   </Operate>
+  </Link>
+      <!--打开世界地图 /-->
+  <Link id="28" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(186.1,-0.3774,13.53)">
+   </Operate>
+  </Link>
+      <!--打开世界地图 /-->
+  <Link id="29" NeedLV= "20" NeedTask="0">
+   <Operate type="3" instanceID="2" destPos="(8.7,-9.88,72.15)">
+   </Operate>
+  </Link>
+      <!--打开世界地图 /-->
+  <Link id="30" NeedLV= "20" NeedTask="0">
+   <Operate type="3" instanceID="2" destPos="(-91.7,1.06,-64.53)">
+   </Operate>
+  </Link>
+        <!--打开世界地图 /-->
+  <Link id="31" NeedLV= "20" NeedTask="0">
+   <Operate type="3" instanceID="2" destPos="(-101.9,-3.98,96.4)">
+   </Operate>
+  </Link>
+        <!--打开世界地图 /-->
+  <Link id="32" NeedLV= "20" NeedTask="0">
+   <Operate type="3" instanceID="2" destPos="(-107.9,-2.36,173.4)">
+   </Operate>
+  </Link>
+        <!--打开世界地图 /-->
+  <Link id="33" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(108.1,0.05,-102)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="34" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(-75.61,1.29,102.92)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="35" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(-143.1,4.15,112.09)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="36" NeedLV= "10" NeedTask="0">
+   <Operate type="3" instanceID="6" destPos="(-88.8,-12,-50.92)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="37" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(-158.8,-2.9,-175)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="38" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="8" destPos="(23.86,12.5,152.73)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="39" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="8" destPos="(-6.5,16.95,80)">
+   </Operate>
+  </Link>
+          <!--打开世界地图 /-->
+  <Link id="40" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="8" destPos="(-69,14.53,48.74)">
+   </Operate>
+  </Link>
+            <!--打开世界地图 /-->
+  <Link id="41" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="8" destPos="(-51.19,19.15,-216.23)">
+   </Operate>
+  </Link>
+  <!--打开副本-沙暴龙讨伐战单人普通 /-->
+  <Link id="42" NeedLV= "28" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#108" >
+    </Operate>
+  </Link>
+  <!--打开副本-荒漠水塔单人普通 /-->
+  <Link id="43" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#63" >
+    </Operate>
+  </Link>
+  <!--打开副本-皇家陵墓单人普通 /-->
+  <Link id="44" NeedLV= "30" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#992" >
+    </Operate>
+  </Link>
+  <!--打开副本-影惶讨伐战单人普通 /-->
+  <Link id="45" NeedLV= "48" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#3494" >
+    </Operate>
+  </Link>
+  <!--打开副本-英杰试炼单人普通 /-->
+  <Link id="46" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#1023" >
+    </Operate>
+  </Link>
+  <!--打开副本-寒极鸟讨伐单人英雄 /-->
+  <Link id="47" NeedLV= "38" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4155" >
+    </Operate>
+  </Link>
+  <!--打开副本-皇家陵墓单人英雄 /-->
+  <Link id="48" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4134" >
+    </Operate>
+  </Link>
+  <!--打开副本-英杰试炼单人英雄 /-->
+  <Link id="49" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4152" >
+    </Operate>
+  </Link>
+  <!--打开副本-恶魔法阵单人普通 /-->
+  <Link id="50" NeedLV= "25" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#410" >
+    </Operate>
+  </Link>
+  <!--打开副本-蛮族营地单人普通 /-->
+  <Link id="51" NeedLV= "35" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#1022" >
+    </Operate>
+  </Link>
+  <!--打开副本-蛮族营地单人英雄 /-->
+  <Link id="52" NeedLV= "45" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4143" >
+    </Operate>
+  </Link>
+  <!--打开副本-寒极鸟讨伐战单人普通 /-->
+  <Link id="53" NeedLV= "38" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#3493" >
+    </Operate>
+  </Link>
+  <!--打开副本-星月池塘单人普通 /-->
+  <Link id="54" NeedLV= "45" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#1024" >
+    </Operate>
+  </Link>
+  <!--打开副本-星月池塘单人英雄 /-->
+  <Link id="55" NeedLV= "55" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4149" >
+    </Operate>
+  </Link>
+  <!--打开副本-影惶讨伐战单人英雄 /-->
+  <Link id="56" NeedLV= "48" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4161" >
+    </Operate>
+  </Link>
+            <!--打开世界地图 /-->
+  <Link id="57" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="8" destPos="(-23.8,21.64,-142.76)">
+   </Operate>
+  </Link>
+              <!--打开世界地图 /-->
+  <Link id="58" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="8" destPos="(-60.8,19.15,-207.38)">
+   </Operate>
+  </Link>
+              <!--打开世界地图 /-->
+  <Link id="59" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(-87.75,2,190.5)">
+   </Operate>
+  </Link>
+                <!--打开世界地图 /-->
+  <Link id="60" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="10" destPos="(-22,2,-77.3)">
+   </Operate>
+  </Link>
+  <!--打开副本-沙暴龙讨伐单人英雄 /-->
+  <Link id="61" NeedLV= "38" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4158" >
+    </Operate>
+  </Link>
+	<!--打开副本-荒漠水塔单人英雄 /-->
+  <Link id="62" NeedLV= "30" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4140" >
+    </Operate>
+  </Link>
+  <!--打开副本-恶魔法阵单人英雄 /-->
+  <Link id="63" NeedLV= "35" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#1047" >
+    </Operate>
+  </Link>
+  <!--打开副本-命运之路单人普通 /-->
+  <Link id="64" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#1011" >
+    </Operate>
+  </Link>
+  <!--打开副本-命运之路单人英雄 /-->
+  <Link id="65" NeedLV= "26" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4146" >
+    </Operate>
+  </Link>
+  <!--打开副本-幻光森林单人普通 /-->
+  <Link id="66" NeedLV= "15" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#805" >
+    </Operate>
+  </Link>
+	<!--打开副本-幻光森林单人英雄 /-->
+  <Link id="67" NeedLV= "25" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#4137" >
+    </Operate>
+  </Link>
+  <!--打开创建或加入公会界面 /-->
+  <Link id="68" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgLeagueJoinOrCreate" >
+    </Operate>
+  </Link>
+  <!--打开灵魂虚空 /-->
+  <Link id="69" NeedLV= "20" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+  <!--打开诸王的遗宝 /-->
+  <Link id="70" NeedLV= "20" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="2">
+      </Operate>
+    </Operate>
+  </Link>
+  <!--打开活动界面 /-->
+  <Link id="71" NeedLV= "30" NeedTask="288">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" >
+      </Operate>
+    </Operate>
+  </Link>
+    <!--打开在线竞技场界面 /-->
+  <Link id="72" NeedLV= "30" NeedTask="0">
+    <Operate type="1" dlgName="DlgArena3V3" >
+	</Operate>
+  </Link>
+  <!--打冒险者一金星界面 /-->
+  <Link id="73" NeedLV= "25" NeedTask="0">
+    <Operate type="1" dlgName="DlgAdventureMain" param="0" >
+      <Operate type="1" dlgName="DlgAdventureLevel" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+  <!--打开任务界面 /-->
+  <Link id="74" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgTaskMain" param="0">
+    </Operate>
+  </Link>
+    <!--打开公会界面 /-->
+  <Link id="75" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgLeagueMain" param="1" >
+    </Operate>
+  </Link>
+	<!--打开地图界面 /-->
+  <Link id="76" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap" param="1" >
+    </Operate>
+  </Link>
+    <!--打开兑换界面-炼狱岛普通商店 /-->
+  <Link id="77" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205" >
+    </Operate>
+  </Link>
+        <!--打开兑换界面-炼狱岛精英商店 /-->
+  <Link id="78" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206" >
+    </Operate>
+  </Link>
+
+    <!--打开宝石镶嵌界面 /-->
+  <Link id="79" NeedLV= "35" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="3">
+    </Operate>
+  </Link>
+
+  <!--打开活动-紧急事件 /-->
+  <Link id="80" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgActivityMain" param="1">
+      <Operate type="1" dlgName="DlgActivity" param="8">
+      </Operate>
+    </Operate>
+  </Link>
+
+	<!--打开兑换-兑换界面 /-->
+  <Link id="81" NeedLV= "0" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+  </Link>
+
+<!--打开活动-炼狱岛 /-->
+  <Link id="82" NeedLV= "40" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="6">
+      </Operate>
+    </Operate>
+  </Link>
+
+<!--打开活动-世界BOSS /-->
+  <Link id="83" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="9">
+      </Operate>
+    </Operate>
+  </Link>
+
+<!--打开活动-勘探血晶 /-->
+  <Link id="84" NeedLV= "45" NeedTask="0">
+  	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="6">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开特定锻造界面 /-->
+  <Link id="85" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="2">
+      <Operate type="1" dlgName="DlgEquipForge" param="0">
+	  <Operate type="1" dlgName="DlgEquipCompose" param="{0}">
+	  </Operate>
+      </Operate>
+    </Operate>
+  </Link>
+
+	<!--打开副本-魔能工坊-普通 /-->
+  <Link id="86" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#5364" >
+    </Operate>
+  </Link>
+
+	<!--打开副本-魔能工坊-英雄 /-->
+  <Link id="89" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#5365" >
+    </Operate>
+  </Link>
+
+	<!--打开副本-战争堡垒-普通 /-->
+  <Link id="87" NeedLV= "55" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#5368" >
+    </Operate>
+  </Link>
+
+	<!--打开副本-战争堡垒-英雄 /-->
+  <Link id="90" NeedLV= "65" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#5369" >
+    </Operate>
+  </Link>
+
+	<!--打开副本-炎极鸟讨伐战-普通 /-->
+  <Link id="88" NeedLV= "58" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#5372" >
+    </Operate>
+  </Link>
+
+	<!--打开副本-炎极鸟讨伐战-英雄 /-->
+  <Link id="91" NeedLV= "68" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#5373" >
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-正义兑换商店 /-->
+  <Link id="92" NeedLV= "20" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192" >
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-荣誉兑换商店 /-->
+  <Link id="93" NeedLV= "30" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191" >
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-外观-时装 /-->
+  <Link id="94" NeedLV= "14" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkinMain"  >
+    </Operate>
+  </Link>
+
+      <!--打开购买体力界面 /-->
+  <Link id="95" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgStrengthPoint"  >
+    </Operate>
+  </Link>
+
+  <!--打开地图界面/公会战专用/指引1线 /-->
+  <Link id="96" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap" param="0|1">
+    </Operate>
+  </Link>
+
+  <!--打开地图界面/公会战专用/指引2线 /-->
+  <Link id="97" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap" param="0|2">
+    </Operate>
+  </Link>
+
+  <!--打开地图界面/公会战专用/指引3线 /-->
+  <Link id="98" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap" param="0|3">
+    </Operate>
+  </Link>
+
+  <!--打开地图界面/公会战专用/指引4线 /-->
+  <Link id="99" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap" param="0|4">
+    </Operate>
+  </Link>
+
+  <!--打开地图界面/公会战专用/指引5线 /-->
+  <Link id="100" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap" param="0|5">
+    </Operate>
+  </Link>
+
+  <!--打开背包界面 /-->
+  <Link id="101" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgInventory"  >
+    </Operate>
+  </Link>
+
+  <!--打开竞技主界面 /-->
+  <Link id="102" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaMain" >
+    </Operate>
+  </Link>
+
+
+  <!--打开vip礼包界面 /-->
+  <Link id="103" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgVIPGift">
+    </Operate>
+  </Link>
+
+  <!--打开充值界面 /-->
+   <Link id="104" NeedLV= "1" NeedTask="0">
+     <Operate type="1" dlgName="DlgChargeMain" param="3">
+    </Operate>
+   </Link>
+
+  <!--打开VIP界面 /-->
+  <Link id="105" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="2">
+    </Operate>
+  </Link>
+
+    <!--打开地狱副本界面 /-->
+  <Link id="106" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="2" >
+    </Operate>
+  </Link>
+
+    <!--打开称号界面 /-->
+  <Link id="107" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgAdventureName" >
+    </Operate>
+  </Link>
+
+  <!--打开交易界面 /-->
+  <Link id="108" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgAuctionMain"  param="0" >
+    </Operate>
+  </Link>
+
+  <!--打开清除疲劳值界面 /-->
+  <Link id="109" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgFatigueClear"  param="0" >
+    </Operate>
+  </Link>
+
+  	<!--打开副本-灾厄之窟-普通 /-->
+  <Link id="110" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6303" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-灾厄之窟-英雄 /-->
+  <Link id="111" NeedLV= "70" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6304" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-霜雪教廷-普通 /-->
+  <Link id="112" NeedLV= "65" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6307" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-霜雪教廷-英雄 /-->
+  <Link id="113" NeedLV= "75" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6308" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-雪暴龙讨伐战-普通 /-->
+  <Link id="114" NeedLV= "68" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6311" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-雪暴龙讨伐战-英雄 /-->
+  <Link id="115" NeedLV= "78" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6312" >
+    </Operate>
+  </Link>
+
+    <!--打开福利界面 /-->
+  <Link id="116" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+    </Operate>
+  </Link>
+
+  	<!--打开兑换-物品兑换界面 /-->
+  <Link id="117" NeedLV= "0" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195">
+    </Operate>
+  </Link>
+
+   <!--打开战力助手界面 /-->
+  <Link id="118" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgFightPointTip"  param="0">
+    </Operate>
+  </Link>
+
+   <!--打开-外观-附魔 /-->
+  <Link id="119" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkinMain"  param="1" >
+    </Operate>
+  </Link>
+
+   <!--打开通用购买界面-->
+  <Link id="120" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgGeneralItemBuy"  >
+    </Operate>
+  </Link>
+
+    <!--打开魔灵经验界面 /-->
+  <Link id="121" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgServantExpStone">
+    </Operate>
+  </Link>
+
+<!--打开战场界面 /-->
+  <Link id="122" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgBattle">
+    </Operate>
+  </Link>
+
+    <!--打开兑换界面-战功兑换商店 /-->
+  <Link id="123" NeedLV= "25" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054" >
+    </Operate>
+  </Link>
+
+    <!--打开兑换界面-通用兑换商店 /-->
+  <Link id="124" NeedLV= "0" NeedTask="0">
+	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131" >
+    </Operate>
+  </Link>
+
+   <!--打开世界地图 金毛梅利/-->
+  <Link id="125" NeedLV= "50" NeedTask="0">
+   <Operate type="3" instanceID="3" destPos="(-44,0,42)">
+   </Operate>
+  </Link>
+
+  <!--打开世界地图 炸弹人/-->
+  <Link id="126" NeedLV= "50" NeedTask="0">
+   <Operate type="3" instanceID="3" destPos="(14,-1,100)">
+   </Operate>
+  </Link>
+
+  <!--打开世界地图 晶石潜伏者/-->
+  <Link id="127" NeedLV= "50" NeedTask="0">
+   <Operate type="3" instanceID="3" destPos="(0.5,2,-75)">
+   </Operate>
+  </Link>
+
+     <!--打开世界地图 帝国护卫/-->
+  <Link id="128" NeedLV= "50" NeedTask="0">
+   <Operate type="3" instanceID="3" destPos="(-17,-1,110)">
+   </Operate>
+  </Link>
+
+     <!--打开世界地图 帝国法师/-->
+  <Link id="129" NeedLV= "50" NeedTask="0">
+   <Operate type="3" instanceID="3" destPos="(-136,-0.1,181)">
+   </Operate>
+  </Link>
+
+    <!--打开世界地图 自动弩炮/-->
+  <Link id="130" NeedLV= "50" NeedTask="0">
+   <Operate type="3" instanceID="3" destPos="(-119.1,15.2,-152.9)">
+   </Operate>
+  </Link>
+
+      <!--打开世界地图 炼狱岛大恶魔/-->
+  <Link id="131" NeedLV= "40" NeedTask="0">
+   <Operate type="3" instanceID="9" destPos="(-84.5,26,-68.7)">
+   </Operate>
+  </Link>
+
+      <!--打开混乱之战界面 /-->
+  <Link id="132" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaMain" param="0" >
+      <Operate type="1" dlgName="DlgArenaChoice" param="5">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开公会祭神界面 /-->
+  <Link id="133" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgLeagueMain" param="3">
+    </Operate>
+  </Link>
+
+      <!--打开公会唤魔界面 /-->
+  <Link id="134" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgLeagueMain" param="2">
+    </Operate>
+  </Link>
+
+     <!--打开血脉天赋界面 /-->
+  <Link id="135" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkillMain" param="2">
+    </Operate>
+  </Link>
+
+  <!--打开兑换-混乱商店界面 /-->
+  <Link id="136" NeedLV= "0" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7823">
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-外观-时装-推广时装 /-->
+  <Link id="137" NeedLV= "20" NeedTask="0" >
+    <Operate type="1" dlgName="DlgSkinMain" param="0">
+      <Operate type="1" dlgName="DlgSkin" param="4529">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开称号界面 /-->
+  <Link id="138" NeedLV= "20" NeedTask="0" >
+    <Operate type="1" dlgName="DlgTitleMain" param="0">
+      <Operate type="1" dlgName="DlgAdventureName" param="81">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开称号界面 /-->
+  <Link id="139" NeedLV= "20" NeedTask="0" >
+    <Operate type="1" dlgName="DlgTitleMain" param="0">
+      <Operate type="1" dlgName="DlgAdventureName" param="82">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开称号界面 /-->
+  <Link id="140" NeedLV= "20" NeedTask="0" >
+    <Operate type="1" dlgName="DlgTitleMain" param="0">
+      <Operate type="1" dlgName="DlgAdventureName" param="83">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开推广界面 /-->
+  <Link id="141" NeedLV= "0" NeedTask="0" >
+    <Operate type="1" dlgName="DlgChargeMain" param="4">
+    </Operate>
+  </Link>
+
+   <!--打开随机副本界面 /-->
+  <Link id="142" NeedLV= "0" NeedTask="0" >
+    <Operate type="1" dlgName="DlgDungeonRandom">
+    </Operate>
+  </Link>
+
+   <!--打开领土战界面 /-->
+  <Link id="143" NeedLV= "30" NeedTask="0" >
+    <Operate type="1" dlgName="DlgArenaMain" param="0" >
+      <Operate type="1" dlgName="DlgArenaChoice" param="18">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开兑换界面-上古橙装商店 /-->
+  <Link id="144" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190" >
+    </Operate>
+  </Link>
+
+    <!--打开兑换界面-炼狱岛装备商店 /-->
+  <Link id="145" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997" >
+    </Operate>
+  </Link>
+
+     <!--打开世界地图 银背猴/-->
+  <Link id="146" NeedLV= "70" NeedTask="0">
+   <Operate type="3" instanceID="11" destPos="(-66.3,54.9,-24)">
+   </Operate>
+  </Link>
+
+   <!--打开世界地图 隐士/-->
+  <Link id="147" NeedLV= "70" NeedTask="0">
+   <Operate type="3" instanceID="11" destPos="(81,48.5,51.6)">
+   </Operate>
+  </Link>
+
+    <!--打开世界地图 狂徒/-->
+  <Link id="148" NeedLV= "70" NeedTask="0">
+   <Operate type="3" instanceID="11" destPos="(72.6,48.5,35.8)">
+   </Operate>
+  </Link>
+
+    <!--打开副本-林海幽径-普通 /-->
+  <Link id="149" NeedLV= "70" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6518" >
+    </Operate>
+  </Link>
+
+      <!--打开魔灵-收集界面 -点击魔灵 /-->
+  <Link id="150" NeedLV= "7" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="0" >
+      <Operate type="1" dlgName="DlgServantPropertyMain" param="1">
+        <Operate type="1" dlgName="DlgServantCollection" param="{0}">
+        </Operate>
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开主角信息界面 /-->
+  <Link id="151" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgHostMain" param="0">
+    </Operate>
+  </Link>
+
+	<!--打开兑换-随机商店界面 /-->
+  <Link id="152" NeedLV= "35" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="1" >
+    </Operate>
+  </Link>
+
+  	<!--打开兑换-节日活动界面 /-->
+  <Link id="153" NeedLV= "0" NeedTask="0">
+  	<Operate type="1" dlgName="DlgActivityMain" param="2" >
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-魔兽世界商店 /-->
+  <Link id="154" NeedLV= "30" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472" >
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-欧洲杯狂欢币商店 /-->
+  <Link id="155" NeedLV= "30" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473" >
+    </Operate>
+  </Link>
+
+    <!--打开订婚界面 /-->
+  <Link id="156" NeedLV= "30" NeedTask="0">
+  	<Operate type="1" dlgName="DlgMarriageInfoSingle" param="0" >
+    </Operate>
+  </Link>
+
+    <!--打开邮件界面 /-->
+  <Link id="157" NeedLV= "20" NeedTask="0">
+  	<Operate type="1" dlgName="DlgChatMain" param="5" >
+    </Operate>
+  </Link>
+
+    <!--打开坐骑—纹章升级界面 /-->
+  <Link id="158" NeedLV= "55" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="1" >
+      <Operate type="1" dlgName="DlgMountSecondPage" param="0,1">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开洗炼界面 /-->
+  <Link id="159" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="2">
+      <Operate type="1" dlgName="DlgEquipForge" param="2">
+      </Operate>
+    </Operate>
+  </Link>
+
+       <!--打开公会技能界面 /-->
+  <Link id="160" NeedLV= "30" NeedTask="0">
+    <Operate type="1" dlgName="DlgLeagueMain" param="0">
+    </Operate>
+	<Operate type="1" dlgName="DlgLeagueInfoMain" param="1">
+    </Operate>
+  </Link>
+
+      <!--打开公会福利界面 /-->
+  <Link id="161" NeedLV= "30" NeedTask="0">
+  	<Operate type="1" dlgName="DlgLeagueWelfare" param="0" >
+    </Operate>
+  </Link>
+
+     <!--打开兑换界面-满级经验商店 /-->
+  <Link id="162" NeedLV= "79" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8965" >
+    </Operate>
+  </Link>
+
+  <!--打开活动-阵营战日常任务 /-->
+  <Link id="163" NeedLV= "50" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="7">
+      </Operate>
+    </Operate>
+	 </Link>
+
+  <!--打开阵营战界面 /-->
+  <Link id="164" NeedLV= "50" NeedTask="0" >
+    <Operate type="1" dlgName="DlgTheCamp" >
+    </Operate>
+  </Link>
+
+ <!--打开兑换界面-血誓者徽记商店 /-->
+  <Link id="165" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541" >
+    </Operate>
+  </Link>
+
+<!--打开兑换界面-圣卫军商店 /-->
+  <Link id="166" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542" >
+    </Operate>
+  </Link>
+
+ <!--打开兑换界面-满级经验商店 /-->
+  <Link id="167" NeedLV= "79" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8965" >
+    </Operate>
+  </Link>
+
+ <!--打开兑换界面-韩国松饼商店 /-->
+  <Link id="168" NeedLV= "30" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9605" >
+    </Operate>
+  </Link>
+
+  <!--打开兑换界面-地狱印记商店 /-->
+  <Link id="169" NeedLV= "40" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9411" >
+    </Operate>
+  </Link>
+
+      <!--打开副本-林海幽径-普通 /-->
+  <Link id="170" NeedLV= "70" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6518" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-林海幽径-英雄 /-->
+  <Link id="171" NeedLV= "80" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6517" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-圣光遗迹-普通 /-->
+  <Link id="172" NeedLV= "80" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#9621" >
+    </Operate>
+  </Link>
+
+   <!--打开副本-圣光遗迹-英雄 /-->
+  <Link id="173" NeedLV= "90" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#9622" >
+    </Operate>
+  </Link>
+
+   <!--打开副本-圣山之巅-普通 /-->
+  <Link id="174" NeedLV= "85" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#9711" >
+    </Operate>
+  </Link>
+
+ <!--打开副本-圣山之巅-英雄 /-->
+  <Link id="175" NeedLV= "95" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#9712" >
+    </Operate>
+  </Link>
+
+<!--打开副本-虚神讨伐战-普通 /-->
+  <Link id="176" NeedLV= "88" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#9717" >
+    </Operate>
+  </Link>
+
+  <!--打开副本-虚神讨伐战-英雄 /-->
+  <Link id="177" NeedLV= "98" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#9718" >
+    </Operate>
+  </Link>
+
+    <!--打开熔炼界面 /-->
+  <Link id="178" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="2">
+      <Operate type="1" dlgName="DlgEquipForge" param="3">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开升级界面 /-->
+  <Link id="179" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="1">
+	<Operate type="1" dlgName="DlgEquipStrengthen" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开重铸界面 /-->
+  <Link id="180" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="1">
+	<Operate type="1" dlgName="DlgEquipStrengthen" param="2">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开世界地图 贞洁天女/-->
+  <Link id="181" NeedLV= "80" NeedTask="0">
+   <Operate type="3" instanceID="13" destPos="(85,64,-12)">
+   </Operate>
+  </Link>
+
+      <!--打开世界地图 圣光炮/-->
+  <Link id="182" NeedLV= "80" NeedTask="0">
+   <Operate type="3" instanceID="13" destPos="(-9.7,-5.5,77)">
+   </Operate>
+  </Link>
+
+     <!--打开世界地图 英灵神碑/-->
+  <Link id="183" NeedLV= "80" NeedTask="0">
+   <Operate type="3" instanceID="13" destPos="(86.2,63.6,-70.9)">
+   </Operate>
+  </Link>
+
+  <!--打开副本-神魔乐土-英雄 /-->
+  <Link id="184" NeedLV= "85" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6522" >
+    </Operate>
+  </Link>
+
+    <!--打开副本-煌影讨伐战-英雄 /-->
+  <Link id="185" NeedLV= "78" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6526" >
+    </Operate>
+  </Link>
+
+   <!--打开世界地图 满级商人/-->
+  <Link id="186" NeedLV= "30" NeedTask="0">
+   <Operate type="3" instanceID="4" destPos="(-114,14,-53)">
+   </Operate>
+  </Link>
+
+    <!--打开兑换界面-家园币兑换界面 /-->
+  <Link id="187" NeedLV= "20" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154" >
+    </Operate>
+  </Link>
+
+  <!--打开英魂斗技场界面 /-->
+  <Link id="188" NeedLV= "60" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="4">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开魂器界面 /-->
+  <Link id="189" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="3">
+    </Operate>
+  </Link>
+
+  <!--打开家园信息界面 /-->
+  <Link id="190" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgHostMain" param="1">
+    </Operate>
+  </Link>
+
+   <!--福利-家园币界面 /-->
+  <Link id="191" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1" >
+      <Operate type="1" dlgName="DlgWelfare" param="372">
+      </Operate>
+    </Operate>
+  </Link>
+
+   <!--打开家园户型购买界面 /-->
+  <Link id="192" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgHomeAuctionFilterBuy" >
+    </Operate>
+  </Link>
+
+     <!--打开家园院落购买界面 /-->
+  <Link id="193" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgHomeAuctionFilter" >
+    </Operate>
+  </Link>
+
+    <!--打开坐骑—纹章槽升级界面 /-->
+  <Link id="194" NeedLV= "55" NeedTask="328">
+    <Operate type="1" dlgName="DlgMinionMain" param="1" >
+      <Operate type="1" dlgName="DlgMountSecondPage" param="0,2">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--上古橙装兑换 /-->
+  <!--<Link id="195" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,">
+    </Operate>
+  </Link>/-->
+
+<!--上古橙装兑换/-->
+  <Link id="195" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8842">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="196" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,7949">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="197" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,7950">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="198" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,7951">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="199" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,7952">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="200" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,9933">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="201" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,9934">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="202" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,9935">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="203" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,9856">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="204" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,7995">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="205" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8913">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="206" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8915">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="207" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8912">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="208" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8914">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="209" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8916">
+    </Operate>
+</Link>
+<!--上古橙装兑换/-->
+  <Link id="210" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5190,8483">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="211" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,146">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="212" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,674">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="213" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6146">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="214" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,5282">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="215" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,5352">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="216" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6147">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="217" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6148">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="218" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6149">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="219" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6663">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="220" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6691">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="221" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6152">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="222" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6153">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="223" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6662">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="224" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6665">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="225" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6668">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="226" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6666">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="227" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,667">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="228" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6671">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="229" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6673">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="230" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6675">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="231" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6145">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="232" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6672">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="233" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6674">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="234" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6676">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="235" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6677">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="236" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6687">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="237" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6688">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="238" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6693">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="239" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6694">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="240" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6697">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="241" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,615">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="242" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6667">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="243" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6685">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="244" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6686">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="245" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,5351">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="246" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6683">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="247" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6684">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="248" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6689">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="249" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,669">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="250" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6151">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="251" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6664">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="252" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6669">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="253" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6678">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="254" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6679">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="255" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,668">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="256" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6681">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="257" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6682">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="258" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6692">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="259" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6695">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="260" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6696">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="261" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6698">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="262" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,6699">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="263" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,67">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="264" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,671">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="265" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,672">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="266" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,673">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="267" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,9864">
+    </Operate>
+</Link>
+<!--荣誉商店配置表/-->
+  <Link id="268" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5191,9865">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="269" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6652">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="270" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6137">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="271" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,5278">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="272" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,5281">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="273" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6138">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="274" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6139">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="275" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6640">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="276" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6611">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="277" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6639">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="278" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6143">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="279" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6144">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="280" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6610">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="281" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6613">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="282" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6616">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="283" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6614">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="284" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6618">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="285" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6619">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="286" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6621">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="287" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6623">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="288" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6136">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="289" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6620">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="290" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6622">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="291" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6624">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="292" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6625">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="293" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6635">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="294" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6636">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="295" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6641">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="296" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6642">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="297" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6645">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="298" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6141">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="299" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6615">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="300" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6633">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="301" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6634">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="302" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,5280">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="303" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6631">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="304" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6632">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="305" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6637">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="306" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6638">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="307" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6142">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="308" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6612">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="309" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6617">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="310" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6626">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="311" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6627">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="312" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6628">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="313" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6629">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="314" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6630">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="315" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,664">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="316" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6643">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="317" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6644">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="318" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6646">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="319" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6647">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="320" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6648">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="321" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6649">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="322" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6650">
+    </Operate>
+</Link>
+<!--正义商店配置表/-->
+  <Link id="323" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6651">
+    </Operate>
+</Link>
+<!--藏宝图商店配置表/-->
+  <Link id="324" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5193,5359">
+    </Operate>
+</Link>
+<!--藏宝图商店配置表/-->
+  <Link id="325" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5193,5361">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="326" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,10304">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="327" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,10305">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="328" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,136">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="329" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,14">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="330" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,5194">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="331" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,5277">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="332" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,7865">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="333" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,8828">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="334" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,9586">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="335" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,8441">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="336" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,8527">
+    </Operate>
+</Link>
+<!--物品兑换/-->
+  <Link id="337" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195,825">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="338" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5355">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="339" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5356">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="340" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5357">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="341" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5381">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="342" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5382">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="343" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5383">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="344" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,5384">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="345" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,6134">
+    </Operate>
+</Link>
+<!--炼狱岛商店/-->
+  <Link id="346" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205,6135">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="347" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,5353">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="348" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,5354">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="349" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,6128">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="350" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,6129">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="351" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,6130">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="352" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,6131">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="353" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,6132">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="354" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,6133">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="355" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,724">
+    </Operate>
+</Link>
+<!--炼狱岛精英商店/-->
+  <Link id="356" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5206,9656">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="357" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7061">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="358" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7056">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="359" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7057">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="360" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7058">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="361" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7059">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="362" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7060">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="363" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,766">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="364" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,767">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="365" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,761">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="366" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7062">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="367" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7063">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="368" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,768">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="369" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7064">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="370" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7065">
+    </Operate>
+</Link>
+<!--战场商店配置表/-->
+  <Link id="371" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7069">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="372" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6715">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="373" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,7861">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="374" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6717">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="375" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,7863">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="376" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6716">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="377" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,7862">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="378" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6714">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="379" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,786">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="380" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6718">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="381" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,7864">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="382" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6722">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="383" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6721">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="384" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6719">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="385" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6720">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="386" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,6723">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="387" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,8146">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="388" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,8145">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="389" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,8144">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="390" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,816">
+    </Operate>
+</Link>
+<!--通用兑换/-->
+  <Link id="391" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,8161">
+    </Operate>
+</Link>
+<!--混乱商店/-->
+  <Link id="392" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7823">
+    </Operate>
+</Link>
+<!--混乱商店/-->
+  <Link id="393" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7823,7911">
+    </Operate>
+</Link>
+<!--混乱商店/-->
+  <Link id="394" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7823,7912">
+    </Operate>
+</Link>
+<!--混乱商店/-->
+  <Link id="395" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7823,7913">
+    </Operate>
+</Link>
+<!--混乱商店/-->
+  <Link id="396" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7823,8232">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="397" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,7991">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="398" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,7992">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="399" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,7993">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="400" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,7994">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="401" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,81">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="402" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,82">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="403" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,83">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="404" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,84">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="405" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,85">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="406" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,86">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="407" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,87">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="408" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,88">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="409" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,89">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="410" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,81">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="411" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,811">
+    </Operate>
+</Link>
+<!--炼狱岛装备商店/-->
+  <Link id="412" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7997,812">
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="413" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,8454">
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="414" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,8455">
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="415" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,9587">
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="416" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,9588">
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="417" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,1684">
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="418" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,1685">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="419" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8854">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="420" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8852">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="421" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8853">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="422" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8855">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="423" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8856">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="424" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8456">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="425" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8457">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="426" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8458">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="427" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8459">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="428" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,846">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="429" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8461">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="430" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8467">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="431" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8468">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="432" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8469">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="433" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,847">
+    </Operate>
+</Link>
+<!--欧洲杯专属商店/-->
+  <Link id="434" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8473,8471">
+    </Operate>
+</Link>
+<!--满级经验商店/-->
+  <Link id="435" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8965,8962">
+    </Operate>
+</Link>
+<!--满级经验商店/-->
+  <Link id="436" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8965,8963">
+    </Operate>
+</Link>
+<!--满级经验商店/-->
+  <Link id="437" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8965,8964">
+    </Operate>
+</Link>
+<!--满级经验商店/-->
+  <Link id="438" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8965,9569">
+    </Operate>
+</Link>
+<!--地狱印记商店/-->
+  <Link id="439" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9411,9412">
+    </Operate>
+</Link>
+<!--地狱印记商店/-->
+  <Link id="440" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9411,9414">
+    </Operate>
+</Link>
+<!--地狱印记商店/-->
+  <Link id="441" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9411,9415">
+    </Operate>
+</Link>
+<!--地狱印记商店/-->
+  <Link id="442" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9411,9863">
+    </Operate>
+</Link>
+<!--血誓者商店/-->
+  <Link id="443" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541,9543">
+    </Operate>
+</Link>
+<!--血誓者商店/-->
+  <Link id="444" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541,9544">
+    </Operate>
+</Link>
+<!--血誓者商店/-->
+  <Link id="445" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541,9546">
+    </Operate>
+</Link>
+<!--血誓者商店/-->
+  <Link id="446" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541,9547">
+    </Operate>
+</Link>
+<!--血誓者商店/-->
+  <Link id="447" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541,9549">
+    </Operate>
+</Link>
+<!--血誓者商店/-->
+  <Link id="448" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541,9550">
+    </Operate>
+</Link>
+<!--圣卫军商店/-->
+  <Link id="449" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542,9551">
+    </Operate>
+</Link>
+<!--圣卫军商店/-->
+  <Link id="450" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542,9552">
+    </Operate>
+</Link>
+<!--圣卫军商店/-->
+  <Link id="451" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542,9554">
+    </Operate>
+</Link>
+<!--圣卫军商店/-->
+  <Link id="452" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542,9555">
+    </Operate>
+</Link>
+<!--圣卫军商店/-->
+  <Link id="453" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542,9557">
+    </Operate>
+</Link>
+<!--圣卫军商店/-->
+  <Link id="454" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9542,9558">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="455" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10241">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="456" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10230">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="457" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10233">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="458" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10234">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="459" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10330">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="460" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10242">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="461" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10235">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="462" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10237">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="463" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10331">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="464" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10243">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="465" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10236">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="466" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10240">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="467" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10332">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="468" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10244">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="469" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10232">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="470" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10238">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="471" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10333">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="472" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10291">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="473" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10231">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="474" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10239">
+    </Operate>
+</Link>
+<!--家园兑换/-->
+  <Link id="475" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10154,10334">
+    </Operate>
+</Link>
+
+<!--迎春兑换/-->
+  <Link id="476" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1663">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="477" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1664">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="478" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1665">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="479" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1666">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="480" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1667">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="481" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1668">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="482" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1669">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="483" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,167">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="484" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1671">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="485" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1672">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="486" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1673">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="487" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1674">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="488" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1675">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="489" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1676">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="490" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1677">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="491" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1678">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="492" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1679">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="493" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,168">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="494" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1681">
+    </Operate>
+</Link>
+<!--迎春兑换/-->
+  <Link id="495" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10683,1682">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="496" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,7051">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="497" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,8152">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="498" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,8475">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="499" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,7133">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="500" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,502">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="501" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,7132">
+    </Operate>
+</Link>
+<!--冒险商店/-->
+  <Link id="502" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,8025">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="503" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,1455">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="504" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,9458">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="505" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,786">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="506" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,7135">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="507" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,7199">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="508" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,8899">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="509" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,8526">
+    </Operate>
+</Link>
+<!--满溢兑换/-->
+  <Link id="510" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687,1692">
+    </Operate>
+</Link>
+<!--情缘兑换/-->
+  <Link id="511" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10689,734">
+    </Operate>
+</Link>
+<!--情缘兑换/-->
+  <Link id="512" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10689,8451">
+    </Operate>
+</Link>
+<!--情缘兑换/-->
+  <Link id="513" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10689,8452">
+    </Operate>
+</Link>
+<!--情缘兑换/-->
+  <Link id="514" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10689,995">
+    </Operate>
+</Link>
+
+<!--灌注界面/-->
+  <Link id="515" NeedLV= "70" NeedTask="0">
+   <Operate type="1" dlgName="DlgSkillMain" param="2" >
+    </Operate>
+    <Operate type="1" dlgName="DlgSkillPerfusionTab" param="1" >
+    </Operate>
+</Link>
+
+<!--淬炼界面/-->
+  <Link id="516" NeedLV= "70" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="2" >
+    </Operate>
+    <Operate type="1" dlgName="DlgWingMain" param="0,1" >
+    </Operate>
+</Link>
+<!--守护者徽记商店/-->
+  <Link id="517" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="8472,5453">
+    </Operate>
+</Link>
+
+<!--正义商店配置表/-->
+  <Link id="518" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5192,6140">
+    </Operate>
+</Link>
+
+<!--战场商店配置表/-->
+  <Link id="519" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7054,7055">
+    </Operate>
+</Link>
+
+  <!--打开阵营占星界面 /-->
+  <Link id="520" NeedLV= "50" NeedTask="159">
+    <Operate type="1" dlgName="DlgLottery" param="2">
+    </Operate>
+  </Link>
+
+       <!--打开技能灌注界面 /-->
+  <Link id="521" NeedLV= "70" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkillMain" param="2">
+    	</Operate>
+    <Operate type="1" dlgName="DlgSkillPerfusionTab" param="1">
+    </Operate>
+  </Link>
+
+     <!--打开翅膀淬炼界面 /-->
+  <Link id="522" NeedLV= "70" NeedTask="851">
+    <Operate type="1" dlgName="DlgMinionMain" param="2">
+    	</Operate>
+    <Operate type="1" dlgName="DlgWingMain" param="0,1">
+    </Operate>
+  </Link>
+
+<!--通用兑换/-->
+  <Link id="523" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,10725">
+    </Operate>
+  </Link>
+
+<!--通用兑换/-->
+  <Link id="524" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,10726">
+    </Operate>
+  </Link>
+
+<!--通用兑换/-->
+  <Link id="525" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,10727">
+    </Operate>
+  </Link>
+
+<!--通用兑换/-->
+  <Link id="526" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,10728">
+    </Operate>
+    </Link>
+
+<!--通用兑换/-->
+  <Link id="527" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="7131,10729">
+    </Operate>
+  </Link>
+
+      <!--打开竞技主界面/混乱战场 /-->
+  <Link id="528" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaMain" >
+    </Operate>
+  </Link>
+
+      <!--打开竞技主界面/血色斗技场 /-->
+  <Link id="529" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaMain" >
+    </Operate>
+  </Link>
+
+      <!--打开日常界面 /-->
+  <Link id="530" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgTaskMain" param="1"  >
+    </Operate>
+  </Link>
+
+    <!--打开竞技主界面/阵营战 /-->
+  <Link id="531" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaMain" >
+    </Operate>
+  </Link>
+
+    <!--打开世界地图 /-->
+  <Link id="532" NeedLV= "20" NeedTask="0">
+   <Operate type="3" instanceID="2" destPos="(-21,1.88,-96.93)">
+   </Operate>
+  </Link>
+
+  <!--打开副本-神魔乐土-普通 /-->
+  <Link id="533" NeedLV= "75" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6522" >
+    </Operate>
+  </Link>
+
+  <!--打开地图界面_永恒冻土稀有怪 /-->
+  <Link id="534" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgMap">
+    </Operate>
+  </Link>
+
+    <!--打开活动界面_紧急 /-->
+  <Link id="535" NeedLV= "10" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" >
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开竞技主界面_战场 /-->
+  <Link id="536" NeedLV= "25" NeedTask="0">
+    <Operate type="1" dlgName="DlgBattle" param="0" >
+    </Operate>
+  </Link>
+
+
+    <!--打开地狱副本界面_布鲁克时装专属 /-->
+  <Link id="537" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="2" >
+    </Operate>
+  </Link>
+
+    <!--打开公会唤魔界面_跳转 /-->
+    <Link id="538" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgLeagueMain" param="2">
+    </Operate>
+  </Link>
+
+    <!--打开活动界面_世界BOSS /-->
+  <Link id="539" NeedLV= "20" NeedTask="288">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" >
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开活动-七日情缘 /-->
+  <Link id="540" NeedLV= "28" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="5">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开活动-公会活动 /-->
+  <Link id="541" NeedLV= "10" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="10">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开活动-藏宝图活动 /-->
+  <Link id="542" NeedLV= "10" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="3">
+      </Operate>
+    </Operate>
+  </Link>
+
+      <!--打开活动-放浪王的欢乐宫 /-->
+  <Link id="543" NeedLV= "10" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="2">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开兑换界面-合成兑换商店 /-->
+  <Link id="544" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5195" >
+    </Operate>
+  </Link>
+
+      <!--打开宝石合成界面 /-->
+  <Link id="545" NeedLV= "35" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="3">
+		<Operate type="1" dlgName="DlgGemMain" param="1">
+		</Operate>
+    </Operate>
+  </Link>
+
+      <!--打开兑换界面-满溢兑换商店 /-->
+  <Link id="546" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10687" >
+    </Operate>
+  </Link>
+
+        <!--打开兑换界面-竞技商店血誓者兑换 /-->
+  <Link id="547" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="9541" >
+    </Operate>
+  </Link>
+
+    <!--打开魔灵-魔灵缘分界面 /-->
+  <Link id="548" NeedLV= "7" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="0" >
+      <Operate type="1" dlgName="DlgServantPropertyMain" param="3">
+      </Operate>
+    </Operate>
+  </Link>
+
+      <!--打开活动-丛林生存活动 /-->
+  <Link id="549" NeedLV= "70" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="23">
+      </Operate>
+    </Operate>
+  </Link>
+
+       <!--打开兑换界面-通用商店福利兑换 /-->
+  <Link id="550" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686" >
+    </Operate>
+  </Link>
+
+        <!--打开兑换界面-炼狱岛商店 /-->
+  <Link id="551" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="5205" >
+    </Operate>
+  </Link>
+
+		<!--打开排行榜 /-->
+  <Link id="552" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgRanksMain" param="0" >
+    </Operate>
+  </Link>
+
+  <!--打开副本-幻光森林单人地狱 /-->
+  <Link id="553" NeedLV= "45" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6417" >
+    </Operate>
+  </Link>
+
+  <!--打开副本-荒漠水塔单人地狱 /-->
+  <Link id="554" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#6530" >
+    </Operate>
+  </Link>
+
+<!--打开我要变强界面 /-->
+  <Link id="555" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgTaskMain"  param="3" >
+    </Operate>
+  </Link>
+
+  <!--打开活动-无尽幻境活动 /-->
+  <Link id="556" NeedLV= "14" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="24">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开福利界面 /-->
+  <Link id="557" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="4">
+    </Operate>
+  </Link>
+
+     <!--打开世界红包发放界面 /-->
+  <Link id="558" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgRedPacketMain" param="2">
+      <Operate type="1" dlgName="DlgRedPacketSend" param="0">
+      </Operate>
+    </Operate>
+  </Link>
+
+       <!--打开聊天皮肤界面 /-->
+  <Link id="559" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChatSkin" param="0">
+    </Operate>
+  </Link>
+
+       <!--打开缘分觉醒界面 /-->
+  <Link id="560" NeedLV= "7" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="0" >
+      <Operate type="1" dlgName="DlgServantPropertyMain" param="2">
+      </Operate>
+    </Operate>
+  </Link>
+
+         <!--打开7日谈界面 /-->
+  <Link id="561" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgWelfareSevenDays" param="0">
+    </Operate>
+  </Link>
+
+       <!--打开器灵分解界面 /-->
+  <Link id="562" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="4" >
+      <Operate type="1" dlgName="DlgEquipSoul" param="2">
+      </Operate>
+    </Operate>
+  </Link>
+
+         <!--打开器灵强化界面 /-->
+  <Link id="563" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="4" >
+      <Operate type="1" dlgName="DlgEquipSoul" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+
+           <!--打开职业转职界面 /-->
+  <Link id="564" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkillMain" param="3" >
+    </Operate>
+  </Link>
+
+     <!--打开开服基金界面 /-->
+  <Link id="565" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="16">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开等级基金界面 /-->
+  <Link id="566" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="17">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开畅玩基金界面 /-->
+  <Link id="567" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="7">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开雪原热情界面 /-->
+  <Link id="568" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="25">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开萌动白猫界面 /-->
+  <Link id="569" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="24">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开刮刮乐界面 /-->
+  <Link id="570" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="26">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开首充礼包界面 /-->
+  <Link id="571" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="13">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开万圣节时装界面 /-->
+  <Link id="572" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="51">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开宝石礼包界面 /-->
+  <Link id="573" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="52">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开坐骑礼包界面 /-->
+  <Link id="574" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="53">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开月卡福利界面 /-->
+  <Link id="575" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgChargeMain" param="1">
+      <Operate type="1" dlgName="DlgWelfare" param="40">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开百层塔 /-->
+  <Link id="576" NeedLV= "14" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="24">
+      </Operate>
+    </Operate>
+  </Link>
+
+<!--打开混乱之战界面 /-->
+  <Link id="577" NeedLV= "50" NeedTask="0">
+    <Operate type="1" dlgName="DlgArenaMain" param="0" >
+      <Operate type="1" dlgName="DlgArenaChoice" param="22">
+	   </Operate>
+	</Operate>
+  </Link>
+
+   <!--打开免费福利界面 /-->
+   <Link id="578" NeedLV= "1" NeedTask="0">
+     <Operate type="1" dlgName="DlgChargeMain" param="0">
+    </Operate>
+   </Link>
+
+   <!--打开副本-额魔法阵-地狱 /-->
+  <Link id="579" NeedLV= "55" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="2#6532" >
+    </Operate>
+  </Link>
+
+     <!--打开副本-幻光森林-地狱 /-->
+  <Link id="580" NeedLV= "45" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="2#6418" >
+    </Operate>
+  </Link>
+
+     <!--打开副本-星月池塘-地狱 /-->
+  <Link id="581" NeedLV= "75" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="2#6544" >
+    </Operate>
+  </Link>
+
+     <!--打开副本-寒冰陵墓-地狱 /-->
+  <Link id="582" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="2#6536" >
+    </Operate>
+  </Link>
+
+         <!--打开器灵镶嵌界面 /-->
+  <Link id="583" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="4" >
+      <Operate type="1" dlgName="DlgEquipSoul" param="0">
+      </Operate>
+    </Operate>
+  </Link>
+
+   <!--打开副本-秘法之眼 /-->
+  <Link id="584" NeedLV= "90" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon"  param="0#12247" >
+    </Operate>
+  </Link>
+
+       <!--打开公会红包发放界面 /-->
+  <Link id="585" NeedLV= "1" NeedTask="0">
+    <Operate type="1" dlgName="DlgRedPacketMain" param="2">
+      <Operate type="1" dlgName="DlgRedPacketSend" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+
+  <!--打开活动-无尽幻境活动 /-->
+  <Link id="586" NeedLV= "60" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="24">
+        <Operate type="1" dlgName="DlgHundredTower" param="1">
+        </Operate>
+      </Operate>
+    </Operate>
+  </Link>
+
+        <!--寻路至角色直升NPC /-->
+  <Link id="587" NeedLV= "10" NeedTask="0">
+   <Operate type="3" instanceID="4" destPos="(-56,15.8,18.3)">
+   </Operate>
+  </Link>
+
+  <!--打开世界地图 晶化幼龙/-->
+  <Link id="588" NeedLV= "90" NeedTask="0">
+   <Operate type="3" instanceID="20" destPos="(4.3,0,7.6)">
+   </Operate>
+  </Link>
+
+  <!--打开世界地图 食魔鬼/-->
+  <Link id="589" NeedLV= "90" NeedTask="0">
+   <Operate type="3" instanceID="20" destPos="(-98,0,143.67)">
+   </Operate>
+  </Link>
+
+  <!--打开世界地图 晶化山猴/-->
+  <Link id="590" NeedLV= "90" NeedTask="0">
+   <Operate type="3" instanceID="20" destPos="(-26.4,0,-152.4)">
+   </Operate>
+  </Link>
+
+  <!--打开魂器魂格界面 /-->
+  <Link id="591" NeedLV= "70" NeedTask="0">
+    <Operate type="1" dlgName="DlgMinionMain" param="3">
+      <Operate type="1" dlgName="DlgHorcruxMain" param="0,1">
+        <Operate type="1" dlgName="DlgHorcruxLattice" param="1">
+        </Operate>
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开活动-混乱迷宫 /-->
+  <Link id="592" NeedLV= "70" NeedTask="0" >
+    <Operate type="1" dlgName="DlgArenaMain" param="0" >
+      <Operate type="1" dlgName="DlgArenaChoice" param="33">
+      </Operate>
+    </Operate>
+  </Link>
+
+     <!--打开回归荣光界面 /-->
+   <Link id="593" NeedLV= "1" NeedTask="0">
+     <Operate type="1" dlgName="DlgChargeMain" param="0">
+       <Operate type="1" dlgName="DlgWelfare" param="0,1">
+       </Operate>
+    </Operate>
+   </Link>
+
+           <!--打开兑换界面-器灵兑换商店 /-->
+  <Link id="594" NeedLV= "60" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="14694" >
+    </Operate>
+  </Link>
+
+  <!--打开装备特殊熔炼界面 /-->
+  <Link id="595" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="2" >
+      <Operate type="1" dlgName="DlgEquipForge" param="3">
+        <Operate type="1" dlgName="DlgEquipInherit" param="1">
+        </Operate>
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开装备进阶界面 /-->
+  <Link id="596" NeedLV= "60" NeedTask="0">
+    <Operate type="1" dlgName="DlgEquipMain" param="1" >
+      <Operate type="1" dlgName="DlgEquipStrengthen" param="3">
+      </Operate>
+    </Operate>
+  </Link>
+
+	<!--打开兑换界面-装备兑换券商店 /-->
+  <Link id="597" NeedLV= "10" NeedTask="0">
+  	<Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="15299" >
+    </Operate>
+  </Link>
+  
+    <!--打开功勋占星界面 /-->
+  <Link id="598" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgLottery" param="3">
+    </Operate>
+  </Link>
+
+
+    <!--打开勋章升级界面 /-->
+  <Link id="599" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgTitleMain" param="1">
+      <Operate type="1" dlgName="DlgTitleSecondPage" param="1">
+      </Operate>
+    </Operate>
+  </Link>
+  
+      <!--打开军衔界面 /-->
+  <Link id="600" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgTitleMain" param="1">
+      <Operate type="1" dlgName="DlgTitleSecondPage" param="0">
+      </Operate>
+    </Operate>
+  </Link>
+
+    <!--打开勋章分解界面 /-->
+  <Link id="601" NeedLV= "40" NeedTask="0">
+    <Operate type="1" dlgName="DlgMilitaryMedalDecompose" param="0">
+    </Operate>
+  </Link>
+  
+    <!--打开功勋占星界面 /-->
+  <Link id="602" NeedLV= "55" NeedTask="0">
+    <Operate type="1" dlgName="DlgLottery" param="1">
+    </Operate>
+  </Link>
+  
+      <!--打开炼狱挑战界面 /-->
+  <Link id="603" NeedLV= "10" NeedTask="0">
+    <Operate type="1" dlgName="DlgDungeon" param="3">
+    </Operate>
+  </Link>
+
+  <!--冒险商店/-->
+  <Link id="604" NeedLV= "0" NeedTask="0">
+    <Operate type="1" dlgName="DlgExchangeMain" param="0" >
+    </Operate>
+    <Operate type="1" dlgName="DlgExchange" param="10686,18058">
+    </Operate>
+	</Link>
+	
+  <!--打开魔灵装备强化界面 /-->
+  <Link id="605" NeedLV= "0" NeedTask="0">
+      <Operate type="1" dlgName="DlgMinionMain" param="0" >
+        <Operate type="1" dlgName="DlgServantPropertyMain" param="2">
+          <Operate type="1" dlgName="DlgServantEquip" param="0">
+          </Operate>
+        </Operate>
+      </Operate>
+  </Link>
+
+	<!--打开魔灵装备分解界面 /-->
+  <Link id="606" NeedLV= "0" NeedTask="0">
+      <Operate type="1" dlgName="DlgServantEquipDecompose" param="0" >
+      </Operate>
+  </Link>
+  
+    <!--打开混乱迷宫 /-->
+  <Link id="607" NeedLV= "20" NeedTask="0">
+	<Operate type="1" dlgName="DlgActivityMain" param="0" >
+      <Operate type="1" dlgName="DlgActivity" param="36">
+      </Operate>
+    </Operate>
+	 </Link>
+	 
+	 <!--打开外观-时装培养 /-->
+  <Link id="608" NeedLV= "20" NeedTask="0">
+    <Operate type="1" dlgName="DlgSkinMain" param="0"  >
+   <Operate type="1" dlgName="DlgSkinSecondTitle" param="1"  >
+   </Operate>
+   </Operate>
+  </Link>
+  <!--打开坐骑-雷骑界面 /-->
+  <Link id="609" NeedLV= "70" NeedTask="">
+    <Operate type="1" dlgName="DlgMinionMain" param="3">
+    </Operate>
+  </Link>
+
+
+
+</Links>

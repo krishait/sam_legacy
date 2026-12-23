@@ -1,0 +1,20 @@
+<Root>
+
+  <!--每种UI事件是否要发送到服务器，1发送，0不发送 -->
+  <SendEventCmdSetting
+   Click="1"
+   JoystickMove="0"
+   CameraRotaion="0"
+   PressDown="0"
+   PressUp="0"
+   LongPress="0"
+   KeepPressTick="0"
+  />
+
+  <Dialogs>
+    <EventID id="1" path ="DlgMain(Clone)\Anchor_TopRight\tween\MainMenuBtn"/>
+    <EventID id="2" path ="DlgMainMenu(Clone)\CenterAnchor\CenterPart\Buttons\Control - Simple Button4"/>
+    <EventID id="3" path ="DlgMailEdit(Clone)\AnchorCenter\Oper\BtnAddon"/>
+  </Dialogs>
+
+</Root>

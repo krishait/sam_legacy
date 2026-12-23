@@ -1,0 +1,32 @@
+<List>
+	<!--风系，战士/游侠-->
+	<buff levelBuffId="24" profession="1,1,5,2" maxBuffId="25">
+    <levelEffectPath><![CDATA[Main_Power_Wind]]></levelEffectPath>
+    <levelMaxEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKBuff_Feng_FULL]]></levelMaxEffectPath>
+    <btnEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKbatten_Feng]]></btnEffectPath>
+    </buff>
+	<!--火系,法师/狩魔-->
+	<buff levelBuffId="26" profession="3,1,2,2" maxBuffId="30">
+    <levelEffectPath><![CDATA[Main_Power_Fire]]></levelEffectPath>
+    <levelMaxEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKBuff_Huo_FULL]]></levelMaxEffectPath>
+    <btnEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKbatten_Huo]]></btnEffectPath>
+    </buff>
+	<!--水系,游侠/法师-->
+	<buff levelBuffId="27" profession="5,1,3,2" maxBuffId="31">
+    <levelEffectPath><![CDATA[Main_Power_Ice]]></levelEffectPath>
+    <levelMaxEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKBuff_Feng_FULL]]></levelMaxEffectPath>
+    <btnEffectPath><![CDATA[CEffect&UI&Prefabs&UI_SKbatten_Feng]]></btnEffectPath>
+    </buff>
+	<!--光系,舞娘/战士-->
+	<buff levelBuffId="28" profession="4,1,1,2" maxBuffId="32">
+    <levelEffectPath><![CDATA[Main_Power_Bright]]></levelEffectPath>
+    <levelMaxEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKBuff_Feng_FULL]]></levelMaxEffectPath>
+    <btnEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKbatten_Feng]]></btnEffectPath>
+    </buff>
+	<!--暗系,狩魔/舞娘-->
+	<buff levelBuffId="29" profession="2,1,4,2" maxBuffId="33">
+    <levelEffectPath><![CDATA[Main_Power_Dark]]></levelEffectPath>
+    <levelMaxEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKBuff_Feng_FULL]]></levelMaxEffectPath>
+    <btnEffectPath><![CDATA[Effect&UI&Prefabs&UI_SKbatten_Feng]]></btnEffectPath>
+    </buff>
+</List>

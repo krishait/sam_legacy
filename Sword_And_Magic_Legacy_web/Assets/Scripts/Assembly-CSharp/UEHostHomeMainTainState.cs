@@ -1,0 +1,6 @@
+public enum UEHostHomeMainTainState
+{
+	HOME_MAINTAIN_NORMAL = 0,
+	HOME_MAINTAIN_FREEZE = 1,
+	HOME_MAINTAIN_NOTACTIVE = 2
+}

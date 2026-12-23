@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#050912">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Sword &amp; Magic Legacy</title>
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css?v=20261122_2">
+  </head>
+  <body>
+    <div id="game-stage">
+      <canvas id="unity-canvas" tabindex="0" aria-label="Sword &amp; Magic Legacy"></canvas>
+    </div>
+
+    <div id="web-fields" aria-hidden="true"></div>
+
+    <div id="sam-kb-bar" role="dialog" aria-label="Введення тексту">
+      <div id="sam-kb-header">
+        <span id="sam-kb-caption">Введення тексту</span>
+        <button id="sam-kb-close" type="button" aria-label="Закрити">&#10005;</button>
+      </div>
+      <div id="sam-kb-row">
+        <input id="sam-kb-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <textarea id="sam-kb-textarea" style="display:none;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button id="sam-kb-done" type="button">Готово</button>
+      </div>
+    </div>
+
+    <div id="loading" class="veil">
+      <div class="content">
+        <img class="logo" src="logo.png" alt="Sword &amp; Magic Legacy">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="status">Завантаження рушія… 0%</p>
+        <p id="patience">Перше завантаження може тривати кілька хвилин.</p>
+        <p id="detail">Грайте зі своїм звичним акаунтом на будь-якому пристрої.</p>
+      </div>
+    </div>
+
+    <div id="boot-loading" class="veil hidden" style="display:none;" aria-live="polite">
+      <div class="content">
+        <img class="logo" src="logo.png" alt="Sword &amp; Magic Legacy">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="boot-progress-fill" class="progress-fill shimmer"></div>
+        </div>
+        <div class="boot-status-row">
+          <span class="boot-spinner" aria-hidden="true"></span>
+          <p id="boot-status">Підготовка ресурсів…</p>
+        </div>
+        <p id="boot-sub"></p>
+      </div>
+    </div>
+
+    <button id="fullscreen" type="button" aria-label="На весь екран" title="На весь екран">
+      <svg id="fs-icon-enter" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+      <svg id="fs-icon-exit" viewBox="0 0 24 24" style="display:none;" aria-hidden="true">
+        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+      </svg>
+    </button>
+
+    <div id="safari-help" role="dialog" aria-modal="true" aria-labelledby="safari-help-title">
+      <div class="modal-card">
+        <h2 id="safari-help-title">Повноекранний режим на iPhone / iPad</h2>
+        <p>Браузер Safari на iOS не підтримує програмний повний екран. Натисніть «Поділитися» на панелі Safari та оберіть «На екран „Домой“», щоб запускати гру без рамок браузера.</p>
+        <button id="safari-help-close" class="modal-btn" type="button">Зрозуміло</button>
+      </div>
+    </div>
+
+    <div id="unity-warning"></div>
+
+    <script>
+      (function () {
+        var canvas = document.querySelector("#unity-canvas");
+        var loadingEl = document.querySelector("#loading");
+        var progressFill = document.querySelector("#progress-fill");
+        var progressTrack = document.querySelector(".progress-track");
+        var statusEl = document.querySelector("#status");
+        var detailEl = document.querySelector("#detail");
+        var bootLoadingEl = document.querySelector("#boot-loading");
+        var bootProgressFill = document.querySelector("#boot-progress-fill");
+        var bootProgressTrack = bootLoadingEl ? bootLoadingEl.querySelector(".progress-track") : null;
+        var bootStatusEl = document.querySelector("#boot-status");
+        var bootSubEl = document.querySelector("#boot-sub");
+        var warningBanner = document.querySelector("#unity-warning");
+        var fsBtn = document.querySelector("#fullscreen");
+        var fsIconEnter = document.querySelector("#fs-icon-enter");
+        var fsIconExit = document.querySelector("#fs-icon-exit");
+        var safariHelp = document.querySelector("#safari-help");
+        var safariHelpClose = document.querySelector("#safari-help-close");
+
+        function unityShowBanner(msg, type) {
+          function updateBannerVisibility() {
+            warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+          }
+          var div = document.createElement("div");
+          div.innerHTML = msg;
+          warningBanner.appendChild(div);
+          if (type === "error") {
+            div.style = "background:#7f1d1d;color:#fff;padding:10px 14px;border-radius:8px;border:1px solid #ef4444;margin-top:6px;";
+          } else {
+            if (type === "warning") {
+              div.style = "background:#78350f;color:#fef3c7;padding:10px 14px;border-radius:8px;border:1px solid #f59e0b;margin-top:6px;";
+            }
+            setTimeout(function () {
+              if (div.parentNode) warningBanner.removeChild(div);
+              updateBannerVisibility();
+            }, 5000);
+          }
+          updateBannerVisibility();
+        }
+
+        function isFullscreenActive() {
+          var domFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+          var pwaFs = !!(window.navigator && window.navigator.standalone) ||
+            !!(window.matchMedia && (window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: standalone)").matches));
+          return domFs || pwaFs;
+        }
+
+        function syncFullscreenIcon() {
+          var active = isFullscreenActive();
+          fsBtn.style.display = active ? "none" : "inline-flex";
+          fsBtn.setAttribute("aria-hidden", active ? "true" : "false");
+          fsIconEnter.style.display = active ? "none" : "block";
+          fsIconExit.style.display = active ? "block" : "none";
+          fsBtn.setAttribute("aria-label", active ? "Вийти з повного екрана" : "На весь екран");
+          fsBtn.setAttribute("title", active ? "Вийти з повного екрана" : "На весь екран");
+        }
+
+        var resizeTimers = [];
+        function updateScreenHeightVar() {
+          var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+          if (h > 0) {
+            document.documentElement.style.setProperty("--sam-screen-height", Math.round(h) + "px");
+          }
+        }
+        function notifyViewportResize() {
+          syncFullscreenIcon();
+          updateScreenHeightVar();
+          for (var i = 0; i < resizeTimers.length; i++) {
+            clearTimeout(resizeTimers[i]);
+          }
+          resizeTimers.length = 0;
+          window.dispatchEvent(new Event("resize"));
+          resizeTimers.push(setTimeout(function () {
+            syncFullscreenIcon();
+            updateScreenHeightVar();
+            window.dispatchEvent(new Event("resize"));
+          }, 60));
+          resizeTimers.push(setTimeout(function () {
+            syncFullscreenIcon();
+            updateScreenHeightVar();
+            window.dispatchEvent(new Event("resize"));
+          }, 260));
+        }
+
+        updateScreenHeightVar();
+        syncFullscreenIcon();
+        document.addEventListener("fullscreenchange", function () {
+          syncFullscreenIcon();
+          notifyViewportResize();
+        });
+        document.addEventListener("webkitfullscreenchange", function () {
+          syncFullscreenIcon();
+          notifyViewportResize();
+        });
+        window.addEventListener("orientationchange", notifyViewportResize);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", notifyViewportResize);
+        }
+
+        fsBtn.addEventListener("click", function () {
+          if (isFullscreenActive()) {
+            var exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) Promise.resolve(exit.call(document)).catch(function () {});
+            return;
+          }
+          var target = document.documentElement;
+          var req = target.requestFullscreen || target.webkitRequestFullscreen;
+          if (req) {
+            Promise.resolve(req.call(target)).then(function () {
+              if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock("landscape").catch(function () {});
+              }
+            }).catch(function () {
+              if (window._samUnityInstance && typeof window._samUnityInstance.SetFullscreen === "function") {
+                try { window._samUnityInstance.SetFullscreen(1); } catch (e) {}
+              } else {
+                safariHelp.classList.add("open");
+              }
+            });
+          } else {
+            safariHelp.classList.add("open");
+          }
+        });
+
+        safariHelpClose.addEventListener("click", function () {
+          safariHelp.classList.remove("open");
+        });
+
+        // Mobile/touch DOM keyboard overlay bridge for NGUI UIInput
+        var webFieldsEl = document.querySelector("#web-fields");
+        var kbBar = document.querySelector("#sam-kb-bar");
+        var kbCaption = document.querySelector("#sam-kb-caption");
+        var kbInput = document.querySelector("#sam-kb-input");
+        var kbTextarea = document.querySelector("#sam-kb-textarea");
+        var kbDone = document.querySelector("#sam-kb-done");
+        var kbClose = document.querySelector("#sam-kb-close");
+        var fieldNodes = {};
+        var activeFieldId = 0;
+        var activeMultiline = false;
+
+        function sendUnity(method, arg) {
+          if (window._samUnityInstance && typeof window._samUnityInstance.SendMessage === "function") {
+            try {
+              window._samUnityInstance.SendMessage("SamWebKeyboardBridge", method, arg == null ? "" : String(arg));
+            } catch (e) {}
+          }
+        }
+
+        function currentBarControl() {
+          return activeMultiline ? kbTextarea : kbInput;
+        }
+
+        function showKeyboardBar(id, value, placeholder, isPassword, maxLen, multiline, focusNow) {
+          activeFieldId = id;
+          activeMultiline = !!multiline;
+          kbCaption.textContent = placeholder && placeholder.trim() ? placeholder.trim() : "Введення тексту";
+
+          kbInput.style.display = activeMultiline ? "none" : "block";
+          kbTextarea.style.display = activeMultiline ? "block" : "none";
+
+          var ctrl = currentBarControl();
+          if (!activeMultiline) {
+            ctrl.type = isPassword ? "password" : "text";
+          }
+          if (maxLen && maxLen > 0) {
+            ctrl.maxLength = maxLen;
+          } else {
+            ctrl.removeAttribute("maxLength");
+          }
+          ctrl.placeholder = placeholder || "";
+          ctrl.value = value || "";
+          kbBar.classList.add("open");
+
+          if (focusNow) {
+            try {
+              ctrl.focus();
+              var len = ctrl.value.length;
+              if (ctrl.setSelectionRange && !isPassword) {
+                ctrl.setSelectionRange(len, len);
+              }
+            } catch (e) {}
+          }
+        }
+
+        function hideKeyboardBar() {
+          kbBar.classList.remove("open");
+          activeFieldId = 0;
+          try { kbInput.blur(); } catch (e) {}
+          try { kbTextarea.blur(); } catch (e) {}
+        }
+
+        function stopKeyPropagation(e) {
+          e.stopPropagation();
+        }
+
+        [kbInput, kbTextarea].forEach(function (ctrl) {
+          ctrl.addEventListener("keydown", function (e) {
+            e.stopPropagation();
+            if (!activeMultiline && e.key === "Enter") {
+              e.preventDefault();
+              var id = activeFieldId;
+              var val = ctrl.value;
+              hideKeyboardBar();
+              if (id) sendUnity("OnWebFieldSubmit", id + "\n" + val);
+            }
+          });
+          ctrl.addEventListener("keypress", stopKeyPropagation);
+          ctrl.addEventListener("keyup", stopKeyPropagation);
+          ctrl.addEventListener("input", function () {
+            if (!activeFieldId) return;
+            var node = fieldNodes[activeFieldId];
+            if (node) node.value = ctrl.value;
+            sendUnity("OnWebFieldInput", activeFieldId + "\n" + ctrl.value);
+          });
+        });
+
+        kbDone.addEventListener("click", function () {
+          var id = activeFieldId;
+          var ctrl = currentBarControl();
+          var val = ctrl ? ctrl.value : "";
+          hideKeyboardBar();
+          if (id) sendUnity("OnWebFieldSubmit", id + "\n" + val);
+        });
+
+        kbClose.addEventListener("click", function () {
+          var id = activeFieldId;
+          hideKeyboardBar();
+          if (id) sendUnity("OnWebFieldBlur", String(id));
+        });
+
+        window._samWebKb = {
+          isTouch: function () {
+            var coarse = window.matchMedia && window.matchMedia("(any-pointer: coarse)").matches;
+            var forced = window.location && window.location.search && window.location.search.indexOf("touch=1") !== -1;
+            return ("ontouchstart" in window || navigator.maxTouchPoints > 0 || coarse || forced);
+          },
+          syncField: function (id, x, y, w, h, value, placeholder, isPassword, maxLen, multiline) {
+            var el = fieldNodes[id];
+            if (!el) {
+              el = document.createElement("input");
+              el.className = "sam-web-field";
+              el.setAttribute("autocomplete", "off");
+              el.setAttribute("autocorrect", "off");
+              el.setAttribute("autocapitalize", "off");
+              el.setAttribute("spellcheck", "false");
+              el.dataset.fieldId = String(id);
+
+              var activate = function () {
+                sendUnity("OnWebFieldFocus", String(id));
+                showKeyboardBar(
+                  id,
+                  el.value,
+                  el.dataset.placeholder || "",
+                  el.dataset.isPassword === "1",
+                  parseInt(el.dataset.maxLen || "0", 10),
+                  el.dataset.multiline === "1",
+                  true
+                );
+              };
+
+              el.addEventListener("touchend", activate);
+              el.addEventListener("click", activate);
+              el.addEventListener("focus", function () {
+                if (activeFieldId !== id) {
+                  activate();
+                }
+              });
+              el.addEventListener("keydown", stopKeyPropagation);
+              el.addEventListener("keypress", stopKeyPropagation);
+              el.addEventListener("keyup", stopKeyPropagation);
+              el.addEventListener("input", function () {
+                var ctrl = currentBarControl();
+                if (activeFieldId === id && ctrl && document.activeElement === el) {
+                  ctrl.value = el.value;
+                }
+                sendUnity("OnWebFieldInput", id + "\n" + el.value);
+              });
+
+              fieldNodes[id] = el;
+              webFieldsEl.appendChild(el);
+            }
+
+            el.style.left = (x * 100).toFixed(3) + "%";
+            el.style.top = (y * 100).toFixed(3) + "%";
+            el.style.width = (w * 100).toFixed(3) + "%";
+            el.style.height = (h * 100).toFixed(3) + "%";
+            el.type = isPassword ? "password" : "text";
+            el.dataset.placeholder = placeholder || "";
+            el.dataset.isPassword = isPassword ? "1" : "0";
+            el.dataset.maxLen = String(maxLen || 0);
+            el.dataset.multiline = multiline ? "1" : "0";
+            if (maxLen && maxLen > 0) {
+              el.maxLength = maxLen;
+            } else {
+              el.removeAttribute("maxLength");
+            }
+            if (document.activeElement !== el && activeFieldId !== id) {
+              el.value = value || "";
+            }
+          },
+          removeField: function (id) {
+            var el = fieldNodes[id];
+            if (el) {
+              if (el.parentNode) el.parentNode.removeChild(el);
+              delete fieldNodes[id];
+            }
+            if (activeFieldId === id) {
+              hideKeyboardBar();
+            }
+          },
+          open: function (id, value, placeholder, isPassword, maxLen, multiline) {
+            showKeyboardBar(id, value, placeholder, isPassword, maxLen, multiline, true);
+          },
+          close: function (id) {
+            if (!id || activeFieldId === id) {
+              hideKeyboardBar();
+            }
+          }
+        };
+
+        var streamingAssetsVer = "20261214_1";
+        function appendStreamingAssetsVer(rawUrl) {
+          try {
+            if (typeof rawUrl !== "string" || !rawUrl) return rawUrl;
+            var u = new URL(rawUrl, window.location.href);
+            if (u.origin === window.location.origin && /\/StreamingAssets\//i.test(u.pathname) && !u.searchParams.has("v")) {
+              u.searchParams.set("v", streamingAssetsVer);
+              return u.href;
+            }
+          } catch (e) {}
+          return rawUrl;
+        }
+        if (typeof window.fetch === "function") {
+          var origFetch = window.fetch.bind(window);
+          window.fetch = function (input, init) {
+            if (typeof input === "string") {
+              input = appendStreamingAssetsVer(input);
+            } else if (typeof URL !== "undefined" && input instanceof URL) {
+              input = appendStreamingAssetsVer(input.href);
+            } else if (input && typeof input.url === "string") {
+              var nextUrl = appendStreamingAssetsVer(input.url);
+              if (nextUrl !== input.url) {
+                input = new Request(nextUrl, input);
+              }
+            }
+            return origFetch(input, init);
+          };
+        }
+        if (typeof XMLHttpRequest !== "undefined" && XMLHttpRequest.prototype && XMLHttpRequest.prototype.open) {
+          var origXhrOpen = XMLHttpRequest.prototype.open;
+          XMLHttpRequest.prototype.open = function (method, url) {
+            if (typeof url === "string") {
+              var args = Array.prototype.slice.call(arguments);
+              args[1] = appendStreamingAssetsVer(url);
+              return origXhrOpen.apply(this, args);
+            }
+            return origXhrOpen.apply(this, arguments);
+          };
+        }
+
+        var bootEngineReady = false;
+        var bootHidden = false;
+        var bootPending = null;
+        var BOOT_TEXTS = {
+          uk: {
+            s1: "Завантаження індексу ресурсів…",
+            s2: "Завантаження ресурсів гри…",
+            s3: "Ініціалізація даних гри…",
+            s4: "Завантаження стартової сцени…",
+            s5: "Підготовка входу в гру…",
+            bundles: "Пакети ресурсів: ",
+            hint: "Це триватиме ще кілька секунд…"
+          },
+          ru: {
+            s1: "Загрузка индекса ресурсов…",
+            s2: "Загрузка ресурсов игры…",
+            s3: "Инициализация данных игры…",
+            s4: "Загрузка стартовой сцены…",
+            s5: "Подготовка входа в игру…",
+            bundles: "Пакеты ресурсов: ",
+            hint: "Это займёт ещё несколько секунд…"
+          },
+          en: {
+            s1: "Loading resource index…",
+            s2: "Loading game assets…",
+            s3: "Initializing game data…",
+            s4: "Loading login scene…",
+            s5: "Preparing login…",
+            bundles: "Asset bundles: ",
+            hint: "Just a moment…"
+          }
+        };
+
+        function getBootLocale() {
+          var saved = "";
+          try {
+            saved = (window.localStorage.getItem("sam_language_select") || "").toLowerCase();
+          } catch (e) {}
+          var nav = ((navigator.language || "")).toLowerCase();
+          if (saved === "ru" || ((!saved || saved === "def") && nav.indexOf("ru") === 0)) {
+            return BOOT_TEXTS.ru;
+          }
+          if (saved === "en" || ((!saved || saved === "def") && nav.indexOf("en") === 0)) {
+            return BOOT_TEXTS.en;
+          }
+          return BOOT_TEXTS.uk;
+        }
+
+        function applyBootUpdate(stage, progress01, done, total) {
+          if (bootHidden || !bootLoadingEl) return;
+          var t = getBootLocale();
+          var pct = Math.min(100, Math.max(0, Math.round((progress01 || 0) * 100)));
+          var label = t["s" + stage] || t.s2;
+          if (bootProgressFill) bootProgressFill.style.width = pct + "%";
+          if (bootProgressTrack) bootProgressTrack.setAttribute("aria-valuenow", String(pct));
+          if (bootStatusEl) bootStatusEl.textContent = label + " " + pct + "%";
+          if (bootSubEl) {
+            bootSubEl.textContent = (total && total > 0) ? (t.bundles + done + " / " + total) : t.hint;
+          }
+          if (!bootEngineReady) {
+            bootPending = { stage: stage, progress01: progress01, done: done, total: total };
+            return;
+          }
+          bootPending = null;
+          if (bootLoadingEl.style.display !== "flex") {
+            bootLoadingEl.style.display = "flex";
+            bootLoadingEl.classList.remove("hidden");
+          } else {
+            bootLoadingEl.classList.remove("hidden");
+          }
+        }
+
+        window._samWebBoot = {
+          update: applyBootUpdate,
+          hide: function () {
+            if (bootHidden) return;
+            bootHidden = true;
+            bootPending = null;
+            if (bootProgressFill) bootProgressFill.style.width = "100%";
+            if (bootProgressTrack) bootProgressTrack.setAttribute("aria-valuenow", "100");
+            if (!bootLoadingEl) return;
+            bootLoadingEl.classList.add("hidden");
+            setTimeout(function () {
+              if (bootHidden && bootLoadingEl) {
+                bootLoadingEl.style.display = "none";
+              }
+            }, 360);
+          }
+        };
+
+        var buildUrl = "Build";
+        var buildVer = "?v=20261214_1";
+        var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}" + buildVer;
+        var config = {
+          arguments: [],
+          dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}" + buildVer,
+          frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}" + buildVer,
+          codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}" + buildVer,
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+          productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+          productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+          showBanner: unityShowBanner
+        };
+
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            var pct = Math.min(100, Math.max(0, Math.round(progress * 100)));
+            progressFill.style.width = pct + "%";
+            progressTrack.setAttribute("aria-valuenow", String(pct));
+            if (progress < 0.9) {
+              statusEl.textContent = "Завантаження рушія… " + pct + "%";
+            } else {
+              statusEl.textContent = "Ініціалізація світу… " + pct + "%";
+              detailEl.textContent = "Підготовка ресурсів та інтерфейсу…";
+            }
+          }).then(function (unityInstance) {
+            window._samUnityInstance = unityInstance;
+            progressFill.style.width = "100%";
+            statusEl.textContent = "Готово!";
+            loadingEl.classList.add("hidden");
+            setTimeout(function () {
+              loadingEl.style.display = "none";
+              bootEngineReady = true;
+              if (bootPending && !bootHidden) {
+                applyBootUpdate(bootPending.stage, bootPending.progress01, bootPending.done, bootPending.total);
+              }
+            }, 380);
+          }).catch(function (message) {
+            statusEl.textContent = "Помилка запуску";
+            detailEl.textContent = String(message || "");
+            unityShowBanner(message, "error");
+          });
+        };
+        script.onerror = function () {
+          statusEl.textContent = "Не вдалося завантажити гру";
+          detailEl.textContent = "Перевірте підключення до інтернету та оновіть сторінку.";
+        };
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>

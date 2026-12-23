@@ -1,0 +1,7 @@
+<Sheet1>
+id	标题	背景图片	描述	是否显示活动时间描述	活动时间描述	是否显示倒计时	倒计时内容	开始时间	结束时间	相对时间类型	延迟时间	持续时间	跳转的ID	层级	优先级	触发类型	触发参数	限制条件	限制参数	阈值限制
+id	title	bgPath	desc	showTime	timeDesc	showCountdown	countdownDesc	beginTime	endTime	timeType	delay	period	operateID	layer	priority	triggerType	triggerParam	limitType	limitParam	limitThreshold
+int	stringID	string	stringID	int	stringID	int	stringID	string	string	int	int	int	int	int	float	int	int	int	int	int
+id请保证唯一性，并且一旦确定后请勿随意修改		图片路径  从Interface开始  \用&替换		0：不显示  1：显示		0：不显示  1：显示		2015/11/01-5:00:00  非绝对时间填0即可		0:无期限  1:绝对时间  2:相对开服时间  3:相对角色创建时间  4:相对合服时间	单位：天 0表示没有延迟	单位：天  0表示永久	LinkOperateID  0是没有	推屏内容的优先顺序	同一层级下的不同内容顺序	0：登录触发  1：升级触发  param:等级  2：任务完成触发 param:任务ID		0：无限制  1：月卡限制:当前拥有任何月卡不弹  2：终生卡限制:拥有终生卡不弹  3：活动限制:只有在该活动开启时间内且达到对应阈值的领奖条才弹   param:活动ID 活动表为ActivityAwardTempl		当限制条件类型是活动限制时有效。0：没有任何档位奖励可以领取或已领取。>0 第n挡已领取
+1	7142	Interface&Atlas&Textures&Texture_Welfare&welfare_push_11	null	0	null	0	null	2018/06/21-5:00:00	2018/06/28-5:00:00	1	0	7	0	1	0	0	0	0	0	0
+2	7143	Interface&Atlas&Textures&Texture_Welfare&welfare_push_12	null	0	null	0	null	2018/06/21-5:00:00	2018/06/28-5:00:00	1	0	7	593	2	0	0	0	0	0	0

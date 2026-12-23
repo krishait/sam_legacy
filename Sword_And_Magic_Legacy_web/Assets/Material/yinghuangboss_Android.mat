@@ -1,0 +1,53 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: yinghuangboss_Android
+  m_Shader: {fileID: 4800000, guid: 530d8f13cde04bb459827034947eb280, type: 3}
+  m_ShaderKeywords:
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _AlphaTex:
+        m_Texture: {fileID: 2800000, guid: 48cf4de0ab41d9d4a8cd1de806472155, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _ChannelMap:
+        m_Texture: {fileID: 2800000, guid: 346cf86ac62c89941888f784a1528477, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: 665c080ae89ba2f44b0b6710453f9640, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 4a22a1d5513665744aeeb2e4f5ca2b1a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _ReflectMap:
+        m_Texture: {fileID: 2800000, guid: 60e9f4af3ff8d0d448a9ef24c65a1b88, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+      _RimPower: 5
+      _ambientFactor: 0.5714286
+      _flash: 0
+      _glowColor: 0.035714287
+      _shineness: 10
+    m_Colors:
+      _Color: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
+      _RimColor: {r: 0, g: 0, b: 0, a: 1}
+      _SpecColor: {r: 0, g: 0, b: 0, a: 1}
+      _flashColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      _lightParam: {r: 82.3, g: -154.2, b: 3.77, a: 270.8}
+      _lightPos: {r: 1, g: 1, b: -1, a: 0}

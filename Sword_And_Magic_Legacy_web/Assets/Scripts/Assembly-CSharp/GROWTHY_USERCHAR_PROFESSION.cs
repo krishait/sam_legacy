@@ -1,0 +1,8 @@
+public enum GROWTHY_USERCHAR_PROFESSION
+{
+	WARRIOR = 0,
+	ROGUE = 1,
+	WIZARD = 2,
+	DANCER = 3,
+	ARCHER = 4
+}

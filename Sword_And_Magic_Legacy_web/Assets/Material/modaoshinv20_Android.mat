@@ -1,0 +1,50 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: modaoshinv20_Android
+  m_Shader: {fileID: 4800000, guid: a395f245937e8d64ea967511334373fd, type: 3}
+  m_ShaderKeywords:
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _AlphaTex:
+        m_Texture: {fileID: 2800000, guid: e1ac62a0b83619b49b59ff87ba476a4c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _ChannelMap:
+        m_Texture: {fileID: 2800000, guid: f6919dda658d6314c8264511f0a64ade, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: 777942e33fe9cf144be0f4c2ff680916, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _ReflectMap:
+        m_Texture: {fileID: 2800000, guid: 4b983e41686840d49add89d9053291bd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+      _RimPower: 10
+      _ambientFactor: 1
+      _cullOff: 0.4214286
+      _flash: 0
+      _glowColor: 0
+      _shineness: 10
+    m_Colors:
+      _Color: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
+      _RimColor: {r: 0.19852942, g: 0.09196584, b: 0.12944682, a: 1}
+      _SpecColor: {r: 0.08088237, g: 0.020220593, b: 0.020220593, a: 1}
+      _flashColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      _lightPos: {r: 1, g: 1, b: -1, a: 0}
+      _tintColor: {r: 1, g: 1, b: 1, a: 1}

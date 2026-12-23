@@ -1,0 +1,10 @@
+id	Server Name	Server ID	Origin Server ID	The region ID where the server is located	Region name	Is the server hidden?	Server Status	Is the new server recommended?	Recommended status	ip	port
+Custom	Server Name	Duplication is considered a merge	Origin Server ID	Sort by size (separate between cross-server ID and display ID)	Region name (the recommended 1 is required, and the server ID is 1, and the others are placed behind)	Whether cross-server, cross-server is True, other is False	0 is full, 1 is normal, 2 is maintenance Is it a new server?	Temporarily useless	IPaddress	Ports, separate multiple ports with commas
+1	null	0	0	1	Recent	False	False	1	False	False	192.168.1.227	29000,29001,29002,29003,29004,29005
+2	S1-4 Lumina	1	2	23	SNMO EU	False	False	0	False	False	eu-gs1.snmo.fun	29000,29001,29002,29003,29004,29005
+3	S5 Aegis 	2	3	23	SNMO EU	False	True	0	False	False	eu-gs1.snmo.fun	39000,39001,39002,39003,39004,39005	e254ad19d679ecdad2bb3fe08f1b14ab6ff988679c86f8b3e9ed2b7275dbd522
+4	S1 Pandemonium 	3	4	42	RU	False	True	0	False	False	77.232.133.2	29000,29001,29002,29003,29004,29005	e254ad19d679ecdad2bb3fe08f1b14ab6ff988679c86f8b3e9ed2b7275dbd522
+100	EUCROSS	100	100	100	CROSS	True	True	0	False	False	eu-cross.snmo.fun	19000,19001,19002,19003,19004,19005
+101	RUCROSS	101	101	101	CROSS	True	True	0	False	False	77.232.133.2	19000,19001,19002,19003,19004,19005
+-----BEGIN ELEMENT SIGNATURE-----
+Gxqzz8WmligU+5gFIH04KiltitQTU8OsI8MzoinHrjg25BjZ7g5OfwRXlOcsEEQwAmA8fzFU6dQQvFzIJYDicLvh0pZ/gRRmbFkVwlsbBbgvQRVHE9Nucqll1QRj+rbqwQ5TKJXWJ4syRxGpcx7ka2hvAnlaSEK1BQD205DNaxLU/ilU3Avxr7TFiPiziZBrj8mbUBSS2cnPe+AdR+yerMe5ru8WP6OweoQ1e8+/1lY615VPXMw4x+GOsBoDYMQbvYTG1vTHiGfVSGyuyL6DNV3arqsS/DrarJ7Get8x8CqWfl/C4sp51OrIOorcUXVxgqK3s3G3rUkI9In6wEfywg==

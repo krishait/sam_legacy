@@ -1,0 +1,520 @@
+<!--ForBidCell CellXZ = "x,z" ForbidType = "01001" 掩码顺序：壁画(0禁止/1不禁止)，地毯，只抬高，只落地-->
+<!--CellXMax和CellZMax，填UEHouseMark中数值的2倍，即格子数-->
+<Root>
+			<!--贵族宫底-->
+	<House
+		Type ="3"
+		CellLength ="0.5"
+		CellXMax = "46"
+		CellZMax = "68"
+		BaseHight = "0"
+		FirstCellPosXZ="4,-10"
+		FurnitureInitCellXZ = "23,33"
+		
+		InitCameraPosXYZ ="(15.98508,4.1,15.2583)"
+		InitCameraDir ="(23.1,179.1448,-1.450305)"
+
+		MaidPosXYZ = "(25.44,0,5.51)"
+		MaidDir = "(0,-20,0)"
+
+		LightPosXYZ="(15.8,3.4,7)"
+		LightDir="(0,0,0)"
+		FirePlacePosXYZ="(15.51,0,23.6)"
+		FirePlaceDir="(0,180,0)"
+		WallPosXYZ="(15.5,0,7)"
+		WallDir="(0,90,0)"
+		CeilingPosXYZ="(15.5,-0.1,7)"
+		CeilingDir="(0,90,0)"
+		FloorPosXYZ="(15.5,0,7)"
+		FloorDir="(0,90,0)"
+		WindowPosXYZ="(15.5,0,7)"
+		WindowDir="(0,90,0)"
+		DoorPosXYZ="(15.4,0,7.14)"
+		DoorDir="(0,90,0)"
+	>
+    <!--禁用-->
+	  <!--门-->
+		<ForBidCell CellXZ = "46,34" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,35" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,36" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,37" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,38" ForbidType = "0111" />
+		
+		<!--玩家出生点-->
+		<ForBidCell CellXZ = "44,36" ForbidType = "1110" />
+		<ForBidCell CellXZ = "45,36" ForbidType = "1110" />
+		<ForBidCell CellXZ = "44,37" ForbidType = "1110" />
+		<ForBidCell CellXZ = "45,37" ForbidType = "1110" />
+    <ForBidCell CellXZ = "43,36" ForbidType = "1110" />
+		<ForBidCell CellXZ = "43,37" ForbidType = "1110" />
+		<ForBidCell CellXZ = "42,36" ForbidType = "1110" />
+		<ForBidCell CellXZ = "42,37" ForbidType = "1110" />
+		
+		<!--女仆出生点-->
+		<ForBidCell CellXZ = "43,31" ForbidType = "1110" />
+		<ForBidCell CellXZ = "44,31" ForbidType = "1110" />
+		<ForBidCell CellXZ = "43,32" ForbidType = "1110" />
+		<ForBidCell CellXZ = "44,32" ForbidType = "1110" />
+		
+		<!--壁炉-->
+		<ForBidCell CellXZ = "21,67" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,67" ForbidType = "0000" />
+		<ForBidCell CellXZ = "23,67" ForbidType = "0000" />
+		<ForBidCell CellXZ = "24,67" ForbidType = "0000" />
+		<ForBidCell CellXZ = "25,67" ForbidType = "0000" />
+		<ForBidCell CellXZ = "26,67" ForbidType = "0000" />
+		<ForBidCell CellXZ = "21,68" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,68" ForbidType = "0000" />
+		<ForBidCell CellXZ = "23,68" ForbidType = "0000" />
+		<ForBidCell CellXZ = "24,68" ForbidType = "0000" />
+		<ForBidCell CellXZ = "25,68" ForbidType = "0000" />
+		<ForBidCell CellXZ = "26,68" ForbidType = "0000" />
+  	
+  	<!--窗户一-->
+		<ForBidCell CellXZ = "31,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "32,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "33,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "35,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "36,1" ForbidType = "0111" />
+		
+		<!--窗户二-->
+		<ForBidCell CellXZ = "41,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "42,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "43,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "45,1" ForbidType = "0111" />
+		
+		<!--窗户三-->
+		<ForBidCell CellXZ = "1,13" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,14" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,15" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,16" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,17" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,18" ForbidType = "0111" />
+		
+		<!--窗户四-->
+		<ForBidCell CellXZ = "1,23" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,24" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,25" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,26" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,27" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,28" ForbidType = "0111" />
+
+                <!--窗户五-->
+		<ForBidCell CellXZ = "1,58" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,59" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,60" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,61" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,62" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,63" ForbidType = "0111" />
+		
+		<!--窗户六-->
+		<ForBidCell CellXZ = "1,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,69" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,70" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,71" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,72" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,73" ForbidType = "0111" />
+		
+		<!--窗户七-->
+		<ForBidCell CellXZ = "31,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "32,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "33,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "35,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "36,68" ForbidType = "0111" />
+		
+		<!--窗户十-->
+		<ForBidCell CellXZ = "3,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "4,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "5,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "6,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "7,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "8,68" ForbidType = "0111" />
+		
+		<!--窗户九-->
+		<ForBidCell CellXZ = "11,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "12,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "13,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "14,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "15,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "16,68" ForbidType = "0111" />
+		
+		<!--窗户十-->
+		<ForBidCell CellXZ = "39,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "41,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "42,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "43,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,68" ForbidType = "0111" />
+		<ForBidCell CellXZ = "45,68" ForbidType = "0111" />
+		
+		<!--窗户十一-->
+		<ForBidCell CellXZ = "46,6" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,7" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,8" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,9" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,10" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,11" ForbidType = "0111" />
+		
+		<!--窗户十二-->
+		<ForBidCell CellXZ = "46,15" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,16" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,17" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,18" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,19" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,20" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,21" ForbidType = "0111" />
+		
+		<!--窗户十三-->
+		<ForBidCell CellXZ = "46,43" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,44" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,45" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,46" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,47" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,48" ForbidType = "0111" />
+		
+		<!--窗户十四-->
+		<ForBidCell CellXZ = "46,53" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,54" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,55" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,56" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,57" ForbidType = "0111" />
+		
+		<!--窗户十五-->
+		<ForBidCell CellXZ = "46,63" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,64" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,65" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,66" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,67" ForbidType = "0111" />
+		<ForBidCell CellXZ = "46,68" ForbidType = "0111" />
+		
+	</House>
+	<!--豪华别墅-->
+	<House
+		Type ="2"
+		CellLength ="0.5"
+		CellXMax = "38"
+		CellZMax = "54"
+		BaseHight = "0"
+		FirstCellPosXZ="-25,-3"
+		FurnitureInitCellXZ = "18,24"
+		
+		InitCameraPosXYZ ="(-15.54117,5.8,19.89079)"
+		InitCameraDir ="(26,-179,0)"
+
+		MaidPosXYZ = "(-23.45,0,12.01)"
+		MaidDir = "(0,120,0)"
+
+
+		LightPosXYZ="(-15.5,4,10.5)"
+		LightDir="(0,0,0)"
+		FirePlacePosXYZ="(-15,0,-2.5)"
+		FirePlaceDir="(0,0,0)"
+		WallPosXYZ="(-15.5,0,10.5)"
+		WallDir="(0,90,0)"
+		CeilingPosXYZ="(-15.5,0,10.5)"
+		CeilingDir="(0,90,0)"
+		FloorPosXYZ="(-15.5,0,10.5)"
+		FloorDir="(0,90,0)"
+		WindowPosXYZ="(-15.5,0,10.5)"
+		WindowDir="(0,90,0)"
+		DoorPosXYZ="(-15.51,0,10.5)"
+		DoorDir="(0,90,0)"
+	>
+		<!--禁用-->
+		 <!--门-->
+		<ForBidCell CellXZ = "1,25" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,26" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,27" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,28" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,29" ForbidType = "0111" />
+		
+		<!--玩家出生点-->
+		<ForBidCell CellXZ = "2,26" ForbidType = "1110" />
+		<ForBidCell CellXZ = "2,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "2,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "3,26" ForbidType = "1110" />
+		<ForBidCell CellXZ = "3,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "3,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "4,26" ForbidType = "1110" />
+		<ForBidCell CellXZ = "4,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "4,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "5,26" ForbidType = "1110" />
+		<ForBidCell CellXZ = "5,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "5,28" ForbidType = "1110" />
+		
+		<!--女仆出生点-->
+		<ForBidCell CellXZ = "3,30" ForbidType = "1110" />
+		<ForBidCell CellXZ = "3,31" ForbidType = "1110" />
+		<ForBidCell CellXZ = "4,30" ForbidType = "1110" />
+		<ForBidCell CellXZ = "4,31" ForbidType = "1110" />
+		
+			<!--壁炉-->
+		<ForBidCell CellXZ = "19,52" ForbidType = "0000" />
+		<ForBidCell CellXZ = "19,53" ForbidType = "0000" />
+		<ForBidCell CellXZ = "19,54" ForbidType = "0000" />
+		<ForBidCell CellXZ = "20,52" ForbidType = "0000" />
+		<ForBidCell CellXZ = "20,53" ForbidType = "0000" />
+		<ForBidCell CellXZ = "20,54" ForbidType = "0000" />
+		<ForBidCell CellXZ = "21,52" ForbidType = "0000" />
+		<ForBidCell CellXZ = "21,53" ForbidType = "0000" />
+		<ForBidCell CellXZ = "21,54" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,52" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,53" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,54" ForbidType = "0000" />
+		
+		
+  </House>
+
+<!--精品住宅-->
+	<House
+		Type ="1"
+		CellLength ="0.5"
+		CellXMax = "44"
+		CellZMax = "30"
+		BaseHight = "0"
+		FirstCellPosXZ="-27,-27"
+		FurnitureInitCellXZ = "12,15"
+
+		InitCameraPosXYZ ="(-10,4.75,-19.54)"
+		InitCameraDir ="(20,-84.17,-9)"
+
+		MaidPosXYZ = "(-14.44,0,-13.03)"
+		MaidDir = "(0,-120,0)"
+
+		LightPosXYZ="(-15.5,3.5,-19.5)"
+		LightDir="(0,0,0)"
+		FirePlacePosXYZ="(-26.5,0,-19.97)"
+		FirePlaceDir="(0,90,0)"
+		WallPosXYZ="(-16,0,-19.5)"
+		WallDir="(0,0,0)"
+		CeilingPosXYZ="(-16,0,-19.5)"
+		CeilingDir="(0,0,0)"
+		FloorPosXYZ="(-16,0,-19.5)"
+		FloorDir="(0,0,0)"
+		WindowPosXYZ="(-16,0,-19.5)"
+		WindowDir="(0,0,0)"
+		DoorPosXYZ="(-16,0,-19.5)"
+		DoorDir="(0,0,0)"
+	>
+	   <!--禁用-->
+		 <!--门-->
+		<ForBidCell CellXZ = "19,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "20,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "21,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "22,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "23,30" ForbidType = "0111" />
+		
+		<!--玩家出生点-->
+		<ForBidCell CellXZ = "22,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "23,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "24,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "22,29" ForbidType = "1110" />
+		<ForBidCell CellXZ = "23,29" ForbidType = "1110" />
+		<ForBidCell CellXZ = "24,29" ForbidType = "1110" />
+		<ForBidCell CellXZ = "22,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "23,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "24,27" ForbidType = "1110" />
+		<ForBidCell CellXZ = "22,26" ForbidType = "1110" />
+		<ForBidCell CellXZ = "23,26" ForbidType = "1110" />
+		<ForBidCell CellXZ = "24,26" ForbidType = "1110" />
+		
+		<!--女仆出生点-->
+		<ForBidCell CellXZ = "25,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "26,28" ForbidType = "1110" />
+		<ForBidCell CellXZ = "25,29" ForbidType = "1110" />
+		<ForBidCell CellXZ = "26,29" ForbidType = "1110" />
+		
+			<!--壁炉-->
+		<ForBidCell CellXZ = "1,12" ForbidType = "0000" />
+		<ForBidCell CellXZ = "1,13" ForbidType = "0000" />
+		<ForBidCell CellXZ = "1,14" ForbidType = "0000" />
+		<ForBidCell CellXZ = "1,15" ForbidType = "0000" />
+		<ForBidCell CellXZ = "1,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "1,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "2,12" ForbidType = "0000" />
+		<ForBidCell CellXZ = "2,13" ForbidType = "0000" />
+		<ForBidCell CellXZ = "2,14" ForbidType = "0000" />
+		<ForBidCell CellXZ = "2,15" ForbidType = "0000" />
+		<ForBidCell CellXZ = "2,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "2,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "3,12" ForbidType = "0000" />
+		<ForBidCell CellXZ = "3,13" ForbidType = "0000" />
+		<ForBidCell CellXZ = "3,14" ForbidType = "0000" />
+		<ForBidCell CellXZ = "3,15" ForbidType = "0000" />
+		<ForBidCell CellXZ = "3,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "3,17" ForbidType = "0000" />
+		
+		<!--窗户一-->
+		<ForBidCell CellXZ = "3,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "4,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "5,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "6,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "7,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "8,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "9,30" ForbidType = "0111" />
+		
+		<!--窗户二-->
+		<ForBidCell CellXZ = "12,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "13,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "14,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "15,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "16,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "17,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "18,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "19,30" ForbidType = "0111" />
+		
+		<!--窗户三-->
+		<ForBidCell CellXZ = "30,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "31,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "32,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "33,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "35,30" ForbidType = "0111" />
+		<ForBidCell CellXZ = "36,30" ForbidType = "0111" />
+		
+		<!--窗户四-->
+		<ForBidCell CellXZ = "12,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "13,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "14,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "15,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "16,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "17,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "18,1" ForbidType = "0111" />
+		
+		<!--窗户五-->
+		<ForBidCell CellXZ = "28,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "29,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "30,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "31,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "32,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "33,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "35,1" ForbidType = "0111" />
+	
+	<!--窗户六-->
+		<ForBidCell CellXZ = "44,8" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,9" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,10" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,11" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,12" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,13" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,14" ForbidType = "0111" />
+		<ForBidCell CellXZ = "44,15" ForbidType = "0111" />
+			
+  	</House>
+
+		<!--集体公寓-->
+	<House
+		Type ="0"
+		CellLength ="0.5"
+		CellXMax = "34"
+		CellZMax = "18"
+		BaseHight = "0"
+		FirstCellPosXZ="6,-25"
+		FurnitureInitCellXZ = "6,9"
+
+		InitCameraPosXYZ ="(17.4,4,-20)"
+		InitCameraDir ="(20,-90,9)"
+	
+		MaidPosXYZ = "(13.42,0,-17.02)"
+		MaidDir = "(0,-120,0)"
+
+		LightPosXYZ="(15,3.4,-20)"
+		LightDir="(0,0,0)"
+		FirePlacePosXYZ="(18,0,-16.4)"
+		FirePlaceDir="(0,-180,0)"
+		WallPosXYZ="(14.5,0,-20.5)"
+		WallDir="(0,0,0)"
+		CeilingPosXYZ="(14.5,0,-20.5)"
+		CeilingDir="(0,0,0)"
+		FloorPosXYZ="(14.5,0,-20.5)"
+		FloorDir="(0,0,0)"
+		WindowPosXYZ="(14.5,0,-20.5)"
+		WindowDir="(0,0,0)"
+		DoorPosXYZ="(13.8,0,-20.5)"
+		DoorDir="(0,0,0)"
+	>
+	  <!--禁用-->
+	  <!--门-->
+		<ForBidCell CellXZ = "10,18" ForbidType = "0111" />
+		<ForBidCell CellXZ = "11,18" ForbidType = "0111" />
+		<ForBidCell CellXZ = "12,18" ForbidType = "0111" />
+		<ForBidCell CellXZ = "13,18" ForbidType = "0111" />
+		<ForBidCell CellXZ = "14,18" ForbidType = "0111" />
+		
+		<!--玩家出生点-->
+		<ForBidCell CellXZ = "10,17" ForbidType = "1110" />
+		<ForBidCell CellXZ = "11,17" ForbidType = "1110" />
+		<ForBidCell CellXZ = "12,17" ForbidType = "1110" />
+		<ForBidCell CellXZ = "13,17" ForbidType = "1110" />
+		<ForBidCell CellXZ = "10,16" ForbidType = "1110" />
+		<ForBidCell CellXZ = "11,16" ForbidType = "1110" />
+		<ForBidCell CellXZ = "12,16" ForbidType = "1110" />
+		<ForBidCell CellXZ = "13,16" ForbidType = "1110" />
+		<ForBidCell CellXZ = "10,15" ForbidType = "1110" />
+		<ForBidCell CellXZ = "11,15" ForbidType = "1110" />
+		<ForBidCell CellXZ = "12,15" ForbidType = "1110" />
+		<ForBidCell CellXZ = "13,15" ForbidType = "1110" />
+
+		<!--女仆出生点-->
+		<ForBidCell CellXZ = "15,17" ForbidType = "1110" />
+		<ForBidCell CellXZ = "16,17" ForbidType = "1110" />
+		<ForBidCell CellXZ = "15,16" ForbidType = "1110" />
+		<ForBidCell CellXZ = "16,16" ForbidType = "1110" />
+
+		<!--壁炉-->
+		<ForBidCell CellXZ = "22,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "23,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "24,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "25,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "26,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "27,16" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "23,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "24,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "25,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "26,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "27,17" ForbidType = "0000" />
+		<ForBidCell CellXZ = "22,18" ForbidType = "0000" />
+		<ForBidCell CellXZ = "23,18" ForbidType = "0000" />
+		<ForBidCell CellXZ = "24,18" ForbidType = "0000" />
+		<ForBidCell CellXZ = "25,18" ForbidType = "0000" />
+		<ForBidCell CellXZ = "26,18" ForbidType = "0000" />
+		<ForBidCell CellXZ = "27,18" ForbidType = "0000" />
+		
+		<!--窗户一-->
+		<ForBidCell CellXZ = "1,7" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,8" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,9" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,10" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,11" ForbidType = "0111" />
+		<ForBidCell CellXZ = "1,12" ForbidType = "0111" />
+		
+		<!--窗户二-->
+		<ForBidCell CellXZ = "34,7" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,8" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,9" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,10" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,11" ForbidType = "0111" />
+		<ForBidCell CellXZ = "34,12" ForbidType = "0111" />
+		
+		<!--窗户三-->
+		<ForBidCell CellXZ = "8,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "9,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "10,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "11,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "12,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "13,1" ForbidType = "0111" />
+		
+		<!--窗户四-->
+		<ForBidCell CellXZ = "20,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "21,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "22,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "23,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "24,1" ForbidType = "0111" />
+		<ForBidCell CellXZ = "25,1" ForbidType = "0111" />
+		
+  	</House>
+</Root>

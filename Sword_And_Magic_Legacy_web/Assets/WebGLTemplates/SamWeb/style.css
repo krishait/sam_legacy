@@ -1,0 +1,464 @@
+:root {
+  --sam-safe-top: env(safe-area-inset-top, 0px);
+  --sam-safe-right: env(safe-area-inset-right, 0px);
+  --sam-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sam-safe-left: env(safe-area-inset-left, 0px);
+  --sam-screen-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --sam-screen-height: 100dvh;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: var(--sam-screen-height);
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #050912;
+  color: #eff6ff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#game-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--sam-screen-height);
+  padding: var(--sam-safe-top) var(--sam-safe-right) var(--sam-safe-bottom) var(--sam-safe-left);
+  background: #050912;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#unity-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #050912;
+  touch-action: none;
+  outline: none;
+}
+
+/* Transparent DOM overlays mapped 1:1 over NGUI UIInput rects on touch devices */
+#web-fields {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sam-web-field {
+  position: fixed;
+  pointer-events: auto;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  opacity: 0.001;
+  touch-action: manipulation;
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Floating mobile virtual keyboard bar */
+#sam-kb-bar {
+  position: fixed;
+  z-index: 95;
+  left: 50%;
+  top: max(12px, var(--sam-safe-top));
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px - var(--sam-safe-left) - var(--sam-safe-right)));
+  padding: 10px 12px;
+  background: rgba(11, 24, 43, 0.96);
+  border: 1px solid #78b9e8;
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#sam-kb-bar.open {
+  display: flex;
+}
+
+#sam-kb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#sam-kb-caption {
+  font-size: 12px;
+  font-weight: 600;
+  color: #bfd7eb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sam-kb-close {
+  border: 1px solid rgba(159, 187, 211, 0.35);
+  background: rgba(23, 48, 74, 0.85);
+  color: #dbeafe;
+  border-radius: 6px;
+  min-width: 32px;
+  height: 28px;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#sam-kb-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+#sam-kb-input,
+#sam-kb-textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #17304a;
+  border: 1px solid #6ca7d2;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 18px;
+  line-height: 1.3;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#sam-kb-input:focus,
+#sam-kb-textarea:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px rgba(102, 185, 255, 0.28);
+}
+
+#sam-kb-textarea {
+  min-height: 68px;
+  resize: none;
+}
+
+#sam-kb-done {
+  min-width: 78px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #8abde5;
+  border-radius: 8px;
+  background: linear-gradient(#376284, #172f49);
+  color: #ffffff;
+  font: 600 15px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Loading screen overlay matching play.theriseoflegends.online aesthetic */
+#loading.veil,
+#boot-loading.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #16314b, #050912 75%);
+  transition: opacity 0.35s ease;
+}
+
+#boot-loading.veil {
+  z-index: 19;
+}
+
+#loading.veil.hidden,
+#boot-loading.veil.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content {
+  width: min(470px, 85vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 36dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 28px rgba(55, 130, 215, 0.35));
+}
+
+.progress-track {
+  width: 100%;
+  height: 15px;
+  margin: 24px 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(138, 189, 229, 0.28);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.progress-fill {
+  position: relative;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #66b9ff 65%, #93d5ff);
+  box-shadow: 0 0 14px rgba(102, 185, 255, 0.65);
+  transition: width 0.2s ease-out;
+  overflow: hidden;
+}
+
+.progress-fill.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-100%);
+  animation: boot-sheen 1.4s ease-in-out infinite;
+}
+
+.boot-status-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+
+.boot-spinner {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(138, 189, 229, 0.28);
+  border-top-color: #93d5ff;
+  box-shadow: 0 0 10px rgba(102, 185, 255, 0.45);
+  animation: boot-spin 0.85s linear infinite;
+}
+
+#status,
+#boot-status {
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 600;
+  min-height: 30px;
+  margin: 10px 0 6px;
+  color: #eff6ff;
+}
+
+#boot-status {
+  margin: 0;
+}
+
+#patience {
+  font-size: clamp(14px, 1.8vw, 17px);
+  line-height: 1.5;
+  color: #c6d6e7;
+  margin: 6px 0;
+}
+
+#detail,
+#boot-sub {
+  font-size: 14px;
+  color: #a6bfd5;
+  min-height: 20px;
+  margin: 4px 0 0;
+}
+
+@keyframes boot-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes boot-sheen {
+  to { transform: translateX(100%); }
+}
+
+#unity-warning {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, var(--sam-safe-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(520px, 90vw);
+  font-size: 14px;
+}
+
+/* Always-visible fullscreen button on both mobile and desktop */
+#fullscreen {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  top: max(6px, var(--sam-safe-top));
+  transform: translateX(-50%);
+  min-width: 44px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(159, 187, 211, 0.45);
+  background: rgba(16, 30, 48, 0.78);
+  color: #eff6ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  opacity: 0.78;
+  touch-action: manipulation;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+#fullscreen:hover,
+#fullscreen:focus-visible,
+#fullscreen:active {
+  opacity: 1;
+  background: rgba(23, 47, 73, 0.94);
+  border-color: #8abde5;
+}
+
+#fullscreen svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (any-pointer: coarse) {
+  #fullscreen {
+    min-width: 48px;
+    height: 38px;
+    opacity: 0.9;
+  }
+}
+
+:fullscreen #fullscreen,
+:-webkit-full-screen #fullscreen,
+#fullscreen[aria-hidden="true"] {
+  display: none !important;
+}
+
+@media (display-mode: fullscreen), (display-mode: standalone) {
+  #fullscreen {
+    display: none !important;
+  }
+}
+
+/* iOS Safari fullscreen guidance modal */
+#safari-help {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(5, 9, 18, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+#safari-help.open {
+  display: flex;
+}
+
+.modal-card {
+  width: min(400px, 90vw);
+  padding: 22px 20px;
+  background: rgba(16, 30, 48, 0.96);
+  border: 1px solid #6ca7d2;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.modal-card h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #eff6ff;
+}
+
+.modal-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c6d6e7;
+}
+
+.modal-btn {
+  border: 1px solid #8abde5;
+  background: linear-gradient(#376284, #172f49);
+  color: #ffffff;
+  padding: 10px 26px;
+  border-radius: 8px;
+  font: 600 15px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (max-height: 460px) {
+  .logo {
+    max-height: 28dvh;
+  }
+  .progress-track {
+    margin: 14px 0 6px;
+    height: 12px;
+  }
+  #status {
+    margin: 6px 0 4px;
+  }
+  .boot-status-row {
+    margin: 6px 0 4px;
+  }
+  #patience {
+    margin: 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fullscreen,
+  #loading.veil,
+  #boot-loading.veil,
+  .progress-fill {
+    transition: none;
+  }
+  .boot-spinner,
+  .progress-fill.shimmer::after {
+    animation: none;
+  }
+}

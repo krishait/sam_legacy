@@ -1,0 +1,11 @@
+namespace GNETSKILL
+{
+	public enum AIM_MASK
+	{
+		AIMMASK_COMMON = 0,
+		AIMMASK_UPPER = 1,
+		AIMMASK_LOWER = 2,
+		AIMMASK_VERTICAL = 4,
+		AIMMASK_HORIZONTAL = 8
+	}
+}

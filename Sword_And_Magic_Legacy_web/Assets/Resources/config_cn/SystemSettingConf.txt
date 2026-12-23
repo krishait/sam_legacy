@@ -1,0 +1,123 @@
+<SystemSettingList>
+  <!--chatMsgNum="a,b,c,d,e" 分别表示好友聊天、世界频道、公会频道、队伍频道、系统频道、跨服频道聊天显示的最大数目
+    //界面模型ID定义
+    public enum UIModelID
+    {
+        MISC_NORMAL_DIALOG,         //右上侧剧情对话        
+        MISC_FULL_SCREEN,           //全屏对话
+        PLAYER_SWITCH_PROF,         //切换职业
+        PLAYER_HELP_HINT,           //新手引导
+        PLAYER_OBSERVE,             //观察
+        PLAYER_SKILL_PREVIEW,       //新技能预览
+        PLAYER_SKILL_DEMO,          //技能符文Player
+        NPC_SKILL_TARGET,           //技能符文目标
+        PLAYER_EQUIP_DEMO,          //装备
+        PLAYER_SKIN,                //时装
+        NPC_SERVANT_INFO,           //魔灵信息
+        NPC_SERVANT_SHAPE,          //魔灵缘分
+        NPC_SERVANT_LOTTERY,        //抽奖界面魔灵
+        WEPON_FLASH,                //武器发光
+        MOUNT,                      //坐骑
+        WING,                       //翅膀
+        COUNT,
+    }
+  -->
+  <Setting level="3" effect="1" shadow="0" playernum="0" npcnum ="10" matterradius="500.0" grassradius="15.0" nameradius="20" npcnamemax= "8" chatMsgMaxNum="30,20,20,15,15,30" isLoadUITexture="0" isCacheDemoPlayer="1" homeObjradius="50.0" isLoadUIModels="0,1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1" isLoadEffects="0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0" isMusicOn ="1" isSoundOn="0"/>
+  <Setting level="0" effect="1" shadow="0" playernum="5" npcnum ="10" matterradius="500.0" grassradius="15.0" nameradius="20" npcnamemax= "8" chatMsgMaxNum="30,20,20,15,15,30" isLoadUITexture="1" isCacheDemoPlayer="1" homeObjradius="50.0" isLoadUIModels="1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1" isLoadEffects="0,1,1,1,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0,0,0,1,0,0,1,1,1,1" isMusicOn ="1" isSoundOn="1"/>
+  <Setting level="1" effect="1" shadow="2" playernum="10" npcnum ="15" matterradius="500.0" grassradius="30.0" nameradius="30" npcnamemax= "10" chatMsgMaxNum="40,30,30,20,20,30" isLoadUITexture="1" isCacheDemoPlayer="1"  homeObjradius="50.0" isLoadUIModels="1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1" isLoadEffects="1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1" isMusicOn ="1" isSoundOn="1"/>
+  <Setting level="2" effect="1" shadow="2" playernum="15" npcnum ="20" matterradius="500.0" grassradius="50.0" nameradius="40" npcnamemax= "15" chatMsgMaxNum="50,50,50,30,30,30" isLoadUITexture="1"  isCacheDemoPlayer="1" homeObjradius="50.0" isLoadUIModels="1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1" isLoadEffects="1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1" isMusicOn ="1" isSoundOn="1"/>
+
+  <LowLevelSetting maxShowEffectPlayerNum="20" maxShowSubObjPlayerNum="20" playerEffectCheckPeriod="5000" />
+  <!--必须加载的UITexture，不分档-->
+  <ConstTextureList>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\2"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\3"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\4"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\5"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\6"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\7"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\8"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\9"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\10"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\12"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\16"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Map\world"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Loading\Theme0.png"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Loading\Theme1.png"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Loading\Theme2.png"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_firstcharge"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_firstcharge_huigui"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\RedPacket"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\RedPacket_Big"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\RedPacket_Open"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_BG\Login_logo_ico"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_BG\Rename_Bg"/>
+    <!--临时增加，解决问题-->
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_42"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_42_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_43"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_43_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_44"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_44_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_45"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_45_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_46"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_46_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_47"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_47_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_48"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_48_1"/>
+    <UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_49_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_26"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_26_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_27"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_27_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_28"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_28_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_29"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_29_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_30"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_30_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_31"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_31_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_32"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_32_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_33"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_33_1"/>
+	<UITexture texturePath="Interface\Atlas\Textures\Texture_Welfare\welfare_activity_19_1"/>
+  </ConstTextureList>
+
+  <!--和配制相关的特效列表，包括UI特效和非技能相关的特效-->
+  <EffectList>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_Purple_Effect"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_Orange_Effect"/>
+    <UIEffect effectPath="Effect\CommonEffect\BUFF\Prefabs\PLAY_ShengJi"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\JinBiShiQu_FLY"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\JinBiShiQu_MZ"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\CHUANSONG00\CHUANSONG_DaoDa01"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\CHUANSONG00\CHUANSONG_LiKai00"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\DIAOLUO\SHIQU_GUANGZHU\SHIQU_GUANGZHU_LV"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\DIAOLUO\DIAOLUO_CHUSHENG\DIAOLUO_CHUSHENG_LV"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\DIAOLUO\SHIQU_GUANGZHU\SHIQU_GUANGZHU_LAN"/>
+    <UIEffect effectPath="Effect\Program\Prefabs\DIAOLUO\DIAOLUO_CHUSHENG\DIAOLUO_CHUSHENG_LAN"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_AnNiu_1"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_AnNiu_2"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_AnNiu_Huang"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_AnNiu_Lan"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_BeiJing"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_DianJi"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_FaZhen"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_10LianChou_Qiu"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_JinDuTiao_Kuang_Tou"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_MaoXianZheJinJie"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_RenWuJiaoXiao"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_ShiLianChou_KaPai_Lan"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_ShiLianChou_Qiu"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_ZuoQiJinJie"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_DianJin_Jin_XunHuan"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_DianJin_Jin_BaoGuang"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_DianJin_Lan_XunHuan"/>
+    <UIEffect effectPath="Effect\UI\Prefabs\UI_DianJin_Lan_BaoGuang"/>
+  </EffectList>
+
+</SystemSettingList>
